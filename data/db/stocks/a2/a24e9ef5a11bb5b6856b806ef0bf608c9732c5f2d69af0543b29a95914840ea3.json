@@ -1739,9 +1739,9 @@
       "close": 140.4
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "EUR",
-  "price_updated_at": "2026-11-29T00:07:56.782461+00:00",
+  "price_updated_at": "2026-11-30T03:07:53.253722+00:00",
   "price_history_52w": {
     "requested_start": "2025-07-31",
     "asof": "2026-07-30",
@@ -1754,11 +1754,12 @@
   "price_source_state": {
     "provider": "eodhd",
     "provider_symbol": "BESI.AS",
-    "status": "supported",
-    "reason": null,
-    "checked_at": "2026-11-29T00:07:56.426892+00:00",
-    "attempts": 0,
-    "next_retry_at": null,
+    "status": "deferred",
+    "reason": "EODHD 402 (account quota or subscription limit)",
+    "checked_at": "2026-11-30T03:07:52.957055+00:00",
+    "attempts": 1,
+    "next_retry_at": "2026-11-30T06:07:52.957055+00:00",
     "http_status": null
-  }
+  },
+  "price_reason": "EODHD 402 (account quota or subscription limit)"
 }
