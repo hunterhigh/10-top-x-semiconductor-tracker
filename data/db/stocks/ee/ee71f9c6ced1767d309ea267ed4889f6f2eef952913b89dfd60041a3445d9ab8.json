@@ -24,17 +24,17 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-06-15",
-  "last_mention": "2026-10-21",
-  "total_mentions": 13,
+  "last_mention": "2026-11-30",
+  "total_mentions": 15,
   "total_mentions_by_blogger": {
+    "jukan05": 6,
     "aleabitoreddit": 5,
-    "jukan05": 4,
     "zephyr_z9": 2,
     "ren_stocks": 1,
     "StockMKTNewz": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 12,
+    "opinion": 14,
     "news": 1
   },
   "mentions": [
@@ -342,30 +342,83 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127271209138352194",
+      "blogger_id": "jukan05",
+      "date": "2026-11-30",
+      "created_at": "2026-11-30T00:19:13-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "planning four new factory buildings in Gifu Prefecture from 2030 onward",
+        "investment targets growing demand for high-performance package substrates used in AI chips",
+        "already planning capacity additions for the 2030s"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "Ibiden",
+      "text": "Japanese IC package substrate maker Ibiden outlined plans to build four new factory buildings in Gifu Prefecture from 2030 onward to meet rising AI chip demand.\n\nConstruction costs for the four buildings are expected to total roughly ¥2 trillion.\n\nThe investment targets growing demand for high-performance package substrates used in AI chips. What stands out is that Ibiden is already planning capacity additions for the 2030s.\n\nhttps://t.co/yJgq7rSiAO",
+      "url": "https://x.com/jukan05/status/2127271209138352194",
+      "kind": "post",
+      "engagement": {
+        "views": 24971,
+        "likes": 90,
+        "reposts": 17,
+        "replies": 12
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127272006941073468",
+      "blogger_id": "jukan05",
+      "date": "2026-11-30",
+      "created_at": "2026-11-30T00:22:23-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "customers have signaled demand extending beyond 2030",
+        "conservative Japanese manufacturer moving to expand capacity"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "Ibiden",
+      "text": "This is a very notable move. It looks like Ibiden's customers (Nvidia, Intel, etc.) have signaled demand extending beyond 2030.\n\nIt's also worth highlighting that a typically conservative Japanese manufacturer is moving to expand capacity. What drove them to make this move?",
+      "url": "https://x.com/jukan05/status/2127272006941073468",
+      "kind": "post",
+      "engagement": {
+        "views": 18988,
+        "likes": 126,
+        "reposts": 22,
+        "replies": 11
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [],
   "price_status": "unavailable",
   "price_unit": "JPY",
-  "price_updated_at": "2026-11-19T18:18:04.777162+00:00",
+  "price_updated_at": "2026-11-30T06:07:39.175706+00:00",
   "price_reason": "EODHD 402 (search capacity unavailable)",
   "price_history_52w": {
-    "requested_start": "2025-08-06",
-    "asof": "2026-08-05",
-    "attempted_at": "2026-08-05T15:24:13.274167+00:00",
-    "status": "unavailable",
+    "requested_start": "2025-12-01",
+    "asof": "2026-11-30",
+    "attempted_at": "2026-11-30T06:07:38.695056+00:00",
+    "status": "pending",
     "first_available_date": null,
     "last_available_date": null,
-    "reason": "provider_symbol_not_found_after_search"
+    "reason": "EODHD 402 (search capacity unavailable)"
   },
   "price_source_state": {
     "provider": "eodhd",
     "provider_symbol": "4062.T",
     "status": "deferred",
     "reason": "EODHD 402 (search capacity unavailable)",
-    "checked_at": "2026-11-19T18:18:04.667826+00:00",
-    "attempts": 30,
-    "next_retry_at": "2026-11-19T21:18:04.667826+00:00",
+    "checked_at": "2026-11-30T06:07:38.695056+00:00",
+    "attempts": 31,
+    "next_retry_at": "2026-11-30T09:07:38.695056+00:00",
     "http_status": null
   }
 }

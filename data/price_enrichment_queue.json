@@ -6,15 +6,28 @@
       "ticker": "ANT",
       "provider": "akshare_us",
       "provider_symbol": "ANT",
-      "requested_start": "2025-11-30",
+      "requested_start": "2025-12-01",
       "coverage_status": "unavailable",
       "source_status": "unsupported",
       "reason": "no_daily_closes_returned",
       "attempts": 56,
       "next_retry_at": "2026-12-20T00:19:30.842588+00:00",
       "priority": "monthly_report"
+    },
+    "TSE:4062": {
+      "instrument_id": "TSE:4062",
+      "ticker": "4062",
+      "provider": "eodhd",
+      "provider_symbol": "4062.T",
+      "requested_start": "2025-12-01",
+      "coverage_status": "pending",
+      "source_status": "deferred",
+      "reason": "EODHD 402 (search capacity unavailable)",
+      "attempts": 31,
+      "next_retry_at": "2026-11-30T09:07:38.695056+00:00",
+      "priority": "monthly_report"
     }
   },
-  "updated_at": "2026-11-30T03:07:53.812583+00:00",
-  "report_asof": "2026-11-29"
+  "updated_at": "2026-11-30T06:07:42.116571+00:00",
+  "report_asof": "2026-11-30"
 }
