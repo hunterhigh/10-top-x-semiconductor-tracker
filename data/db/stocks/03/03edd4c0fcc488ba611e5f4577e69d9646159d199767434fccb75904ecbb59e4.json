@@ -24,24 +24,26 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-07-31",
-  "last_mention": "2026-11-29",
-  "total_mentions": 175,
+  "last_mention": "2026-11-30",
+  "total_mentions": 177,
   "total_mentions_by_blogger": {
     "StockMKTNewz": 83,
     "michaelsikand": 35,
     "ren_stocks": 20,
     "aleabitoreddit": 14,
-    "KawzInvests": 10,
+    "KawzInvests": 11,
     "balder": 8,
     "zephyr_z9": 1,
     "jukan05": 1,
     "octopusycc": 1,
     "frank_trading": 1,
-    "asklivermore": 1
+    "asklivermore": 1,
+    "DJTRadar": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 92,
-    "news": 83
+    "opinion": 93,
+    "news": 83,
+    "disclosure": 1
   },
   "mentions": [
     {
@@ -4211,12 +4213,58 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127406082977132748",
+      "blogger_id": "KawzInvests",
+      "date": "2026-11-30",
+      "created_at": "2026-11-30T09:15:10-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$ANT",
+      "text": "Anthropic delays pretraining of its next frontier model by \"at least six weeks,\" from November to January\n\n- General release of new frontier models paused pending better misuse classifiers\n\n- 14-day hold before new models can be used for capabilities research\n\n- Delay \"was not due to any safety or security incidents\"\n\n- \"We will extend the delay if we are not satisfied with our safety and security progress by January\"\n\n$ANT",
+      "url": "https://x.com/KawzInvests/status/2127406082977132748",
+      "kind": "post",
+      "engagement": {
+        "views": 6847,
+        "likes": 15,
+        "reposts": 1,
+        "replies": 4
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127409875374457132",
+      "blogger_id": "DJTRadar",
+      "date": "2026-11-30",
+      "created_at": "2026-11-30T09:30:14-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$ANT",
+      "text": "BREAKING: Anthropic $ANT is up 32% since Jim Cramer said “there are no large buyers.” https://t.co/JyaqMfb3rP",
+      "url": "https://x.com/DJTRadar/status/2127409875374457132",
+      "kind": "post",
+      "engagement": {
+        "views": 15830,
+        "likes": 44,
+        "reposts": 2,
+        "replies": 3
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [],
   "price_status": "unavailable",
   "price_unit": "USD",
-  "price_updated_at": "2026-11-30T12:07:38.344721+00:00",
+  "price_updated_at": "2026-11-30T15:07:45.522843+00:00",
   "price_reason": "no_daily_closes_returned",
   "price_history_52w": {
     "requested_start": "2025-11-20",
