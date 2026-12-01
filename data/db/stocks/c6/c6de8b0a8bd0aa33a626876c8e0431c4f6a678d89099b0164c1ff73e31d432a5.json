@@ -4,7 +4,7 @@
   "instrument": {
     "instrument_id": "UNVERIFIED:EROC",
     "display_code": "EROC",
-    "display_name": "Era Group",
+    "display_name": "EROC",
     "display_market": "Market unverified",
     "aliases": [
       "EROC"
@@ -20,17 +20,18 @@
   "currency": null,
   "ticker_mapped": false,
   "verification_status": "unverified",
-  "company": "Era Group",
+  "company": "EROC",
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-11-30",
-  "last_mention": "2026-11-30",
-  "total_mentions": 1,
+  "last_mention": "2026-12-01",
+  "total_mentions": 2,
   "total_mentions_by_blogger": {
-    "KawzInvests": 1
+    "KawzInvests": 1,
+    "michaelsikand": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 1
+    "opinion": 2
   },
   "mentions": [
     {
@@ -55,6 +56,32 @@
         "likes": 10,
         "reposts": 0,
         "replies": 3
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127821966610715026",
+      "blogger_id": "michaelsikand",
+      "date": "2026-12-01",
+      "created_at": "2026-12-01T12:47:44-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "compelling behind the meter play",
+        "up 16% today"
+      ],
+      "is_risk": true,
+      "conviction": "low",
+      "raw_mention": "$EROC",
+      "text": "A few weeks back @KawzInvests and I argued in @AsymmetricBets_ that the behind the meter power trade was best positioned out of all infra categories post midterms and $BE above all.\n\nPretty cool to see $SPCX now filing a permit for up to 4.3 GW of $BE fuel cells which has led Bloom to outperform all AI this last week.\n\nWe also flagged $EROC as a compelling behind the meter play which is up 16% today, though I have no position (but a rather scary lockup expires soon).",
+      "url": "https://x.com/michaelsikand/status/2127821966610715026",
+      "kind": "post",
+      "engagement": {
+        "views": 4965,
+        "likes": 6,
+        "reposts": 0,
+        "replies": 2
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
