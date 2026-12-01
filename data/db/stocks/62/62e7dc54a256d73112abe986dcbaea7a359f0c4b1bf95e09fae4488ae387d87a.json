@@ -24,18 +24,18 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-01-22",
-  "last_mention": "2026-11-29",
-  "total_mentions": 30,
+  "last_mention": "2026-12-01",
+  "total_mentions": 31,
   "total_mentions_by_blogger": {
     "StockMKTNewz": 13,
     "aleabitoreddit": 9,
+    "octopusycc": 4,
     "jukan05": 3,
-    "octopusycc": 3,
     "KawzInvests": 1,
     "michaelsikand": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 17,
+    "opinion": 18,
     "news": 13
   },
   "mentions": [
@@ -736,6 +736,31 @@
         "likes": 1,
         "reposts": 0,
         "replies": 1
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2127669466666574142",
+      "blogger_id": "octopusycc",
+      "date": "2026-12-01",
+      "created_at": "2026-12-01T02:41:45-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "turned bullish last Friday"
+      ],
+      "is_risk": false,
+      "conviction": "medium",
+      "raw_mention": "KLAC",
+      "text": "也许真的练成了\n\n长线持仓的问题解决了\n\n谢谢大家 \n\n即将正式上线\n\n注明：KLAC上周五也转看多\n\n严禁来看，至少4中3没问题 https://t.co/1Y1ctD74zt",
+      "url": "https://x.com/octopusycc/status/2127669466666574142",
+      "kind": "post",
+      "engagement": {
+        "views": 767,
+        "likes": 2,
+        "reposts": 0,
+        "replies": 0
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -1569,16 +1594,25 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-01T06:07:56.967827+00:00",
+  "price_updated_at": "2026-12-01T09:08:41.699597+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "KLAC",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-01T06:07:56.922630+00:00",
+    "checked_at": "2026-12-01T09:08:41.655138+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
+  },
+  "price_history_52w": {
+    "requested_start": "2025-12-02",
+    "asof": "2026-12-01",
+    "attempted_at": "2026-12-01T09:08:41.655138+00:00",
+    "status": "insufficient_history",
+    "first_available_date": "2026-01-22",
+    "last_available_date": "2026-11-13",
+    "reason": "first_available_close=2026-01-22"
   }
 }
