@@ -58720,7 +58720,7 @@
     "blogger_id": "ren_stocks",
     "extractor_model": "claude-sonnet-4-6",
     "prompt_version": "extract-v2",
-    "extracted_at": "2026-12-02T18:19:34.468328+00:00"
+    "extracted_at": "2026-12-02T21:07:00.141299+00:00"
   },
   "2126445865359364554": {
     "tweet_id": "2126445865359364554",
@@ -60088,5 +60088,87 @@
     "extractor_model": "claude-sonnet-4-6",
     "prompt_version": "extract-v2",
     "extracted_at": "2026-12-02T18:19:34.468328+00:00"
+  },
+  "2128231669735760328": {
+    "tweet_id": "2128231669735760328",
+    "has_investment_content": true,
+    "tickers": [
+      {
+        "raw_mention": "$CRWV",
+        "symbol": "CRWV",
+        "company_name": "CoreWeave",
+        "stance": "bullish",
+        "mention_type": "explicit_stance",
+        "reasons": [
+          "drew over $8B of orders for a $4.3B loan at ~7.6%, rated Baa1 by Moody's (three notches above junk)",
+          "loan backed by Nvidia chips running a Meta contract",
+          "Meta-backed contracts borrow like investment grade",
+          "not what distressed looks like"
+        ],
+        "is_risk": false,
+        "conviction_signal": null
+      },
+      {
+        "raw_mention": "Nvidia",
+        "symbol": "NVDA",
+        "company_name": "Nvidia",
+        "stance": "neutral",
+        "mention_type": "background",
+        "reasons": [],
+        "is_risk": false,
+        "conviction_signal": null
+      },
+      {
+        "raw_mention": "Meta",
+        "symbol": "META",
+        "company_name": "Meta Platforms",
+        "stance": "neutral",
+        "mention_type": "background",
+        "reasons": [],
+        "is_risk": false,
+        "conviction_signal": null
+      }
+    ],
+    "confidence": 0.85,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T21:07:00.141299+00:00"
+  },
+  "2128195156826259506": {
+    "tweet_id": "2128195156826259506",
+    "has_investment_content": true,
+    "tickers": [
+      {
+        "raw_mention": "$MU",
+        "symbol": "MU",
+        "company_name": "Micron Technology",
+        "stance": "bullish",
+        "mention_type": "explicit_stance",
+        "reasons": [
+          "insiders say this cycle is different — supply not catching up with demand anytime soon",
+          "demand is broad and growing: physical AI, edge computing, autonomous cars, data centers in space",
+          "company invested heavily in US with two new fabs",
+          "worries are political/regulatory, not demand-side"
+        ],
+        "is_risk": false,
+        "conviction_signal": "high"
+      }
+    ],
+    "confidence": 0.88,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T21:07:00.141299+00:00"
+  },
+  "2128194227570102328": {
+    "tweet_id": "2128194227570102328",
+    "has_investment_content": false,
+    "tickers": [],
+    "confidence": 0.9,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T21:07:00.141299+00:00"
   }
 }
