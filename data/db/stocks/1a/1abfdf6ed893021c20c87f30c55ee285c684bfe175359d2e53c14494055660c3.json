@@ -1,6 +1,6 @@
 {
   "ticker": "AMZN",
-  "cashtag": "Amazon",
+  "cashtag": "$AMZN",
   "instrument": {
     "instrument_id": "US:AMZN",
     "display_code": "AMZN",
@@ -24,8 +24,8 @@
   "industry": "Hyperscaler",
   "thesis_summary": "当天主要在陈述供应链关系/背景,未明确表态。",
   "first_mention": "2025-07-28",
-  "last_mention": "2026-12-01",
-  "total_mentions": 635,
+  "last_mention": "2026-12-02",
+  "total_mentions": 636,
   "total_mentions_by_blogger": {
     "aleabitoreddit": 277,
     "StockMKTNewz": 178,
@@ -38,14 +38,14 @@
     "jukan05": 14,
     "zephyr_z9": 7,
     "asklivermore": 7,
-    "DJTRadar": 5,
+    "DJTRadar": 6,
     "frank_trading": 3
   },
   "total_mentions_by_signal_type": {
     "opinion": 422,
     "flow": 30,
     "news": 178,
-    "disclosure": 5
+    "disclosure": 6
   },
   "mentions": [
     {
@@ -14967,6 +14967,35 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2128063105250812221",
+      "blogger_id": "DJTRadar",
+      "date": "2026-12-02",
+      "created_at": "2026-12-02T04:45:56-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "released powerful open AI model (Ergo) with 1.1T parameters, free to download",
+        "model beats GPT-5.5 and Claude Opus 4.8 on Amazon's own tests",
+        "monetizes via AWS compute when users run the model, not via model itself",
+        "runs on Amazon's own chips, driving cloud revenue",
+        "positions Amazon as top American open model against Chinese competitors"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$AMZN",
+      "text": "JEFF BEZOS JUST DROPPED A BOMB.\n\nAmazon $AMZN just released one of the most powerful open AI models in the world and made it FREE to download.\n\nIt's called Ergo. Here's why this is a much bigger deal than it sounds:\n\n- 1.1 TRILLION parameters. Think of that as the size of its brain\n- It only uses 55 billion of them at a time, so it runs way cheaper than its size suggests\n- Anyone can download it, change it and build it into a product they sell\n- Run it on your own hardware, or rent it on Amazon for $1 per million input tokens\n- On Amazon's own tests it beat GPT-5.5 and Claude Opus 4.8, the last generation of the paid models\n\nSo OpenAI and Anthropic charge for their models. Amazon is giving away one that beats what they were selling a generation ago.\n\nWhy would Amazon do that? Because it doesn't need to make money on the model. It makes money when you run it on AWS, on Amazon's own chips.\n\nUntil now the open model race was led by China. Bezos is calling this the top American one.",
+      "url": "https://x.com/DJTRadar/status/2128063105250812221",
+      "kind": "post",
+      "engagement": {
+        "views": 54497,
+        "likes": 277,
+        "reposts": 23,
+        "replies": 20
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -16305,12 +16334,12 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-02T09:07:31.243874+00:00",
+  "price_updated_at": "2026-12-02T12:07:52.878111+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_history_52w": {
     "requested_start": "2025-12-03",
     "asof": "2026-12-02",
-    "attempted_at": "2026-12-02T09:07:31.203958+00:00",
+    "attempted_at": "2026-12-02T12:07:52.832188+00:00",
     "status": "ok",
     "first_available_date": "2025-12-03",
     "last_available_date": "2026-11-13",
@@ -16321,7 +16350,7 @@
     "provider_symbol": "AMZN",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-02T09:07:31.203958+00:00",
+    "checked_at": "2026-12-02T12:07:52.832188+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
