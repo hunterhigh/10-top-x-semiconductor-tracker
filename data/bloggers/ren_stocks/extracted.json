@@ -58720,7 +58720,7 @@
     "blogger_id": "ren_stocks",
     "extractor_model": "claude-sonnet-4-6",
     "prompt_version": "extract-v2",
-    "extracted_at": "2026-12-01T21:06:58.083202+00:00"
+    "extracted_at": "2026-12-02T00:06:54.253403+00:00"
   },
   "2126445865359364554": {
     "tweet_id": "2126445865359364554",
@@ -59822,5 +59822,75 @@
     "extractor_model": "claude-sonnet-4-6",
     "prompt_version": "extract-v2",
     "extracted_at": "2026-12-01T18:06:55.005331+00:00"
+  },
+  "2127903240842838270": {
+    "tweet_id": "2127903240842838270",
+    "has_investment_content": false,
+    "tickers": [],
+    "confidence": 0.95,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T00:06:54.253403+00:00"
+  },
+  "2127885829456400571": {
+    "tweet_id": "2127885829456400571",
+    "has_investment_content": true,
+    "tickers": [
+      {
+        "raw_mention": "$ANT",
+        "symbol": "ANT",
+        "company_name": "Anthropic",
+        "stance": "bullish",
+        "mention_type": "explicit_stance",
+        "reasons": [
+          "keeps going up in valuation",
+          "lost only $567M vs OpenAI's $13.5B from operations last quarter",
+          "being first mover matters",
+          "OpenAI IPO could be sucked dry by Anthropic's rise"
+        ],
+        "is_risk": false,
+        "conviction_signal": null
+      }
+    ],
+    "confidence": 0.72,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T00:06:54.253403+00:00"
+  },
+  "2127885139384361441": {
+    "tweet_id": "2127885139384361441",
+    "has_investment_content": true,
+    "tickers": [
+      {
+        "raw_mention": "$NVDA",
+        "symbol": "NVDA",
+        "company_name": "Nvidia",
+        "stance": "neutral",
+        "mention_type": "background",
+        "reasons": [],
+        "is_risk": false,
+        "conviction_signal": null
+      },
+      {
+        "raw_mention": "$SPCX",
+        "symbol": "SPCX",
+        "company_name": "Procure Space ETF",
+        "stance": "bullish",
+        "mention_type": "explicit_stance",
+        "reasons": [
+          "space data centers may scale to 10GW sooner than expected",
+          "Kyber Galaxy offers same output as Vera Rubin NVL72 at 1/3 the size"
+        ],
+        "is_risk": false,
+        "conviction_signal": "medium"
+      }
+    ],
+    "confidence": 0.65,
+    "blogger_id": "ren_stocks",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-02T00:06:54.253403+00:00"
   }
 }
