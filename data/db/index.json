@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
-  "generated_at": "2026-12-03T12:07:46.240814+00:00",
+  "generated_at": "2026-12-03T15:07:57.240473+00:00",
   "meta": {
     "tracked_bloggers": [
       "aleabitoreddit",
@@ -17,7 +17,7 @@
       "DJTRadar"
     ],
     "total_tickers": 2765,
-    "total_mentions": 40537,
+    "total_mentions": 40543,
     "dates": "ET (US Eastern); matches render/pipeline.py",
     "note": "Data layer only; windowed aggregation is computed by payload builders.",
     "stock_shards": {
@@ -27,7 +27,7 @@
       "warning": false,
       "within_limit": true
     },
-    "prices_updated_at": "2026-12-03T12:07:57.693234+00:00"
+    "prices_updated_at": "2026-12-03T15:08:08.615826+00:00"
   },
   "stocks": {
     "US:NVDA": {
@@ -46,7 +46,7 @@
         "price_symbol": "NVDA",
         "verification_status": "verified"
       },
-      "cashtag": "Nvidia",
+      "cashtag": "$NVDA",
       "price_symbol": "NVDA",
       "exchange": "US",
       "currency": "USD",
@@ -56,7 +56,7 @@
       "industry": "AI Chips",
       "first_mention": "2025-07-21",
       "last_mention": "2026-12-03",
-      "total_mentions": 2055,
+      "total_mentions": 2056,
       "blogger_count": 13,
       "total_mentions_by_blogger": {
         "aleabitoreddit": 670,
@@ -70,7 +70,7 @@
         "michaelsikand": 60,
         "octopusycc": 56,
         "asklivermore": 25,
-        "DJTRadar": 22,
+        "DJTRadar": 23,
         "frank_trading": 11
       },
       "price_status": "partial",
@@ -95,7 +95,7 @@
         "price_symbol": "NBIS",
         "verification_status": "verified"
       },
-      "cashtag": "$NBIS",
+      "cashtag": "NBIS",
       "price_symbol": "NBIS",
       "exchange": "US",
       "currency": "USD",
@@ -104,12 +104,12 @@
       "company": "Nebius",
       "industry": "AI Cloud/GPU",
       "first_mention": "2025-07-21",
-      "last_mention": "2026-12-02",
-      "total_mentions": 1405,
+      "last_mention": "2026-12-03",
+      "total_mentions": 1406,
       "blogger_count": 11,
       "total_mentions_by_blogger": {
         "aleabitoreddit": 862,
-        "ren_stocks": 373,
+        "ren_stocks": 374,
         "StockMKTNewz": 54,
         "balder": 40,
         "michaelsikand": 34,
@@ -1799,12 +1799,12 @@
       "industry": null,
       "first_mention": "2026-07-31",
       "last_mention": "2026-12-03",
-      "total_mentions": 187,
+      "total_mentions": 189,
       "blogger_count": 12,
       "total_mentions_by_blogger": {
-        "StockMKTNewz": 85,
+        "StockMKTNewz": 86,
         "michaelsikand": 35,
-        "ren_stocks": 23,
+        "ren_stocks": 24,
         "aleabitoreddit": 16,
         "KawzInvests": 11,
         "balder": 9,
@@ -1955,8 +1955,7 @@
       "price_status": "partial",
       "instrument_id": "US:PLTR",
       "hash": "3ed3f358610143fbd1af235ab132822e4673c19c0ea4cb56d4012a893bd1ef5a",
-      "path": "stocks/3e/3ed3f358610143fbd1af235ab132822e4673c19c0ea4cb56d4012a893bd1ef5a.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/3e/3ed3f358610143fbd1af235ab132822e4673c19c0ea4cb56d4012a893bd1ef5a.json"
     },
     "US:TSEM": {
       "ticker": "TSEM",
@@ -1999,7 +1998,8 @@
       "price_status": "partial",
       "instrument_id": "US:TSEM",
       "hash": "a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f",
-      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json"
+      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json",
+      "price_history_52w_status": "ok"
     },
     "US:HIMS": {
       "ticker": "HIMS",
@@ -2525,8 +2525,7 @@
       "price_status": "partial",
       "instrument_id": "US:WULF",
       "hash": "4b52b6589dc659131d603f91a6773322dcee2f93d602d47f6d1daaeeb20be9fd",
-      "path": "stocks/4b/4b52b6589dc659131d603f91a6773322dcee2f93d602d47f6d1daaeeb20be9fd.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/4b/4b52b6589dc659131d603f91a6773322dcee2f93d602d47f6d1daaeeb20be9fd.json"
     },
     "US:ASML": {
       "ticker": "ASML",
@@ -2654,6 +2653,49 @@
       "hash": "9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f",
       "path": "stocks/9b/9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f.json"
     },
+    "US:COIN": {
+      "ticker": "COIN",
+      "instrument": {
+        "instrument_id": "US:COIN",
+        "display_code": "COIN",
+        "display_name": "Coinbase Global, Inc.",
+        "display_market": "NASDAQ",
+        "aliases": [
+          "COIN"
+        ],
+        "market": "NASDAQ",
+        "country": "US",
+        "currency": "USD",
+        "price_symbol": "COIN",
+        "verification_status": "verified"
+      },
+      "cashtag": "$COIN",
+      "price_symbol": "COIN",
+      "exchange": "US",
+      "currency": "USD",
+      "ticker_mapped": true,
+      "verification_status": "verified",
+      "company": "Coinbase Global, Inc.",
+      "industry": null,
+      "first_mention": "2025-07-02",
+      "last_mention": "2026-12-03",
+      "total_mentions": 111,
+      "blogger_count": 7,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 34,
+        "StockMKTNewz": 24,
+        "octopusycc": 24,
+        "balder": 20,
+        "unusual_whales": 5,
+        "asklivermore": 3,
+        "ren_stocks": 1
+      },
+      "price_status": "partial",
+      "instrument_id": "US:COIN",
+      "hash": "bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a",
+      "path": "stocks/bd/bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a.json",
+      "price_history_52w_status": "ok"
+    },
     "US:GFS": {
       "ticker": "GFS",
       "instrument": {
@@ -2692,48 +2734,6 @@
       "instrument_id": "US:GFS",
       "hash": "0a6a50b3e0798a170f5066f9d9394e43aa4458139aee1dee60f43eb4cf09cadf",
       "path": "stocks/0a/0a6a50b3e0798a170f5066f9d9394e43aa4458139aee1dee60f43eb4cf09cadf.json"
-    },
-    "US:COIN": {
-      "ticker": "COIN",
-      "instrument": {
-        "instrument_id": "US:COIN",
-        "display_code": "COIN",
-        "display_name": "Coinbase Global, Inc.",
-        "display_market": "NASDAQ",
-        "aliases": [
-          "COIN"
-        ],
-        "market": "NASDAQ",
-        "country": "US",
-        "currency": "USD",
-        "price_symbol": "COIN",
-        "verification_status": "verified"
-      },
-      "cashtag": "$COIN",
-      "price_symbol": "COIN",
-      "exchange": "US",
-      "currency": "USD",
-      "ticker_mapped": true,
-      "verification_status": "verified",
-      "company": "Coinbase Global, Inc.",
-      "industry": null,
-      "first_mention": "2025-07-02",
-      "last_mention": "2026-12-03",
-      "total_mentions": 110,
-      "blogger_count": 7,
-      "total_mentions_by_blogger": {
-        "aleabitoreddit": 34,
-        "octopusycc": 24,
-        "StockMKTNewz": 23,
-        "balder": 20,
-        "unusual_whales": 5,
-        "asklivermore": 3,
-        "ren_stocks": 1
-      },
-      "price_status": "partial",
-      "instrument_id": "US:COIN",
-      "hash": "bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a",
-      "path": "stocks/bd/bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a.json"
     },
     "US:UBER": {
       "ticker": "UBER",
@@ -3152,7 +3152,8 @@
       "price_status": "partial",
       "instrument_id": "US:GLW",
       "hash": "4659e27b2e8299e75e047cb0a3dd0ba9040e66efd7a88159b658358c58eefbce",
-      "path": "stocks/46/4659e27b2e8299e75e047cb0a3dd0ba9040e66efd7a88159b658358c58eefbce.json"
+      "path": "stocks/46/4659e27b2e8299e75e047cb0a3dd0ba9040e66efd7a88159b658358c58eefbce.json",
+      "price_history_52w_status": "ok"
     },
     "US:WMT": {
       "ticker": "WMT",
@@ -3244,6 +3245,50 @@
       "hash": "75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf",
       "path": "stocks/75/75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf.json"
     },
+    "US:CRWD": {
+      "ticker": "CRWD",
+      "instrument": {
+        "instrument_id": "US:CRWD",
+        "display_code": "CRWD",
+        "display_name": "CrowdStrike Holdings, Inc.",
+        "display_market": "NASDAQ",
+        "aliases": [
+          "CRWD"
+        ],
+        "market": "NASDAQ",
+        "country": "US",
+        "currency": "USD",
+        "price_symbol": "CRWD",
+        "verification_status": "verified"
+      },
+      "cashtag": "$CRWD",
+      "price_symbol": "CRWD",
+      "exchange": "US",
+      "currency": "USD",
+      "ticker_mapped": true,
+      "verification_status": "verified",
+      "company": "CrowdStrike Holdings, Inc.",
+      "industry": null,
+      "first_mention": "2025-10-13",
+      "last_mention": "2026-12-03",
+      "total_mentions": 81,
+      "blogger_count": 9,
+      "total_mentions_by_blogger": {
+        "StockMKTNewz": 42,
+        "balder": 21,
+        "aleabitoreddit": 9,
+        "ren_stocks": 2,
+        "michaelsikand": 2,
+        "asklivermore": 2,
+        "unusual_whales": 1,
+        "frank_trading": 1,
+        "KawzInvests": 1
+      },
+      "price_status": "partial",
+      "instrument_id": "US:CRWD",
+      "hash": "c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7",
+      "path": "stocks/c0/c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7.json"
+    },
     "US:SNAP": {
       "ticker": "SNAP",
       "instrument": {
@@ -3282,50 +3327,6 @@
       "instrument_id": "US:SNAP",
       "hash": "dc72446f971eda3eb6b55056eec12a4a852d19ea7cab995582375eaef15c5cc0",
       "path": "stocks/dc/dc72446f971eda3eb6b55056eec12a4a852d19ea7cab995582375eaef15c5cc0.json"
-    },
-    "US:CRWD": {
-      "ticker": "CRWD",
-      "instrument": {
-        "instrument_id": "US:CRWD",
-        "display_code": "CRWD",
-        "display_name": "CrowdStrike Holdings, Inc.",
-        "display_market": "NASDAQ",
-        "aliases": [
-          "CRWD"
-        ],
-        "market": "NASDAQ",
-        "country": "US",
-        "currency": "USD",
-        "price_symbol": "CRWD",
-        "verification_status": "verified"
-      },
-      "cashtag": "$CRWD",
-      "price_symbol": "CRWD",
-      "exchange": "US",
-      "currency": "USD",
-      "ticker_mapped": true,
-      "verification_status": "verified",
-      "company": "CrowdStrike Holdings, Inc.",
-      "industry": null,
-      "first_mention": "2025-10-13",
-      "last_mention": "2026-12-03",
-      "total_mentions": 80,
-      "blogger_count": 9,
-      "total_mentions_by_blogger": {
-        "StockMKTNewz": 41,
-        "balder": 21,
-        "aleabitoreddit": 9,
-        "ren_stocks": 2,
-        "michaelsikand": 2,
-        "asklivermore": 2,
-        "unusual_whales": 1,
-        "frank_trading": 1,
-        "KawzInvests": 1
-      },
-      "price_status": "partial",
-      "instrument_id": "US:CRWD",
-      "hash": "c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7",
-      "path": "stocks/c0/c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7.json"
     },
     "UNVERIFIED:NDX": {
       "ticker": "NDX",
@@ -3729,7 +3730,8 @@
       "price_status": "unverified_symbol",
       "instrument_id": "UNVERIFIED:CCXI",
       "hash": "3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c",
-      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json"
+      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json",
+      "price_history_52w_status": "unverified_symbol"
     },
     "US:BABA": {
       "ticker": "BABA",
@@ -3816,7 +3818,8 @@
       "price_status": "partial",
       "instrument_id": "US:AMAT",
       "hash": "1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd",
-      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json"
+      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json",
+      "price_history_52w_status": "ok"
     },
     "US:STX": {
       "ticker": "STX",
@@ -4389,7 +4392,8 @@
       "price_status": "partial",
       "instrument_id": "US:CIEN",
       "hash": "de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262",
-      "path": "stocks/de/de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262.json"
+      "path": "stocks/de/de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262.json",
+      "price_history_52w_status": "ok"
     },
     "US:IBKR": {
       "ticker": "IBKR",
@@ -7280,8 +7284,7 @@
       "price_status": "partial",
       "instrument_id": "US:GOLD",
       "hash": "fa5850f65c756dd808b19bd1bbff2341dfa0581eae596cac16b455b67b4a55e8",
-      "path": "stocks/fa/fa5850f65c756dd808b19bd1bbff2341dfa0581eae596cac16b455b67b4a55e8.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/fa/fa5850f65c756dd808b19bd1bbff2341dfa0581eae596cac16b455b67b4a55e8.json"
     },
     "US:HPE": {
       "ticker": "HPE",
@@ -7486,7 +7489,8 @@
       "price_status": "partial",
       "instrument_id": "US:KLAC",
       "hash": "62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a",
-      "path": "stocks/62/62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a.json"
+      "path": "stocks/62/62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a.json",
+      "price_history_52w_status": "insufficient_history"
     },
     "US:NOW": {
       "ticker": "NOW",
@@ -8312,8 +8316,7 @@
       "price_status": "partial",
       "instrument_id": "US:PENG",
       "hash": "25192cc63296f6df87fe69c6bd75e9e082751f909f8bc0e2b4237da411707482",
-      "path": "stocks/25/25192cc63296f6df87fe69c6bd75e9e082751f909f8bc0e2b4237da411707482.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/25/25192cc63296f6df87fe69c6bd75e9e082751f909f8bc0e2b4237da411707482.json"
     },
     "UNVERIFIED:UNITREE": {
       "ticker": "UNITREE",
@@ -9464,8 +9467,7 @@
       "price_status": "partial",
       "instrument_id": "US:DAL",
       "hash": "65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9",
-      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json"
     },
     "US:SG": {
       "ticker": "SG",
@@ -12487,8 +12489,7 @@
       "price_status": "partial",
       "instrument_id": "AMS:BESI",
       "hash": "a24e9ef5a11bb5b6856b806ef0bf608c9732c5f2d69af0543b29a95914840ea3",
-      "path": "stocks/a2/a24e9ef5a11bb5b6856b806ef0bf608c9732c5f2d69af0543b29a95914840ea3.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/a2/a24e9ef5a11bb5b6856b806ef0bf608c9732c5f2d69af0543b29a95914840ea3.json"
     },
     "UNVERIFIED:ANTT": {
       "ticker": "ANTT",
@@ -135172,8 +135173,8 @@
     "stocks/d8/d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065.json",
     "stocks/77/775f9e6081cd591e9312df7d359b845d5020e7e7adc46c083975e2866a5f3dae.json",
     "stocks/9b/9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f.json",
-    "stocks/0a/0a6a50b3e0798a170f5066f9d9394e43aa4458139aee1dee60f43eb4cf09cadf.json",
     "stocks/bd/bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a.json",
+    "stocks/0a/0a6a50b3e0798a170f5066f9d9394e43aa4458139aee1dee60f43eb4cf09cadf.json",
     "stocks/8e/8ed487ccc8589966cab3815f282ae828b475c813c014e5359b0af9371c8b4b48.json",
     "stocks/bf/bffb674b0d6173e265702bf77ac4f1f0e03810cc6fa5c977367fe2c904073aab.json",
     "stocks/a4/a42019d8502379f1644033f49404b389723e635bc1ac46616940e25d929d6818.json",
@@ -135186,8 +135187,8 @@
     "stocks/46/4659e27b2e8299e75e047cb0a3dd0ba9040e66efd7a88159b658358c58eefbce.json",
     "stocks/79/79d6a3c54811a3d9e6562b8f5a8b3178053e9876c89ea1134f31730eb4e118f1.json",
     "stocks/75/75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf.json",
-    "stocks/dc/dc72446f971eda3eb6b55056eec12a4a852d19ea7cab995582375eaef15c5cc0.json",
     "stocks/c0/c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7.json",
+    "stocks/dc/dc72446f971eda3eb6b55056eec12a4a852d19ea7cab995582375eaef15c5cc0.json",
     "stocks/3b/3b20a041391211e9741187d2e76a5f396c72c4e1842c4b7e390db2b8013d8072.json",
     "stocks/54/54eeac269c5951222ea9cfff2cf58ccbfad751572c1b13dc5c27a9782815eebc.json",
     "stocks/ea/ea2fb69915fa43ca92a72b3cb28c1ea8c9d93c5748f418e64159f357c9848f4d.json",
