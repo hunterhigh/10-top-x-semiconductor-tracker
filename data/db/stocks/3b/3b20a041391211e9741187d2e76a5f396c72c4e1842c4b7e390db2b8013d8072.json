@@ -1,6 +1,6 @@
 {
   "ticker": "NDX",
-  "cashtag": "纳斯达克 100",
+  "cashtag": "纳斯达克100",
   "instrument": {
     "instrument_id": "UNVERIFIED:NDX",
     "display_code": "NDX",
@@ -24,10 +24,10 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-06-14",
-  "last_mention": "2026-12-02",
-  "total_mentions": 79,
+  "last_mention": "2026-12-03",
+  "total_mentions": 80,
   "total_mentions_by_blogger": {
-    "balder": 51,
+    "balder": 52,
     "StockMKTNewz": 24,
     "ren_stocks": 2,
     "octopusycc": 1,
@@ -35,7 +35,7 @@
   },
   "total_mentions_by_signal_type": {
     "news": 24,
-    "opinion": 54,
+    "opinion": 55,
     "flow": 1
   },
   "mentions": [
@@ -2035,6 +2035,33 @@
         "likes": 2,
         "reposts": 0,
         "replies": 2
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2128506453782872317",
+      "blogger_id": "balder",
+      "date": "2026-12-03",
+      "created_at": "2026-12-03T10:07:38-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "probability of touching 27,988 is 85% vs historical average 74%",
+        "downside break probabilities not meaningfully moving toward historical average",
+        "continues to view as a rebound scenario"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "纳斯达克100",
+      "text": "纳斯达克100现在27,439，比上一期涨64点，预期区间27,261到27,616。昨天给的区间是27,192到27,557，收在27,368，落在区间里。\n\n概率按历史上248个和今天位置相近的交易日算，看的是之后20个交易日内发生的比例。摸到近期高点31,224的概率2%，所有交易日平均55%。摸到27,988的概率85%，平常74%。跌破26,067的概率41%，平常27%。跌破24,695的概率21%，平常9%。\n\n这几个概率和前几期比都只动了1个百分点，算噪音，判断不用改。下周事多，12月9日美联储决议加博通财报，隔天12月10日CPI。到那之前，跌破26,067的概率也没明显往27%靠，继续按反弹看。\n\nhttps://t.co/hzrdMzUyd6",
+      "url": "https://x.com/Balder13946731/status/2128506453782872317",
+      "kind": "post",
+      "engagement": {
+        "views": 2537,
+        "likes": 2,
+        "reposts": 0,
+        "replies": 0
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
