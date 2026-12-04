@@ -25,10 +25,10 @@
   "industry": "AI Photonics/CPO Lasers",
   "thesis_summary": "他把 SIVE 当作硅光/CPO 的上游激光瓶颈,反复强调它是产业链核心受益者,通过 POET 供货给 Ayar、Celestial 等光引擎厂商。",
   "first_mention": "2025-12-23",
-  "last_mention": "2026-12-02",
-  "total_mentions": 1039,
+  "last_mention": "2026-12-04",
+  "total_mentions": 1040,
   "total_mentions_by_blogger": {
-    "aleabitoreddit": 958,
+    "aleabitoreddit": 959,
     "ren_stocks": 74,
     "jukan05": 3,
     "KawzInvests": 2,
@@ -36,7 +36,7 @@
     "asklivermore": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 1039
+    "opinion": 1040
   },
   "mentions": [
     {
@@ -27482,6 +27482,34 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2128775673544401304",
+      "blogger_id": "aleabitoreddit",
+      "date": "2026-12-04",
+      "created_at": "2026-12-04T03:57:25-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "CEO acquired 463,930 shares signaling insider confidence",
+        "~$420M company with ~$1.5B-$2B annual laser capacity revenue estimate during a bottleneck",
+        "multiple demand drivers: US hyperscaler, multiple T1 optical module companies, ~8-9 pluggable engagements, GFS, JBL, O-Net, Poet, WT",
+        "shareholder themselves excited about trajectory"
+      ],
+      "is_risk": false,
+      "conviction": "high",
+      "raw_mention": "$SIVE",
+      "text": "Vickram, the CEO of $SIVE, just disclosed the acquisition of 463,930 Sivers shares in a new filing!\n\nYou have a ~$420M company expanding to:\n\n- ~$1.5B-$2B annual laser capacity revenue est. during a bottleneck. \n\nAnd many players such as: \n\nUS hyperscaler, multiple T1 optical module companies + ~8-9 different pluggable engagements, $GFS, $JBL, O-Net, Poet, WT and many other companies that could drive utilization during a bottleneck. \n\nI'm excited to see where Sivers heads as a shareholder too and I'm sure the CEO has the most visibility.",
+      "url": "https://x.com/aleabitoreddit/status/2128775673544401304",
+      "kind": "post",
+      "engagement": {
+        "views": 21818,
+        "likes": 176,
+        "reposts": 16,
+        "replies": 20
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -28870,26 +28898,27 @@
       "close": 12.24
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "SEK",
-  "price_updated_at": "2026-12-04T06:07:40.165062+00:00",
+  "price_updated_at": "2026-12-04T09:07:54.186281+00:00",
   "price_history_52w": {
-    "requested_start": "2025-12-04",
-    "asof": "2026-12-03",
-    "attempted_at": "2026-12-04T06:07:40.135215+00:00",
+    "requested_start": "2025-12-05",
+    "asof": "2026-12-04",
+    "attempted_at": "2026-12-04T09:07:54.043465+00:00",
     "status": "ok",
-    "first_available_date": "2025-12-04",
+    "first_available_date": "2025-12-05",
     "last_available_date": "2026-12-03",
     "reason": null
   },
   "price_source_state": {
     "provider": "eodhd",
     "provider_symbol": "SIVE.ST",
-    "status": "supported",
-    "reason": null,
-    "checked_at": "2026-12-04T06:07:40.135215+00:00",
-    "attempts": 1,
-    "next_retry_at": null,
+    "status": "deferred",
+    "reason": "EODHD 402 (account quota or subscription limit)",
+    "checked_at": "2026-12-04T09:07:54.043465+00:00",
+    "attempts": 2,
+    "next_retry_at": "2026-12-04T12:07:54.043465+00:00",
     "http_status": null
-  }
+  },
+  "price_reason": "EODHD 402 (account quota or subscription limit)"
 }

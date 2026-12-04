@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-04T06:07:46.307251+00:00",
+  "generated_at": "2026-12-04T09:08:04.306655+00:00",
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
   "stock_count": 2773,
-  "index_sha256": "0268b459ca1af72f2086a58dd8c883dc1c842a93c42ed9bd80b10ec9c97adc6d",
-  "blogger_profiles_sha256": "95419e53ab9d1515956702c4d802c089215bd5a98fbe31a9e3a3fe0b64ca1b8c",
+  "index_sha256": "fb10d684754fbcb0abd31bf5b246f7b6a04726dce92ef790b3456bd3263437e7",
+  "blogger_profiles_sha256": "42769b3153053b04f176f76cae4180793068389ebf2a7abc39f3a1dab4956925",
   "blogger_roster_sha256": "cd992e935831fb9f906b9dd5ad9eedb8d36c3140efed380af118d54b841674a8",
   "profile_config_sha256": "ec90fb1c5e16de5a2e95a46cb242d51d97ca51aeeb0ff457382970274c470f40",
   "avatar_cache_sha256": "e36f74536ff6adf37bdfeb048a6d6567af25c7b5d7776c7e09c6da567528a368",
@@ -13,21 +13,21 @@
   "price_cache_index_sha256": "b237786df7b62f16bf1932ffaf6bed64739dfaed5b5c16c1b12befe1a8ba6ad3",
   "price_cache_root": "prices_cache",
   "tickers": 2773,
-  "total_mentions": 40674,
+  "total_mentions": 40683,
   "priced_tickers": 755,
   "date_range": [
     "2025-07-02",
-    "2026-12-03"
+    "2026-12-04"
   ],
   "size_mb": 71.0,
   "tracked_bloggers": 11,
   "mentions_by_blogger": {
-    "aleabitoreddit": 17164,
+    "aleabitoreddit": 17167,
     "zephyr_z9": 552,
     "StockMKTNewz": 10158,
     "KawzInvests": 860,
     "ren_stocks": 2490,
-    "jukan05": 2003,
+    "jukan05": 2009,
     "octopusycc": 1058,
     "unusual_whales": 887,
     "michaelsikand": 1277,
@@ -65,20 +65,20 @@
   "price_scope": {
     "window_days": 30,
     "min_mentions": 50,
-    "tickers": 813,
+    "tickers": 814,
     "status_counts": {
-      "partial": 346,
-      "ok": 4,
+      "partial": 347,
       "unavailable": 8,
-      "unverified_symbol": 455
+      "unverified_symbol": 456,
+      "ok": 3
     },
     "pending": 0,
     "reason_counts": {
       "stale_series_latest_close=2026-11-13": 152,
-      "EODHD 402 (account quota or subscription limit)": 11,
+      "EODHD 402 (account quota or subscription limit)": 12,
       "stale_series_latest_close=2026-11-12": 144,
       "no_daily_closes_returned": 4,
-      "unverified_instrument_identity": 455,
+      "unverified_instrument_identity": 456,
       "provider_symbol_not_found_after_search": 4,
       "stale_series_latest_close=2026-11-05": 1,
       "stale_series_latest_close=2026-10-22": 1,
@@ -113,22 +113,23 @@
   "price_history_52w": {
     "report_window_days": 28,
     "weeks": 52,
-    "asof": "2026-12-03",
-    "target_start": "2025-12-04",
-    "tickers": 23,
+    "asof": "2026-12-04",
+    "target_start": "2025-12-05",
+    "tickers": 22,
     "status_counts": {
       "ok": 19,
       "insufficient_history": 2,
-      "unavailable": 2
+      "unavailable": 1
     },
     "missing_reason": 0,
     "provider_state_counts": {
-      "supported": 21,
-      "unsupported": 2
+      "supported": 20,
+      "deferred": 1,
+      "unsupported": 1
     },
-    "retry_queue": 2,
+    "retry_queue": 1,
     "scope_counts": {
-      "monthly_consensus": 21,
+      "monthly_consensus": 20,
       "top_pick_cards": 11,
       "top_pick_unique": 7,
       "overlap": 5
