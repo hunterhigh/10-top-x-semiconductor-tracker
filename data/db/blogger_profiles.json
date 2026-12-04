@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-04T12:07:44.716157+00:00",
+    "generated_at": "2026-12-04T15:08:07.635777+00:00",
     "note": "Automatic coverage statistics for the tracked public-post sample. They are not source-quality or performance scores."
   },
   "profiles": [
@@ -10,12 +10,12 @@
       "sample": {
         "first_date": "2025-07-02",
         "last_date": "2026-12-04",
-        "mentions": 17174,
-        "unique_original_posts": 5923,
+        "mentions": 17178,
+        "unique_original_posts": 5925,
         "original_link_rate": 1.0,
         "explicit_stance_counts": {
           "bullish": 7015,
-          "bearish": 831,
+          "bearish": 832,
           "neutral": 374
         },
         "top_tickers": [
@@ -29,7 +29,7 @@
           },
           {
             "ticker": "LITE",
-            "mentions": 693
+            "mentions": 695
           },
           {
             "ticker": "NVDA",
@@ -41,7 +41,7 @@
           },
           {
             "ticker": "AXTI",
-            "mentions": 586
+            "mentions": 587
           },
           {
             "ticker": "IREN",
@@ -67,7 +67,7 @@
           },
           {
             "industry": "Optical Comms/CPO",
-            "mentions": 693
+            "mentions": 695
           },
           {
             "industry": "AI Chips",
@@ -79,6 +79,18 @@
           }
         ],
         "recent_posts": [
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/aleabitoreddit/status/2128842871990268186",
+            "text": "@viper364512941 No, they co-exist, but CW will be dominant by volume (from Sumitomo Electric slides)\n\n$LITE was expecting EML to regain share for 3.2T but I think that's partly cope https://t.co/YZRUsMfItf",
+            "ticker": "LITE"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/aleabitoreddit/status/2128829756334621065",
+            "text": "Just as I mentioned Cambridge (Chinese optical module maker) buying up merchant CW laser capacity... \n\nCIG also announced an expanded agreement with Casela today, a Chinese private laser supplier (who buys from $AXTI)\n\nfor laser supply procurement: \n- 2027: 75/100 mW laser supply commitment increased by 50%.\n- 2028: 75/100 mW laser supply commitment increased by 66.7%.\n\nwhile locking in rights for their future 200mW lasers in trial production, valuing the company at $1.275 billion (off ~$21M 2026 revenue Jan-Sept) after the sale to OmniVision. \n\nIt's interesting that there are multiple little to no revenue 70mW/100mW Chinese laser suppliers now worth $1B+ before they ramp. \n\nI think markets know $LITE / $COHR UHP lasers are scarce, but we're seeing supply chain acceleration into 2028 for any lower range capacity coming online.",
+            "ticker": "AXTI"
+          },
           {
             "date": "2026-12-04",
             "url": "https://x.com/aleabitoreddit/status/2128806119925555534",
@@ -138,18 +150,6 @@
             "url": "https://x.com/aleabitoreddit/status/2128362802234769832",
             "text": "@padredelaverde2 This seems like a pretty urgent signal from $NET CEO lol https://t.co/QJ20E1mgG9",
             "ticker": "NET"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/aleabitoreddit/status/2128359756494762374",
-            "text": "Well looks like post-quantum hardware replacement cycle is incoming... \n\nFew years ahead of schedule, thanks $ANT!\n\nThere's a lot more pure play PQC exposure in US (like $LAES, which I don't own), and others in mass production in Korea that should be interesting\n\nBut having Anthropic, Amazon, Apple, Google, Microsoft, OpenAI, and others all urge transition to post-quantum cryptography... \n\nalongside the NSA explicitly mentioning hardware upgrades if necessary, should sound some alarms. \n\nFun times, just pulled out my older subscriber note + MS, that was more generic. (not advice, I do have short-term tactical exposure)",
-            "ticker": "ANT"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/aleabitoreddit/status/2128064270047035672",
-            "text": "Little late on $MRVL note but industry read through:\n\n- Assumes hyperscaler capex growth moderates to approximately 15–20% from 2028 onward\n\nThis is probably going to get interpreted negatively by everyone in headlines. Despite $MRVL previously modeling this back in October.\n\nRegardless still a bearish-tilt of caution, which is still positive relative to some sellside projecting aggregate capex declines. \n\nOn Networking: \n- Scale-out interconnect revenue projected to double in both 2026 then 2027\n- Scale-up optics going from $0 -> $1B+ annualized revenue run rate by end-2027 -> multiple billions in 2028 \n\nEven if aggregate capex drops, you're still going from $0 -> multi billion in revenue opportunity in 2 years from scale up. \n\nThis is what I mean by aggregate optical TAM goes up exponentially despite aggregate AI capex moderating.\n\n- \"The transition from copper to optical connectivity represents a technology inflection that creates significant growth opportunities independent of the rate of overall CapEx growth\" \n\n- \"So, even if CapEx slows and accelerator growth slows in 2028... by the time you get to 2028, 800G will start to roll off even more, and 1.6T will be rolling in.\" \n\nBut nuance is scale out in optical sectors remains more sensitive to capex trends. \n\nin terms of durability:\n\n- \"800G has been a real nice surprise how long it has lasted.\" It also expects sustained strength in both 800G and 1.6T throughout 2027.\n\nWith sovereign DCs coming online I expect tail end for demand for lower generations like 800G and eventually 1.6T to persist, despite 3.2T and onwards coming out.\n_\n\n- \"Based on these customer decisions, we believe there is no longer a market for dedicated UALink switches.\"\n- \"But when you talk about scaling XPUs, you're talking about PCIe basically being at the end of the line\"\n\nuhh take these 2 with a grain of salt, probably a lot of disagreement with others where industry is heading, depending who you ask. \n\n- \"It's still very tight from a capacity standpoint. We haven't seen really any fundamental relief there per se.\"\n- \"Customer interest in NPO and CPO solutions for scale-up networking continues to accelerate\"\n- \"And as recently as this past week, series of customer meetings, and people are coming to us with even bigger numbers for next year and saying, 'Can you help us?'\"\n- \"The majority of the incremental upside... 1.6T interconnect solutions and scale-out networks... scale-up optics ... Ethernet-based scale-out and scale-up switching solutions.\"\n\nTLDR:\n- Bullish on optical supply chains. \n\nI'll keep making the argument markets are interpreting it wrong, and we'll see aggregate optical TAM acceleration despite aggregate AI capex projections. \n\nGlad to hear a lot of folks from $LITE to $MRVL and others making a similar statement regarding demand acceleration and durability.",
-            "ticker": "LITE"
           }
         ]
       },
@@ -312,8 +312,8 @@
       "sample": {
         "first_date": "2026-06-10",
         "last_date": "2026-12-04",
-        "mentions": 2010,
-        "unique_original_posts": 1090,
+        "mentions": 2011,
+        "unique_original_posts": 1091,
         "original_link_rate": 1.0,
         "explicit_stance_counts": {
           "bullish": 182,
@@ -383,6 +383,12 @@
         "recent_posts": [
           {
             "date": "2026-12-04",
+            "url": "https://x.com/jukan05/status/2128827532745265209",
+            "text": "RT @GreenDotCap1tal: OAI ads went from $1Bn of ARR at the end of August to $3Bn. Their consumer business is also still growing users and is…",
+            "ticker": "OAI"
+          },
+          {
+            "date": "2026-12-04",
             "url": "https://x.com/jukan05/status/2128800442318799015",
             "text": "\"A third round of mediation between Micron and a union in Taoyuan, Taiwan, ended without agreement on December 4, and the union now plans an open-ended hunger strike starting December 7.\"\n\n$MU https://t.co/ILr4dlp5p5",
             "ticker": "MU"
@@ -446,12 +452,6 @@
             "url": "https://x.com/jukan05/status/2128260277032595489",
             "text": "- Samsung Foundry is nearing breakeven\n\n- However, a true turnaround to profitability and meaningful earnings generation won't kick in until 2028, after next year's depreciation is reflected.\n\nhttps://t.co/HvxpvwmVv6",
             "ticker": "005930"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/jukan05/status/2128125252106658089",
-            "text": "@Alex_Intel_ Hearing rumors that China placed orders for Intel GPUs...",
-            "ticker": "INTC"
           }
         ]
       },
@@ -764,19 +764,19 @@
       "signal_type": "opinion",
       "sample": {
         "first_date": "2026-06-10",
-        "last_date": "2026-12-03",
-        "mentions": 2490,
-        "unique_original_posts": 1050,
+        "last_date": "2026-12-04",
+        "mentions": 2497,
+        "unique_original_posts": 1054,
         "original_link_rate": 1.0,
         "explicit_stance_counts": {
-          "bullish": 1374,
+          "bullish": 1378,
           "neutral": 73,
           "bearish": 81
         },
         "top_tickers": [
           {
             "ticker": "NBIS",
-            "mentions": 375
+            "mentions": 376
           },
           {
             "ticker": "SNDK",
@@ -804,13 +804,13 @@
           },
           {
             "ticker": "BE",
-            "mentions": 59
+            "mentions": 60
           }
         ],
         "top_industries": [
           {
             "industry": "AI Cloud/GPU",
-            "mentions": 375
+            "mentions": 376
           },
           {
             "industry": "Memory",
@@ -834,6 +834,30 @@
           }
         ],
         "recent_posts": [
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/ren_stocks/status/2128864669372723600",
+            "text": "@KevinD52617 Oh shhhhh… send it below 80 and I’ll buy.",
+            "ticker": "ANT"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/ren_stocks/status/2128861908384260575",
+            "text": "$ANT\n\nCan someone tell Anthropic that today is supposed to be a red day?\n\nLet me in mfs. https://t.co/QKgE4aH5Wg",
+            "ticker": "ANT"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/ren_stocks/status/2128854323081707874",
+            "text": "$SPY $QQQ $SMH\n\nUS LOST 6,000 JOBS IN NOVEMBER 🟢\n\nWe actually lost 6K jobs in November when everyone expected +90K. And September and October got revised down another 78K on top of that.\n\nUnemployment dropped to 4%, because people just stopped looking. About 300K people just left the labor force.\n\nWages are barely growing too, 3% a year, the slowest since 2021. With inflation near 4%, people have been falling behind for 8 months straight.\n\nThis inflation isn't coming from jobs, it's coming from energy. Hiking rates won't make gas cheaper. It'll just hurt a job market that's already stuck.\n\nSo is the Fed REALLY going to hike into this on Wednesday? \n\nDUDE, wrong fire to put out.",
+            "ticker": "QQQ"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/ren_stocks/status/2128840564984402130",
+            "text": "$NBIS THE DELAY WAS NOT A CANCELLATION. IT WAS A SWITCH TO A CLEANER, QUIETER POWER SOURCE.\n\nSemiAnalysis back at it again.\n\nHere is another take at a Vinland update.\n\nThe delay at the Microsoft site in New Jersey is about power timing, not a cancellation. \n\nThey're switching to Bloom fuel cells, with about 150 MW running by year-end and the full ~300 MW site by Q2 2027.\n\nThe people in the known are projecting 160 MW by end of year.\n\nYes, residents filed a class action over the 62 gas generators on site. \n\nThe way I see it, $BE is a big part of the solution, fuel cells make power without burning anything, so they should be much quieter.\n\nRosenblatt kept its Buy and $304 target.\n\nA lot of noice, but I guess someone profits from the volatility 🥱",
+            "ticker": "BE"
+          },
           {
             "date": "2026-12-03",
             "url": "https://x.com/ren_stocks/status/2128699643689050503",
@@ -881,30 +905,6 @@
             "url": "https://x.com/ren_stocks/status/2128494605868126429",
             "text": "@MarkosAAIG Being 1/3 of AWS of AI is still a dream come true for NBIS.",
             "ticker": "NBIS"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/ren_stocks/status/2128324094110179507",
-            "text": "$NBIS WANTS TO BECOME THE AWS OF AI, AND THIS IS HOW THEY'RE DOING IT.\n\nThink about how big companies actually buy tech. They don't go to a website and sign up. They call the reseller they've worked with for years.\n\nSo Nebius went straight to those guys: CDW, World Wide Technology, TD SYNNEX, plus regional partners in Europe and the Middle East.\n\nAnd it's already paying off. A global investment firm signed a multiyear deal through CDW. A stealth AI company and a robotics startup came in the same way.\n\nOn top of that, it works with what companies already use, like Palantir, Wiz and Datadog.\n\nThat's exactly how AWS ended up in every enterprise. Nebius is just doing it for AI.\n\nI don't think people will be calling it a \"neocloud\" for much longer.\n\nNBIS is an AI CLOUD.\n\nBullish ⚡️",
-            "ticker": "NBIS"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/ren_stocks/status/2128263381207421277",
-            "text": "Street discloses a “passive” 5.8% stake in Nebius $NBIS\n\nI don’t know how I feel about this. https://t.co/6ZHn2ZgdU1",
-            "ticker": "NBIS"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/ren_stocks/status/2128231669735760328",
-            "text": "Let me get this straight: $CRWV just drew over $8B of orders for a $4.3B loan at ~7.6%, rated Baa1 by Moody's, three notches above junk. And everyone is calling CoreWeave distressed?\n\nTo be fair, its regular bonds still pay ~15%.\n\nThe difference? This loan is backed by Nvidia chips running a Meta contract. Turns out lenders are happy to fund AI compute when Meta is the one paying.\n\nIts contracts borrow like investment grade. \n\nThat's not what distressed looks like.",
-            "ticker": "CRWV"
-          },
-          {
-            "date": "2026-12-02",
-            "url": "https://x.com/ren_stocks/status/2128195156826259506",
-            "text": "$MU\n\nTHIS TIME IS NOT CYCLICAL.\n\nSpoke with a couple of people from Micron. \n\nParaphrasing their take:\n\n\"We've always known our business is cyclical, and we've planned around it. But this time is different. We don't see supply catching up with demand any time soon, and we're more than happy we had the foresight to invest heavily in the US with two new fabs.\n\nOur worries aren't on the supply side. Everything needs memory: physical AI, edge computing, autonomous cars, now even data centers in space. Our worries are more about the political landscape and local regulations.\"\n\nWhen demand is not the problem, then everything else is just a task.\n\nI can't emphasize enough what it means when people inside one of the biggest companies in the world say this time IS DIFFERENT.",
-            "ticker": "MU"
           }
         ]
       },
@@ -915,9 +915,9 @@
       "signal_type": "opinion",
       "sample": {
         "first_date": "2026-06-11",
-        "last_date": "2026-12-03",
-        "mentions": 1058,
-        "unique_original_posts": 538,
+        "last_date": "2026-12-04",
+        "mentions": 1059,
+        "unique_original_posts": 539,
         "original_link_rate": 1.0,
         "explicit_stance_counts": {
           "bullish": 262,
@@ -986,6 +986,12 @@
         ],
         "recent_posts": [
           {
+            "date": "2026-12-04",
+            "url": "https://x.com/octopusycc/status/2128866570197930361",
+            "text": "SPX 期权市场似乎在押注下一周暴跌\n\n可能在押注7300- 级别的暴跌",
+            "ticker": "SPX"
+          },
+          {
             "date": "2026-12-03",
             "url": "https://x.com/octopusycc/status/2128534626302083450",
             "text": "你不能因为讨厌一个公司就做空一个公司\n\n我们都讨厌A% 都讨厌Dario \n\n但是这并不妨碍 Anthropic将会是一个杀手级的公司 \n\n也将会成长成一个杀手级的公司\n\n只有电影和动漫里，邪不压正\n\n在现实中，输的那一方才叫蚩尤\n\n可惜的是，或许几乎人类所有人都会输了\n\n———————————\n\nNFA\n\n也不针对任何短线交易指引",
@@ -1050,12 +1056,6 @@
             "url": "https://x.com/octopusycc/status/2127435108026355766",
             "text": "今晚 MSCI 调仓，$ANT 也是重点。按机构上市前测算，这轮纳入对应约17亿美元潜在买盘，今天收盘实施、12月1日生效。\n\n我连续两周都在讲，ANT不该在83美元下方待太久。相比SPCX，它拿到了更好的IPO条件和机构支持，所以它在并入指数之前，会很强势。\n\n不过，最近几条消息也要一起看。\n\n本月Fable/Mythos 5.2已经发布，但Dario今天确认，下一代模型预训练从11月推到明年1月，至少延迟六周，部分新模型发布也被推后，理由是加强安全防护。产品迭代的节奏，开始出现变数。\n\n封号和API限制也有实际动作。公司10月披露已封禁数万个蒸馏相关账号，11月进一步强化API反蒸馏校验，还承认拒绝了万亿级token的付费蒸馏流量。保护模型能力，也意味着主动放弃一部分收入。\n\n算力扩张同样遇到阻力：ANT拟入驻的澳洲1.44GW数据中心园区，审批被要求暂停60个工作日，新增算力何时落地又多了一层不确定性。\n\n北京时间12月1日凌晨4:50—5:00，重点看ANT自己的收盘竞价买卖不平衡。\n\n到时候我也会直播\n\n——————————————\n\n按照目前掌握的信息， $ANT  的第一次财报可能会差点意思，低于预期。\n\n所以依然要保持警惕，保持敏捷。\n\nANT的强势，只到今天为止。\n\nUSDT买美股 链上美股用麦通：https://t.co/Mj4Dor3pti\n\n@MSX_CN",
             "ticker": "ANT"
-          },
-          {
-            "date": "2026-11-30",
-            "url": "https://x.com/octopusycc/status/2127433507568058442",
-            "text": "好死，早该杀了\n\n英伟达(NVDA.O)正考虑对其董事会进行全面调整。英伟达(NVDA.O)正考虑更换现任董事会成员。",
-            "ticker": "NVDA"
           }
         ]
       },
@@ -1666,15 +1666,15 @@
       "signal_type": "news",
       "sample": {
         "first_date": "2026-06-10",
-        "last_date": "2026-12-03",
-        "mentions": 10158,
-        "unique_original_posts": 3925,
+        "last_date": "2026-12-04",
+        "mentions": 10166,
+        "unique_original_posts": 3932,
         "original_link_rate": 1.0,
         "explicit_stance_counts": null,
         "top_tickers": [
           {
             "ticker": "NVDA",
-            "mentions": 469
+            "mentions": 470
           },
           {
             "ticker": "SPCX",
@@ -1712,7 +1712,7 @@
           },
           {
             "industry": "AI Chips",
-            "mentions": 469
+            "mentions": 470
           },
           {
             "industry": "Memory/HBM",
@@ -1732,6 +1732,48 @@
           }
         ],
         "recent_posts": [
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128864588061909258",
+            "text": "The NASDAQ 100 is down by more than 2% so far in today's early trading https://t.co/EHZkRmAAXA",
+            "ticker": "NDX"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128862645163815188",
+            "text": "I helped ring the closing bell at the NASDAQ on October 13th right near the most recent all time highs\n\nThe NASDAQ 100 is currently 10% lower than when I rang the bell 😅\n\nI apologize but do remember ... I did warn you \n\nI will make sure to let you all know the next time I ring the bell to open or close the market",
+            "ticker": "NDX"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128860850815664434",
+            "text": "Nebius $NBIS stock is down by more than 10% 🔴 to start trading today https://t.co/nnhvrBTUFp",
+            "ticker": "NBIS"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128851857913381351",
+            "text": "Nvidia $NVDA is reportedly expected to delay its 10Q filing which is due today - Semafor",
+            "ticker": "NVDA"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128841585722904727",
+            "text": "CME GROUP RECENTLY LAUNCHED NEW E-NANO CONTRACTS\n\nE-nano equity index futures are 1/100th the size of a standard E-mini contract and 1/10th the size of a Micro E-Mini.\n\nWith the S&P 500 at 7,000:\n\n- Standard E-mini: $350,000 per contract\n- Micro E-mini: $35,000 per contract\n- E-nano: $3,500 per contract\n\nThe four contracts:\n\n- S&P 500 (NES): $0.25 per tick\n- Nasdaq-100 (NNQ): $0.10 per tick\n- Russell 2000 (N2K): $0.10 per tick\n- Dow (NDOW): $0.10 per tick\n\nThis is what CME Group says are the benefits:\n\n- Smaller sizes that work for smaller accounts\n- Trading nearly 23 hours a day, Sunday through Friday, to react to overnight news\n- Easier to scale in and out of positions a little at a time",
+            "ticker": "CME"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128835191019831618",
+            "text": "Joby Aviation just posted this:\n\n\"Preparations are underway to resume flight test operations in the United Arab Emirates\" https://t.co/oz332akaLC",
+            "ticker": "JOBY"
+          },
+          {
+            "date": "2026-12-04",
+            "url": "https://x.com/StockMKTNewz/status/2128830220299907243",
+            "text": "Cathie Wood and Ark Invest bought 285,752 shares of Circle $CRCL yesterday\n\nCathie Wood and Ark Invest bought 134416 shares of Coinbase $COIN yesterday",
+            "ticker": "COIN"
+          },
           {
             "date": "2026-12-03",
             "url": "https://x.com/StockMKTNewz/status/2128660558958440703",
@@ -1761,48 +1803,6 @@
             "url": "https://x.com/StockMKTNewz/status/2128607595531468823",
             "text": "Elon Musk just said Tesla $TSLA expects to \"grow human headcount substantially\" https://t.co/YaQWWnOwNS",
             "ticker": "TSLA"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128599750664765899",
-            "text": "Tesla's $TSLA Chair said the company will not answer questions about a potential merger with SpaceX $SPCX at their annual shareholder meeting which is going on right now https://t.co/EHPJu0a6F8",
-            "ticker": "SPCX"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128596706732167421",
-            "text": "RT @WOLF_Financial: DOCUSIGN $DOCU JUST REPORTED Q3 EARNINGS\n\n- Revenue: $896.9M, beating expectations of $889M 🟢\n- Adj EPS: $1.25, beating…",
-            "ticker": "DOCU"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128593246578454809",
-            "text": "GE Vernova $GEV CEO Scott Strazik said the company's total backlog is expected to grow to at least $250 Billion in 2027 - Reuters https://t.co/TO1rTCGeEk",
-            "ticker": "GEV"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128587070864056346",
-            "text": "Nvidia $NVDA just put out this statement:\n\n\"Over the course of this week, Jensen answered 15 hours of Congress’s questions, and NVIDIA General Counsel Tim Teter provided an additional 10 hours of testimony.\n\nJensen’s testimony today shows the company’s broad commitment to partner with government to promote national security and American technology leadership. \n\nOver the course of the day, Jensen made clear NVIDIA’s compliance with export control laws and its new measures to further strengthen our national security safeguards.   \n\nSpecifically, Jensen laid out four pillars needed to create greater certainty to further safeguard the supply chain.\n\n- First, every chip company must comply with export controls\n- Second, NVIDIA and other companies need to ensure customers do as well\n- Third, the company created a new piece of technology called Fleet Intelligence to enable it to verify the identity and location of the company’s chips\n- And finally, the company has established  a global intelligence organization with expert and long-term intelligence community veterans who are now working at our company, monitoring the global supply chain and working with the US government so that we can, in partnership, identify leakages so that we can bring the appropriate actions to bear.\"",
-            "ticker": "NVDA"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128584958964855185",
-            "text": "All these stocks hit new 52 WEEK LOWS at some point today\n\nStrategy $MSTR\nHormel Foods $HRL\nLas Vegas Sands $LVS\nBurlington Stores $BURL\nHuntington Bancshares $HBAN\nFirst Horizon $FHN\nGaming &amp; Leisure Properties $GLPI\nBlackstone Secured Lending $BXSL\nIngredion $INGR",
-            "ticker": "BURL"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128582884294275502",
-            "text": "All these stocks hit new 52 WEEK HIGHS at some point today\n\nPalo Alto $PANW\nSentinelOne $S\nCloudflare $NET\nZscaler $ZS\nOkta $OKTA\nProcter & Gamble $PG\nNetskope $NTSK\nGen Digital $GEN\nTenable $TENB\nRoivant $ROIV\nSailPoint $SAIL\nBiogen $BIIB\nGenmab $GMAB\nSanofi $SNY\nTarget $TGT\nAmneal Pharmaceuticals $AMRX\nProcore $PCOR\nJFrog $FROG\nAxalta Coating $AXTA\nSharkNinja $SN\nScience Applications $SAIC\nEssential $WTRG\nLife Time Group $LTH\nCDW $CDW\nEmerson $EMR\nCoca-Cola Europacific $CCEP\nOGE Energy $OGE\nCommvault $CVLT\nAmerican Water $AWK\nKymera $KYMR\ne.l.f. Beauty $ELF\nQualys $QLYS\nRalliant $RAL\nExpeditors $EXPD\nUS Foods $USFD\nITT $ITT\nMotorola $MSI\nargenx $ARGX\nDuPont $DD\nAir Products $APD\nKiniksa Pharmaceuticals $KNSA\nCACI $CACI\nRyder System $R\nNordson $NDSN",
-            "ticker": "AMRX"
-          },
-          {
-            "date": "2026-12-03",
-            "url": "https://x.com/StockMKTNewz/status/2128576819808837780",
-            "text": "Meta Platforms's $META chief technology officer Andrew Bosworth said today that the company's relationship with Apple $AAPL is improving \"day by day\" - Bloomberg https://t.co/NT2bedV5a4",
-            "ticker": "AAPL"
           }
         ]
       },
