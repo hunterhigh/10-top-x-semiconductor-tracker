@@ -3,7 +3,7 @@
   "unmapped": [
     {
       "symbol": "DIA",
-      "mentions": 64,
+      "mentions": 65,
       "company_name_hint": "SPDR Dow Jones Industrial Average ETF"
     },
     {
@@ -42,6 +42,11 @@
       "company_name_hint": "Occidental Petroleum"
     },
     {
+      "symbol": "SPXU",
+      "mentions": 16,
+      "company_name_hint": "ProShares UltraPro Short S&P 500"
+    },
+    {
       "symbol": "CRL",
       "mentions": 16,
       "company_name_hint": "Charles River Laboratories"
@@ -55,11 +60,6 @@
       "symbol": "CI",
       "mentions": 15,
       "company_name_hint": "Cigna Group"
-    },
-    {
-      "symbol": "SPXU",
-      "mentions": 15,
-      "company_name_hint": "ProShares UltraPro Short S&P 500"
     },
     {
       "symbol": "WAT",
@@ -5870,7 +5870,7 @@
       "symbol": "IWM",
       "instrument_id": "UNVERIFIED:IWM",
       "company_name_hint": "iShares Russell 2000 ETF",
-      "mentions": 70,
+      "mentions": 71,
       "verification_status": "identified"
     },
     {
@@ -5891,7 +5891,7 @@
       "symbol": "DIA",
       "instrument_id": "UNVERIFIED:DIA",
       "company_name_hint": "SPDR Dow Jones Industrial Average ETF",
-      "mentions": 64,
+      "mentions": 65,
       "verification_status": "unverified"
     },
     {
@@ -5933,7 +5933,7 @@
       "symbol": "SOXS",
       "instrument_id": "UNVERIFIED:SOXS",
       "company_name_hint": "Direxion Daily Semiconductor Bear 3X Shares",
-      "mentions": 46,
+      "mentions": 47,
       "verification_status": "identified"
     },
     {
@@ -5982,7 +5982,7 @@
       "symbol": "SQQQ",
       "instrument_id": "UNVERIFIED:SQQQ",
       "company_name_hint": "ProShares UltraPro Short QQQ",
-      "mentions": 32,
+      "mentions": 33,
       "verification_status": "unverified"
     },
     {
@@ -6154,6 +6154,13 @@
       "verification_status": "identified"
     },
     {
+      "symbol": "SPXU",
+      "instrument_id": "UNVERIFIED:SPXU",
+      "company_name_hint": "ProShares UltraPro Short S&P 500",
+      "mentions": 16,
+      "verification_status": "unverified"
+    },
+    {
       "symbol": "ANTT",
       "instrument_id": "UNVERIFIED:ANTT",
       "company_name_hint": "Tradr 2x Long Anthropic Daily ETF",
@@ -6173,13 +6180,6 @@
       "company_name_hint": "DeepSeek",
       "mentions": 15,
       "verification_status": "identified"
-    },
-    {
-      "symbol": "SPXU",
-      "instrument_id": "UNVERIFIED:SPXU",
-      "company_name_hint": "ProShares UltraPro Short S&P 500",
-      "mentions": 15,
-      "verification_status": "unverified"
     },
     {
       "symbol": "WAT",
@@ -18806,11 +18806,11 @@
   "skipped_non_tickers": [
     {
       "symbol": "BTC",
-      "count": 144
+      "count": 147
     },
     {
       "symbol": "ETH",
-      "count": 70
+      "count": 71
     },
     {
       "symbol": "",

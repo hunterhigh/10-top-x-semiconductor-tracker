@@ -1,6 +1,6 @@
 {
   "ticker": "MSTR",
-  "cashtag": "mstr",
+  "cashtag": "$MSTR",
   "instrument": {
     "instrument_id": "US:MSTR",
     "display_code": "MSTR",
@@ -25,9 +25,9 @@
   "thesis_summary": null,
   "first_mention": "2025-07-02",
   "last_mention": "2026-12-04",
-  "total_mentions": 102,
+  "total_mentions": 103,
   "total_mentions_by_blogger": {
-    "aleabitoreddit": 41,
+    "aleabitoreddit": 42,
     "octopusycc": 28,
     "StockMKTNewz": 16,
     "asklivermore": 12,
@@ -36,7 +36,7 @@
     "DJTRadar": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 84,
+    "opinion": 85,
     "news": 16,
     "flow": 1,
     "disclosure": 1
@@ -2538,6 +2538,31 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2128990047374565635",
+      "blogger_id": "aleabitoreddit",
+      "date": "2026-12-04",
+      "created_at": "2026-12-04T18:09:16-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "hurting even more during crypto crash as a treasury company"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$MSTR",
+      "text": "Holy... I never thought we'd see $45K $BTC and $1.4K Ethereum again.\n\nTreasury companies like $MSTR are hurting even more\n\nWhat's the sentiment in chat around the ongoing crypto crash? https://t.co/Zyfgi0aHRg",
+      "url": "https://x.com/aleabitoreddit/status/2128990047374565635",
+      "kind": "post",
+      "engagement": {
+        "views": 112360,
+        "likes": 514,
+        "reposts": 17,
+        "replies": 102
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -3928,15 +3953,15 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-04T03:08:40.119951+00:00",
+  "price_updated_at": "2026-12-05T00:08:11.504399+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_history_52w": {
-    "requested_start": "2025-09-18",
-    "asof": "2026-09-17",
-    "attempted_at": "2026-09-18T03:16:43.498858+00:00",
+    "requested_start": "2025-12-05",
+    "asof": "2026-12-04",
+    "attempted_at": "2026-12-05T00:08:11.450441+00:00",
     "status": "ok",
-    "first_available_date": "2025-09-18",
-    "last_available_date": "2026-09-17",
+    "first_available_date": "2025-12-05",
+    "last_available_date": "2026-11-13",
     "reason": null
   },
   "price_source_state": {
@@ -3944,7 +3969,7 @@
     "provider_symbol": "MSTR",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-04T03:08:40.083170+00:00",
+    "checked_at": "2026-12-05T00:08:11.450441+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
