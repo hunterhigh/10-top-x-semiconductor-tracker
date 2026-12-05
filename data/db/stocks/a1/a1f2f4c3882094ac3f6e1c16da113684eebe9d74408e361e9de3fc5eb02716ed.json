@@ -1599,17 +1599,18 @@
       "close": 484.13
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "CNY",
-  "price_updated_at": "2026-12-04T00:07:52.477431+00:00",
+  "price_updated_at": "2026-12-05T03:08:13.363256+00:00",
   "price_source_state": {
     "provider": "eodhd",
-    "provider_symbol": "300308.SHE",
-    "status": "supported",
-    "reason": null,
-    "checked_at": "2026-12-04T00:07:51.387851+00:00",
-    "attempts": 0,
-    "next_retry_at": null,
+    "provider_symbol": "300308.SZ",
+    "status": "deferred",
+    "reason": "EODHD 402 (account quota or subscription limit)",
+    "checked_at": "2026-12-05T03:08:13.121779+00:00",
+    "attempts": 1,
+    "next_retry_at": "2026-12-05T06:08:13.121779+00:00",
     "http_status": null
-  }
+  },
+  "price_reason": "EODHD 402 (account quota or subscription limit)"
 }
