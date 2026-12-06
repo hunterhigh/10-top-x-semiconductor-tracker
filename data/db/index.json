@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
-  "generated_at": "2026-12-05T21:07:38.677267+00:00",
+  "generated_at": "2026-12-06T00:07:29.871181+00:00",
   "meta": {
     "tracked_bloggers": [
       "aleabitoreddit",
@@ -17,7 +17,7 @@
       "DJTRadar"
     ],
     "total_tickers": 2781,
-    "total_mentions": 40865,
+    "total_mentions": 40871,
     "dates": "ET (US Eastern); matches render/pipeline.py",
     "note": "Data layer only; windowed aggregation is computed by payload builders.",
     "stock_shards": {
@@ -27,7 +27,7 @@
       "warning": false,
       "within_limit": true
     },
-    "prices_updated_at": "2026-12-05T21:07:55.355612+00:00"
+    "prices_updated_at": "2026-12-06T00:07:43.041814+00:00"
   },
   "stocks": {
     "US:NVDA": {
@@ -46,7 +46,7 @@
         "price_symbol": "NVDA",
         "verification_status": "verified"
       },
-      "cashtag": "Nvidia",
+      "cashtag": "Blackwell GPUs (GB300-class)",
       "price_symbol": "NVDA",
       "exchange": "US",
       "currency": "USD",
@@ -56,12 +56,12 @@
       "industry": "AI Chips",
       "first_mention": "2025-07-21",
       "last_mention": "2026-12-05",
-      "total_mentions": 2087,
+      "total_mentions": 2088,
       "blogger_count": 13,
       "total_mentions_by_blogger": {
         "aleabitoreddit": 673,
         "StockMKTNewz": 474,
-        "jukan05": 212,
+        "jukan05": 213,
         "balder": 194,
         "ren_stocks": 153,
         "zephyr_z9": 70,
@@ -95,7 +95,7 @@
         "price_symbol": "NBIS",
         "verification_status": "verified"
       },
-      "cashtag": "NBIS",
+      "cashtag": "$NBIS",
       "price_symbol": "NBIS",
       "exchange": "US",
       "currency": "USD",
@@ -104,11 +104,11 @@
       "company": "Nebius",
       "industry": "AI Cloud/GPU",
       "first_mention": "2025-07-21",
-      "last_mention": "2026-12-04",
-      "total_mentions": 1412,
+      "last_mention": "2026-12-05",
+      "total_mentions": 1413,
       "blogger_count": 11,
       "total_mentions_by_blogger": {
-        "aleabitoreddit": 863,
+        "aleabitoreddit": 864,
         "ren_stocks": 376,
         "StockMKTNewz": 55,
         "balder": 42,
@@ -163,7 +163,7 @@
         "michaelsikand": 1,
         "asklivermore": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "Nasdaq Stockholm:SIVE",
       "hash": "09dccbba67e14017f5b260cd0cc6835ad74cec6ad467527b9edc1f3b5958fb25",
       "path": "stocks/09/09dccbba67e14017f5b260cd0cc6835ad74cec6ad467527b9edc1f3b5958fb25.json",
@@ -435,13 +435,13 @@
       "company": "Space Exploration Technologies Corp",
       "industry": null,
       "first_mention": "2025-12-02",
-      "last_mention": "2026-12-04",
-      "total_mentions": 655,
+      "last_mention": "2026-12-05",
+      "total_mentions": 656,
       "blogger_count": 12,
       "total_mentions_by_blogger": {
         "StockMKTNewz": 288,
         "unusual_whales": 81,
-        "aleabitoreddit": 75,
+        "aleabitoreddit": 76,
         "michaelsikand": 58,
         "balder": 48,
         "octopusycc": 35,
@@ -768,13 +768,13 @@
       "industry": "GPU/AI Chips",
       "first_mention": "2025-09-11",
       "last_mention": "2026-12-05",
-      "total_mentions": 555,
+      "total_mentions": 556,
       "blogger_count": 13,
       "total_mentions_by_blogger": {
         "aleabitoreddit": 203,
         "StockMKTNewz": 115,
         "ren_stocks": 56,
-        "jukan05": 53,
+        "jukan05": 54,
         "balder": 50,
         "octopusycc": 19,
         "zephyr_z9": 14,
@@ -1166,8 +1166,7 @@
       "price_status": "partial",
       "instrument_id": "KRX:005930",
       "hash": "2150fecd289e205d81c52e331c52f6add5f6748b79b5d95238ac0dadaaeac9c6",
-      "path": "stocks/21/2150fecd289e205d81c52e331c52f6add5f6748b79b5d95238ac0dadaaeac9c6.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/21/2150fecd289e205d81c52e331c52f6add5f6748b79b5d95238ac0dadaaeac9c6.json"
     },
     "US:AVGO": {
       "ticker": "AVGO",
@@ -1215,7 +1214,8 @@
       "price_status": "partial",
       "instrument_id": "US:AVGO",
       "hash": "32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e",
-      "path": "stocks/32/32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e.json"
+      "path": "stocks/32/32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e.json",
+      "price_history_52w_status": "ok"
     },
     "US:HOOD": {
       "ticker": "HOOD",
@@ -1349,8 +1349,7 @@
       "price_status": "partial",
       "instrument_id": "Euronext Paris:SOI",
       "hash": "d6b0507636e79bc92b8f374104f079974692792415cd46210183bd14a9683586",
-      "path": "stocks/d6/d6b0507636e79bc92b8f374104f079974692792415cd46210183bd14a9683586.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/d6/d6b0507636e79bc92b8f374104f079974692792415cd46210183bd14a9683586.json"
     },
     "US:RKLB": {
       "ticker": "RKLB",
@@ -1520,7 +1519,8 @@
       "price_status": "partial",
       "instrument_id": "US:AEHR",
       "hash": "6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d",
-      "path": "stocks/6a/6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d.json"
+      "path": "stocks/6a/6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d.json",
+      "price_history_52w_status": "ok"
     },
     "US:BE": {
       "ticker": "BE",
@@ -1774,7 +1774,8 @@
       "price_status": "partial",
       "instrument_id": "US:RDDT",
       "hash": "568644002db6771f0bca9eaf43d1d8c5d5d54de4b40f4670620d13727fff709b",
-      "path": "stocks/56/568644002db6771f0bca9eaf43d1d8c5d5d54de4b40f4670620d13727fff709b.json"
+      "path": "stocks/56/568644002db6771f0bca9eaf43d1d8c5d5d54de4b40f4670620d13727fff709b.json",
+      "price_history_52w_status": "ok"
     },
     "UNVERIFIED:SPX": {
       "ticker": "SPX",
@@ -2214,7 +2215,8 @@
       "price_status": "partial",
       "instrument_id": "US:CRCL",
       "hash": "bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe",
-      "path": "stocks/bf/bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe.json"
+      "path": "stocks/bf/bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe.json",
+      "price_history_52w_status": "ok"
     },
     "UNVERIFIED:ANTHROPIC": {
       "ticker": "ANTHROPIC",
@@ -2440,7 +2442,8 @@
       "price_status": "partial",
       "instrument_id": "US:DELL",
       "hash": "a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b",
-      "path": "stocks/a9/a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b.json"
+      "path": "stocks/a9/a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b.json",
+      "price_history_52w_status": "ok"
     },
     "US:GOOG": {
       "ticker": "GOOG",
@@ -2570,7 +2573,8 @@
       "price_status": "partial",
       "instrument_id": "US:ASML",
       "hash": "d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065",
-      "path": "stocks/d8/d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065.json"
+      "path": "stocks/d8/d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065.json",
+      "price_history_52w_status": "ok"
     },
     "US:COIN": {
       "ticker": "COIN",
@@ -2939,8 +2943,7 @@
       "price_status": "partial",
       "instrument_id": "US:NFLX",
       "hash": "dc477484fe5fc6dc3a7b6046c6877009fe42155cb0f17022d93dbd1bf048ad0a",
-      "path": "stocks/dc/dc477484fe5fc6dc3a7b6046c6877009fe42155cb0f17022d93dbd1bf048ad0a.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/dc/dc477484fe5fc6dc3a7b6046c6877009fe42155cb0f17022d93dbd1bf048ad0a.json"
     },
     "US:JPM": {
       "ticker": "JPM",
@@ -3194,7 +3197,8 @@
       "price_status": "partial",
       "instrument_id": "US:CRWD",
       "hash": "c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7",
-      "path": "stocks/c0/c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7.json"
+      "path": "stocks/c0/c0fd42cdf9c75e0ca630720ebc9fbd28918292d872218c3d82d44e7fa89de7f7.json",
+      "price_history_52w_status": "ok"
     },
     "US:GLW": {
       "ticker": "GLW",
@@ -3329,8 +3333,7 @@
       "price_status": "partial",
       "instrument_id": "US:CBRS",
       "hash": "75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf",
-      "path": "stocks/75/75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf.json",
-      "price_history_52w_status": "insufficient_history"
+      "path": "stocks/75/75a7fbb912f9c33b87702a9bcf21ae606733c7949e556cf64c42d1454a1154cf.json"
     },
     "US:SNAP": {
       "ticker": "SNAP",
@@ -4677,8 +4680,7 @@
       "price_status": "partial",
       "instrument_id": "US:LRCX",
       "hash": "2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6",
-      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json"
     },
     "US:PANW": {
       "ticker": "PANW",
@@ -4723,8 +4725,7 @@
       "price_status": "partial",
       "instrument_id": "US:PANW",
       "hash": "259ab86a071ebfbcb863d62f81f8fc175010da86780175b610d571f14dfd74c7",
-      "path": "stocks/25/259ab86a071ebfbcb863d62f81f8fc175010da86780175b610d571f14dfd74c7.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/25/259ab86a071ebfbcb863d62f81f8fc175010da86780175b610d571f14dfd74c7.json"
     },
     "US:SMTC": {
       "ticker": "SMTC",
@@ -5686,7 +5687,8 @@
       "price_status": "partial",
       "instrument_id": "US:LULU",
       "hash": "016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481",
-      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json"
+      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json",
+      "price_history_52w_status": "ok"
     },
     "US:AEVA": {
       "ticker": "AEVA",
@@ -6195,6 +6197,44 @@
       "hash": "47e27a0233a552eb26b22d4201106820298eaf44e6ae88f7d20ea3bf81b7c3b6",
       "path": "stocks/47/47e27a0233a552eb26b22d4201106820298eaf44e6ae88f7d20ea3bf81b7c3b6.json"
     },
+    "UNVERIFIED:YMTC": {
+      "ticker": "YMTC",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:YMTC",
+        "display_code": "YMTC",
+        "display_name": "Yangtze Memory Technologies Co.",
+        "display_market": "Market unverified",
+        "aliases": [
+          "YMTC"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "identified"
+      },
+      "cashtag": "YMTC",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "identified",
+      "company": "Yangtze Memory Technologies Co.",
+      "industry": null,
+      "first_mention": "2026-02-03",
+      "last_mention": "2026-12-05",
+      "total_mentions": 41,
+      "blogger_count": 3,
+      "total_mentions_by_blogger": {
+        "jukan05": 21,
+        "zephyr_z9": 14,
+        "aleabitoreddit": 6
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:YMTC",
+      "hash": "840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5",
+      "path": "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json"
+    },
     "US:APLD": {
       "ticker": "APLD",
       "instrument": {
@@ -6400,44 +6440,6 @@
       "instrument_id": "UNVERIFIED:OPENAI",
       "hash": "abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72",
       "path": "stocks/ab/abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72.json"
-    },
-    "UNVERIFIED:YMTC": {
-      "ticker": "YMTC",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:YMTC",
-        "display_code": "YMTC",
-        "display_name": "Yangtze Memory Technologies Co.",
-        "display_market": "Market unverified",
-        "aliases": [
-          "YMTC"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "identified"
-      },
-      "cashtag": "YMTC",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "identified",
-      "company": "Yangtze Memory Technologies Co.",
-      "industry": null,
-      "first_mention": "2026-02-03",
-      "last_mention": "2026-12-03",
-      "total_mentions": 40,
-      "blogger_count": 3,
-      "total_mentions_by_blogger": {
-        "jukan05": 20,
-        "zephyr_z9": 14,
-        "aleabitoreddit": 6
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:YMTC",
-      "hash": "840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5",
-      "path": "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json"
     },
     "US:KO": {
       "ticker": "KO",
@@ -9580,6 +9582,45 @@
       "hash": "e8719cceef1eb1a41a15c499b6397d870a9bd12b00a39140014a8979159567ca",
       "path": "stocks/e8/e8719cceef1eb1a41a15c499b6397d870a9bd12b00a39140014a8979159567ca.json"
     },
+    "UNVERIFIED:HUAWEI": {
+      "ticker": "HUAWEI",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:HUAWEI",
+        "display_code": "HUAWEI",
+        "display_name": "Huawei Technologies Co., Ltd.",
+        "display_market": "Market unverified",
+        "aliases": [
+          "HUAWEI"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "identified"
+      },
+      "cashtag": "Huawei",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "identified",
+      "company": "Huawei Technologies Co., Ltd.",
+      "industry": null,
+      "first_mention": "2026-06-14",
+      "last_mention": "2026-12-05",
+      "total_mentions": 21,
+      "blogger_count": 4,
+      "total_mentions_by_blogger": {
+        "zephyr_z9": 10,
+        "jukan05": 9,
+        "StockMKTNewz": 1,
+        "asklivermore": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:HUAWEI",
+      "hash": "a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd",
+      "path": "stocks/a7/a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd.json"
+    },
     "US:DAL": {
       "ticker": "DAL",
       "instrument": {
@@ -9693,45 +9734,6 @@
       "instrument_id": "UNVERIFIED:HALO",
       "hash": "85b2862594581d48d025046b0774546342983b541d744b5bef6349e596f0e15d",
       "path": "stocks/85/85b2862594581d48d025046b0774546342983b541d744b5bef6349e596f0e15d.json"
-    },
-    "UNVERIFIED:HUAWEI": {
-      "ticker": "HUAWEI",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:HUAWEI",
-        "display_code": "HUAWEI",
-        "display_name": "Huawei Technologies Co., Ltd.",
-        "display_market": "Market unverified",
-        "aliases": [
-          "HUAWEI"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "identified"
-      },
-      "cashtag": "Huawei",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "identified",
-      "company": "Huawei Technologies Co., Ltd.",
-      "industry": null,
-      "first_mention": "2026-06-14",
-      "last_mention": "2026-11-26",
-      "total_mentions": 20,
-      "blogger_count": 4,
-      "total_mentions_by_blogger": {
-        "zephyr_z9": 10,
-        "jukan05": 8,
-        "StockMKTNewz": 1,
-        "asklivermore": 1
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:HUAWEI",
-      "hash": "a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd",
-      "path": "stocks/a7/a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd.json"
     },
     "UNVERIFIED:IGV": {
       "ticker": "IGV",
@@ -11388,7 +11390,8 @@
       "price_status": "partial",
       "instrument_id": "US:OUST",
       "hash": "8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093",
-      "path": "stocks/8d/8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093.json"
+      "path": "stocks/8d/8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093.json",
+      "price_history_52w_status": "ok"
     },
     "US:TEM": {
       "ticker": "TEM",
@@ -113435,6 +113438,9 @@
     "BLACKSTONE SENIOR FLOATING RATE 2027 TERM FUND": [
       "US:BSL"
     ],
+    "BLACKWELL GPUS (GB300-CLASS)": [
+      "US:NVDA"
+    ],
     "BLADE AIR MOBILITY": [
       "UNVERIFIED:FLY"
     ],
@@ -136039,12 +136045,12 @@
     "stocks/42/42eff24b5795c278a96adc23563cbb381a453d8ec714b6723aa7560dc70912d2.json",
     "stocks/7d/7d87b50922cdf92a2a0504316773d0a718be353f2be0a62434ad0180b8e73f75.json",
     "stocks/47/47e27a0233a552eb26b22d4201106820298eaf44e6ae88f7d20ea3bf81b7c3b6.json",
+    "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json",
     "stocks/f5/f57c3f3014d6fbedb6b8f3a5812247e37236f9273477eac8e87680db6e0f4f00.json",
     "stocks/b7/b7a132da4ea2d41386481ff999e749913702957722f3a23b2f3876b463e70bb2.json",
     "stocks/28/289f3d8f3d8d2b13fa50618e1a05d1b784e9f26ce70dc59e2cd4ff4440724281.json",
     "stocks/fb/fbfeff48b4016758cc47fd294e894e853c401d2911fe7f6dae5297783449b9a8.json",
     "stocks/ab/abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72.json",
-    "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json",
     "stocks/73/737f423a83712b10c8a250a5e6116dafa9eae3becc48194bbc2ed5d42df06c98.json",
     "stocks/e1/e1138edef1058316eb4439a7f263a0c82f0758bcc5d6d9c7a27f8c62e9d50e1d.json",
     "stocks/bf/bff968a164c0c33e402ec8a0736357419ee12099e6c6b7b279094a2d2db50bb8.json",
@@ -136125,10 +136131,10 @@
     "stocks/da/da09837b668cc16e6b321a345c742c9641984d59ed7a3808476a19a408cd8c17.json",
     "stocks/cc/cc28e9e0a8d0f25c0a7f308f5af682bfb5fbd7c6d82c6cdd1208c456764d3d7c.json",
     "stocks/e8/e8719cceef1eb1a41a15c499b6397d870a9bd12b00a39140014a8979159567ca.json",
+    "stocks/a7/a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd.json",
     "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json",
     "stocks/fd/fdcde7291cef81553b5584bf02ef576963c476732627ac937ee41e8e830f0a15.json",
     "stocks/85/85b2862594581d48d025046b0774546342983b541d744b5bef6349e596f0e15d.json",
-    "stocks/a7/a790a35827c9fdf8f3e2b24d4893131dbe2a1d3a125cb988326f37b7e4ec78cd.json",
     "stocks/10/108b15f2ea7fa6660fc836a21fb93c7e65a3afae3742d3ad00a2cfe6f48c4da4.json",
     "stocks/6c/6c5156598cb58f0137989d1079f96718ef48c41033232a997301cc510df90b9e.json",
     "stocks/24/247154a98f4431b3672d52d3eaa917ad9301efffe50af03a423ab16fe6ed1f84.json",
