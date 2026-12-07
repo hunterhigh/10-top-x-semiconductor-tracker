@@ -25,10 +25,10 @@
   "thesis_summary": "当天主要在陈述供应链关系/背景,未明确表态。",
   "first_mention": "2025-07-21",
   "last_mention": "2026-12-07",
-  "total_mentions": 2100,
+  "total_mentions": 2102,
   "total_mentions_by_blogger": {
     "aleabitoreddit": 676,
-    "StockMKTNewz": 477,
+    "StockMKTNewz": 478,
     "jukan05": 214,
     "balder": 197,
     "ren_stocks": 155,
@@ -37,15 +37,15 @@
     "KawzInvests": 62,
     "michaelsikand": 61,
     "octopusycc": 56,
-    "DJTRadar": 26,
+    "DJTRadar": 27,
     "asklivermore": 25,
     "frank_trading": 11
   },
   "total_mentions_by_signal_type": {
     "opinion": 1527,
-    "news": 477,
+    "news": 478,
     "flow": 70,
-    "disclosure": 26
+    "disclosure": 27
   },
   "mentions": [
     {
@@ -49583,6 +49583,55 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2129976552079131061",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-07",
+      "created_at": "2026-12-07T11:29:17-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$NVDA",
+      "text": "NINJATRADER JUST LAUNCHED SINGLE-STOCK PERPETUAL FUTURES ON 10 OF THE BIGGEST US STOCKS\n\nThe 10 stocks at launch:\n\n• Tesla $TSLA\n• Nvidia $NVDA\n• Apple $AAPL\n• Amazon $AMZN\n• Microsoft $MSFT\n• Alphabet $GOOGL\n• Broadcom $AVGO\n• Micron $MU\n• Palantir $PLTR\n• SpaceX\n\nWhat it means in English:\n• No expiration dates or contract rolls, so you can hold as long as you want\n• Regular funding payments keep the contract price close to the stock's actual price\n• 24/5 trading\n• 25 cent intraday margins\n• $0 commissions and $0 exchange and clearing fees for the first 90 days\n\nLeverage magnifies gains and losses.",
+      "url": "https://x.com/StockMKTNewz/status/2129976552079131061",
+      "kind": "post",
+      "engagement": {
+        "views": 23578,
+        "likes": 56,
+        "reposts": 5,
+        "replies": 11
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2129987512609243507",
+      "blogger_id": "DJTRadar",
+      "date": "2026-12-07",
+      "created_at": "2026-12-07T12:12:50-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "Cramer's trust selling more than a third of its NVDA shares after saying they were not anxious to dump",
+        "Inverse Cramer thesis validated"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$NVDA",
+      "text": "One month ago Jim Cramer said his trust was \"not anxious to dump\" Nvidia.\n\nToday it's selling more than a THIRD of its $NVDA shares at around $131.\n\nInverse Cramer has never looked this good.",
+      "url": "https://x.com/DJTRadar/status/2129987512609243507",
+      "kind": "post",
+      "engagement": {
+        "views": 19340,
+        "likes": 96,
+        "reposts": 1,
+        "replies": 4
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -50925,12 +50974,12 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-07T15:08:14.553180+00:00",
+  "price_updated_at": "2026-12-07T18:07:36.022564+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_history_52w": {
     "requested_start": "2025-12-08",
     "asof": "2026-12-07",
-    "attempted_at": "2026-12-07T15:08:14.495699+00:00",
+    "attempted_at": "2026-12-07T18:07:35.991128+00:00",
     "status": "ok",
     "first_available_date": "2025-12-08",
     "last_available_date": "2026-11-13",
@@ -50941,7 +50990,7 @@
     "provider_symbol": "NVDA",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-07T15:08:14.495699+00:00",
+    "checked_at": "2026-12-07T18:07:35.991128+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
