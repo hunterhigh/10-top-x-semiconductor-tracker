@@ -1,6 +1,6 @@
 {
   "ticker": "GOOG",
-  "cashtag": "$GOOG",
+  "cashtag": "goog",
   "instrument": {
     "instrument_id": "US:GOOG",
     "display_code": "GOOG",
@@ -24,11 +24,11 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2025-09-10",
-  "last_mention": "2026-12-06",
-  "total_mentions": 122,
+  "last_mention": "2026-12-07",
+  "total_mentions": 123,
   "total_mentions_by_blogger": {
     "balder": 40,
-    "octopusycc": 26,
+    "octopusycc": 27,
     "michaelsikand": 25,
     "KawzInvests": 15,
     "StockMKTNewz": 9,
@@ -38,7 +38,7 @@
     "unusual_whales": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 112,
+    "opinion": 113,
     "news": 9,
     "flow": 1
   },
@@ -2978,6 +2978,31 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2130065175399244150",
+      "blogger_id": "octopusycc",
+      "date": "2026-12-07",
+      "created_at": "2026-12-07T17:21:27-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "FCF problem is quite serious"
+      ],
+      "is_risk": true,
+      "conviction": null,
+      "raw_mention": "goog",
+      "text": "@silverfang88 goog的fcf问题比较严重",
+      "url": "https://x.com/octopusycc/status/2130065175399244150",
+      "kind": "reply",
+      "engagement": {
+        "views": 290,
+        "likes": 0,
+        "reposts": 0,
+        "replies": 0
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -4308,14 +4333,14 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-07T21:08:07.424638+00:00",
+  "price_updated_at": "2026-12-08T00:08:05.793227+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_history_52w": {
-    "requested_start": "2025-11-26",
-    "asof": "2026-11-25",
-    "attempted_at": "2026-11-26T03:07:24.462421+00:00",
+    "requested_start": "2025-12-08",
+    "asof": "2026-12-07",
+    "attempted_at": "2026-12-08T00:08:05.738242+00:00",
     "status": "ok",
-    "first_available_date": "2025-11-26",
+    "first_available_date": "2025-12-08",
     "last_available_date": "2026-11-13",
     "reason": null
   },
@@ -4324,7 +4349,7 @@
     "provider_symbol": "GOOG",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-07T21:08:07.373631+00:00",
+    "checked_at": "2026-12-08T00:08:05.738242+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
