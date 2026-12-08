@@ -38224,5 +38224,49 @@
     "extractor_model": "claude-sonnet-4-6",
     "prompt_version": "extract-v2",
     "extracted_at": "2026-12-08T00:06:57.910322+00:00"
+  },
+  "2130136646750507265": {
+    "tweet_id": "2130136646750507265",
+    "has_investment_content": false,
+    "tickers": [],
+    "confidence": 0.95,
+    "blogger_id": "michaelsikand",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-08T03:06:56.621178+00:00"
+  },
+  "2130118134078361634": {
+    "tweet_id": "2130118134078361634",
+    "has_investment_content": true,
+    "tickers": [
+      {
+        "raw_mention": "$ANT",
+        "symbol": "ANT",
+        "company_name": "Antgroup (Ant Group)",
+        "stance": "neutral",
+        "mention_type": "background",
+        "reasons": [],
+        "is_risk": false,
+        "conviction_signal": null
+      },
+      {
+        "raw_mention": "BTC",
+        "symbol": "BTC",
+        "company_name": "Bitcoin",
+        "stance": "bearish",
+        "mention_type": "explicit_stance",
+        "reasons": [
+          "smart money was dumping since October after ANT discovered crypto vulnerabilities",
+          "BTC down 44% since Oct 1"
+        ],
+        "is_risk": false,
+        "conviction_signal": null
+      }
+    ],
+    "confidence": 0.7,
+    "blogger_id": "michaelsikand",
+    "extractor_model": "claude-sonnet-4-6",
+    "prompt_version": "extract-v2",
+    "extracted_at": "2026-12-08T03:06:56.621178+00:00"
   }
 }
