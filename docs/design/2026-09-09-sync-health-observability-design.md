@@ -134,7 +134,7 @@ Use `status=failed` when a core gate or publication fails. Preserve the last kno
 
 ### Interrupted or absent run
 
-The reporter cannot guarantee a terminal write after runner termination, workflow cancellation, or a platform-wide outage. A `running` state older than 60 minutes is therefore interpreted by the monitor as `WORKFLOW_STUCK/P1`. A `last_success_at` older than six hours is interpreted as `SYNC_MISSED/P1`, even if no new run ever wrote a failure.
+The reporter cannot guarantee a terminal write after runner termination, workflow cancellation, or a platform-wide outage. A `running` state older than 60 minutes is therefore interpreted by the monitor as `WORKFLOW_STUCK/P1`. A `last_success_at` older than six hours is interpreted as `SYNC_MISSED/P1`, even if no new run ever wrote a failure. The Cloudflare dispatcher also records `failed / SYNC_MISSED` when no run has reported for six hours, checked at each three-hour slot.
 
 Data whose ET cutoff is more than two calendar days behind the current date is interpreted as `DATA_STALE/P1`. Weekend and market-holiday exemptions are intentionally excluded from the first version; the two-day tolerance is the approved simple rule.
 

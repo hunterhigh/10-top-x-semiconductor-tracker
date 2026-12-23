@@ -5,6 +5,14 @@ This Worker is the only automatic scheduler. It dispatches the GitHub
 three-hour slot in Cloudflare KV. GitHub remains the only system that fetches,
 extracts, builds, validates, commits, and publishes tracker data.
 
+Before each dispatch it reads `sync_health.json` on `ops-health`. If no run has
+reported for more than six hours, it records `failed / P1 / SYNC_MISSED` once per
+incident. This covers runs that GitHub never starts (for example, a billing
+block), which cannot report their own failure. The next real run overwrites it.
+The existing token's Contents write permission is sufficient.
+
+Run the tests with Node 22.18 or later: `node --test cloudflare/trihourly-dispatcher/test/index.test.mjs`.
+
 ## One-time deployment
 
 1. Create a Cloudflare KV namespace named `x-traders-schedule-state`.
