@@ -1,330 +1,252 @@
 import importlib.util
 import json
+import os
+import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-import requests
-
 
 ROOT = Path(__file__).resolve().parents[1]
-FETCH_PATH = ROOT / "scripts" / "fetch_tweets.py"
-SPEC = importlib.util.spec_from_file_location("fetch_tweets", FETCH_PATH)
-FETCH = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader
-SPEC.loader.exec_module(FETCH)
+sys.path.insert(0, str(ROOT / "scripts"))
 
 
-class Response:
-    def __init__(self, status_code, payload=None, text="error"):
-        self.status_code = status_code
-        self.payload = payload if payload is not None else {}
-        self.text = text
-
-    def json(self):
-        return self.payload
-
-
-class Session:
-    def __init__(self, outcomes):
-        self.outcomes = iter(outcomes)
-        self.calls = []
-
-    def get(self, *args, **kwargs):
-        self.calls.append((args, kwargs))
-        outcome = next(self.outcomes)
-        if isinstance(outcome, Exception):
-            raise outcome
-        return outcome
+def load_module(name, filename):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
 
 
-def tweet(tweet_id, created_at="Fri Jul 24 04:00:00 +0000 2026"):
-    return {
-        "id": tweet_id,
-        "createdAt": created_at,
-        "text": f"tweet {tweet_id}",
-        "author": {"userName": "tester"},
-    }
+FETCH = load_module("fetch_tweets", "fetch_tweets.py")
+SESSION = load_module("x_session_collector", "x_session_collector.py")
+ROSTER = load_module("roster", "roster.py")
 
 
-def page(tweets, *, has_next=False, cursor=""):
-    return Response(200, {
-        "data": {
-            "tweets": tweets,
-            "has_next_page": has_next,
-            "next_cursor": cursor,
-        },
-    })
+class SessionCollectorContractTests(unittest.TestCase):
+    class FakePage:
+        class Locator:
+            first = None
+
+            def wait_for(self, **kwargs):
+                return None
+
+            def __init__(self):
+                self.first = self
+
+        def locator(self, selector):
+            return self.Locator()
+
+        def goto(self, *args, **kwargs):
+            return None
+
+        def evaluate(self, script):
+            return None
+
+        def wait_for_timeout(self, delay):
+            return None
+
+    def test_session_requires_both_cookie_secrets_without_echoing_values(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(SESSION.SessionCollectionError, "X_AUTH_TOKEN and X_CT0"):
+                SESSION.session_cookies()
+        cookies = SESSION.session_cookies("auth-secret", "csrf-secret")
+        self.assertEqual([cookie["name"] for cookie in cookies], ["auth_token", "ct0"])
+        self.assertEqual(cookies[0]["value"], "auth-secret")
+
+    def test_normalizes_posts_threads_and_replies_and_filters_parent_context(self):
+        base = {"tweet_id": "123", "created_at": "2026-07-24T04:00:00Z",
+                "author_username": "tester", "text": "$NVDA view"}
+        post = SESSION.normalize_article(base, "tester", is_reply_tab=False)
+        self.assertEqual(post["kind"], "post")
+        self.assertEqual(post["created_at"], "Fri Jul 24 04:00:00 +0000 2026")
+        thread = SESSION.normalize_article({**base, "context_text": "Replying to @tester"}, "tester", is_reply_tab=True)
+        self.assertEqual(thread["kind"], "self_thread")
+        reply = SESSION.normalize_article({**base, "context_text": "Replying to @other"}, "tester", is_reply_tab=True)
+        self.assertEqual(reply["kind"], "reply")
+        self.assertEqual(reply["in_reply_to_username"], "other")
+        self.assertIsNone(SESSION.normalize_article({**base, "author_username": "other"}, "tester", is_reply_tab=True))
+
+    def test_rejects_records_without_stable_id_timestamp_or_timezone(self):
+        base = {"tweet_id": "123", "created_at": "2026-07-24T04:00:00Z",
+                "author_username": "tester", "text": "post"}
+        for update in ({"tweet_id": "x"}, {"created_at": "bad"}, {"created_at": "2026-07-24T04:00:00"}):
+            with self.subTest(update=update):
+                self.assertIsNone(SESSION.normalize_article({**base, **update}, "tester", is_reply_tab=False))
+
+    def test_normalized_contract_has_every_downstream_field(self):
+        record = SESSION.normalize_article({
+            "tweet_id": "123", "created_at": "2026-07-24T04:00:00Z",
+            "author_username": "tester", "text": "plain text",
+            "metric_labels": ["1,234 Likes. 2.5K Reposts. 7 Replies. 8.1K Views."],
+        }, "tester", is_reply_tab=False)
+        required = {
+            "tweet_id", "kind", "url", "created_at", "text", "lang", "like_count",
+            "retweet_count", "reply_count", "quote_count", "view_count", "bookmark_count",
+            "conversation_id", "is_reply", "in_reply_to_id", "in_reply_to_username",
+            "author_username", "is_retweet", "is_quote", "quoted_tweet_id",
+            "retweeted_tweet_id", "entities", "cashtags",
+        }
+        self.assertEqual(set(record), required)
+        self.assertEqual(record["like_count"], 1234)
+        self.assertEqual(record["retweet_count"], 2500)
+        self.assertEqual(record["reply_count"], 7)
+        self.assertEqual(record["view_count"], 8100)
+
+    def test_missing_engagement_labels_remain_unknown(self):
+        row = SESSION.normalize_article({
+            "tweet_id": "123", "created_at": "2026-07-24T04:00:00Z",
+            "author_username": "tester", "text": "post", "metric_labels": ["Like", "Reply"],
+        }, "tester", is_reply_tab=False)
+        self.assertIsNone(row["like_count"])
+        self.assertIsNone(row["reply_count"])
+
+    def test_wrong_author_and_missing_text_are_ignored(self):
+        base = {"tweet_id": "123", "created_at": "2026-07-24T04:00:00Z", "text": "x"}
+        self.assertIsNone(SESSION.normalize_article({**base, "author_username": "else"}, "tester", is_reply_tab=False))
+        self.assertIsNone(SESSION.normalize_article({**base, "author_username": "tester", "text": None}, "tester", is_reply_tab=False))
+
+    def test_missing_cookie_does_not_expose_supplied_partial_secret(self):
+        with self.assertRaises(SESSION.SessionCollectionError) as error:
+            SESSION.session_cookies("very-secret", "")
+        self.assertNotIn("very-secret", str(error.exception))
+
+    def test_timeline_returns_only_after_crossing_saved_boundary(self):
+        known = {"tweet_id": "100", "created_at": "Fri Jul 24 04:00:00 +0000 2026"}
+        with patch.object(SESSION, "_article_records", return_value=[known]):
+            rows, crossed = SESSION._collect_timeline(
+                self.FakePage(), "tester", is_reply_tab=False, max_scrolls=5,
+                stop_ids={"100"}, cutoff_iso=None,
+            )
+        self.assertTrue(crossed)
+        self.assertEqual(rows, [])
+
+    def test_timeline_compares_time_boundary_as_timestamps(self):
+        old = {"tweet_id": "90", "created_at": "Thu Jul 23 11:00:00 +0000 2026"}
+        with patch.object(SESSION, "_article_records", return_value=[old]):
+            rows, crossed = SESSION._collect_timeline(
+                self.FakePage(), "tester", is_reply_tab=False, max_scrolls=5,
+                stop_ids=set(), cutoff_iso="2026-07-23T12:00:00+00:00",
+            )
+        self.assertTrue(crossed)
+        self.assertEqual(rows[0]["tweet_id"], "90")
+
+    def test_timeline_stagnation_before_boundary_is_an_incomplete_failure(self):
+        with patch.object(SESSION, "_article_records", return_value=[]):
+            with self.assertRaisesRegex(SESSION.SessionCollectionError, "stopped advancing"):
+                SESSION._collect_timeline(
+                    self.FakePage(), "tester", is_reply_tab=False, max_scrolls=4,
+                    stop_ids={"100"}, cutoff_iso=None,
+                )
 
 
-class FetchIntegrityTests(unittest.TestCase):
+class FetchIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.data_dir = Path(self.temp.name) / "data"
-        self.raw, self.state = self._paths()
-        self.profile = self.raw.parent / "profile.json"
-        self.raw.parent.mkdir(parents=True)
-        self.raw.write_text(json.dumps([{"tweet_id": "10", "created_at": "Thu Jul 10 00:00:00 +0000 2026"}]), encoding="utf-8")
-        self.state.write_text(json.dumps({"newest_tweet_id": "10", "last_run_utc": "old"}), encoding="utf-8")
-        self.before_raw = self.raw.read_bytes()
-        self.before_state = self.state.read_bytes()
+        self.data = Path(self.temp.name) / "data"
+        profile = self.data / "bloggers" / "stable" / "profile.json"
+        profile.parent.mkdir(parents=True)
+        profile.write_text(json.dumps({"id": "987", "user_name": "tester"}), encoding="utf-8")
+        raw = profile.parent / "raw_tweets.json"
+        raw.write_text("[]", encoding="utf-8")
 
     def tearDown(self):
         self.temp.cleanup()
 
-    def _paths(self):
-        directory = self.data_dir / "bloggers" / "tester"
-        return directory / "raw_tweets.json", directory / "state.json"
+    def test_complete_collection_writes_existing_schema_and_source_receipt(self):
+        collected = [{"tweet_id": "100", "kind": "reply", "created_at": "Fri Jul 24 04:00:00 +0000 2026",
+                      "text": "$NVDA context", "author_username": "tester"}]
+        with (patch.object(FETCH, "DATA_DIR", self.data),
+              patch("x_session_collector.collect_user", return_value=collected)):
+            FETCH.fetch("tester", False, blogger_id="stable")
+        directory = self.data / "bloggers" / "stable"
+        stored = json.loads((directory / "raw_tweets.json").read_text(encoding="utf-8"))
+        state = json.loads((directory / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(stored[0]["tweet_id"], "100")
+        self.assertEqual(stored[0]["kind"], "reply")
+        self.assertEqual(state["newest_tweet_id"], "100")
+        self.assertEqual(state["source"], "x_web_session")
+        self.assertEqual(state["last_source_tweets_seen"], 1)
 
-    def run_fetch(self, outcomes, *, backfill=False, since_date=None, username="tester", blogger_id=None):
-        self.last_session = Session(outcomes)
-        with (
-            patch.object(FETCH, "DATA_DIR", self.data_dir),
-            patch.object(FETCH, "get_api_key", return_value="test-key"),
-            patch.object(FETCH, "session_with_key", return_value=self.last_session),
-            patch.object(FETCH.time, "sleep"),
-        ):
-            FETCH.fetch(username, backfill=backfill, since_date=since_date, blogger_id=blogger_id)
+    def test_collection_failure_leaves_raw_and_state_unchanged(self):
+        directory = self.data / "bloggers" / "stable"
+        raw = directory / "raw_tweets.json"
+        before = raw.read_bytes()
+        with patch.object(FETCH, "DATA_DIR", self.data), \
+             patch("x_session_collector.collect_user", side_effect=SESSION.SessionCollectionError("expired")):
+            with self.assertRaises(SystemExit):
+                FETCH.fetch("tester", False, blogger_id="stable")
+        self.assertEqual(raw.read_bytes(), before)
+        self.assertFalse((directory / "state.json").exists())
 
-    def assert_failure_preserves_watermark(self, outcome):
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([Response(200, {"data": {"id": "1"}}), outcome])
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-        self.assertFalse(self.profile.exists())
+    def test_active_roster_contains_eleven_unique_accounts(self):
+        rows = ROSTER.load_bloggers(ROOT / "config" / "bloggers.json")
+        self.assertEqual(len(rows), 11)
+        self.assertEqual(len({row["id"] for row in rows}), 11)
+        self.assertEqual(len({row["username"].casefold() for row in rows}), 11)
 
-    def test_401_preserves_existing_raw_and_state(self):
-        self.assert_failure_preserves_watermark(Response(401, text="bad key"))
-
-    def test_402_preserves_existing_raw_and_state(self):
-        self.assert_failure_preserves_watermark(Response(402, text="insufficient credit"))
-
-    def test_network_error_preserves_existing_raw_and_state(self):
-        with self.assertRaises(SystemExit):
-            self.run_fetch([Response(200, {"data": {"id": "1"}})] + [requests.ConnectionError("offline")] * 5)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_transient_errors_recover(self):
-        for error in (Response(500), Response(502), Response(503), Response(504), requests.Timeout("timeout")):
-            with self.subTest(error=error):
-                self.run_fetch([Response(200, {"data": {"id": "1"}}), error, page([])])
-                self.assertEqual(len(self.last_session.calls), 3)
-
-    def test_profile_lookup_retries_502(self):
-        session = Session([Response(502), Response(200, {"data": {"id": "1"}})])
-        with patch.object(FETCH.time, "sleep"):
-            self.assertEqual(FETCH.get_user_profile(session, "tester")["id"], "1")
-
-    def test_exhausted_502_preserves_existing_raw_and_state(self):
-        with self.assertRaises(SystemExit):
-            self.run_fetch([Response(200, {"data": {"id": "1"}})] + [Response(502)] * 5)
-        self.assertEqual(len(self.last_session.calls), 6)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_exhausted_429_preserves_existing_raw_and_state(self):
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([Response(200, {"data": {"id": "1"}})] + [Response(429, text="rate limit")] * 5)
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_200_with_zero_new_tweets_updates_success_receipt(self):
-        self.run_fetch([
-            Response(200, {"data": {"id": "1"}}),
-            Response(200, {"data": {"tweets": [], "has_next_page": False}}),
-        ])
-        state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["newest_tweet_id"], "10")
-        self.assertEqual(state["last_api_tweets_seen"], 0)
+    def test_duplicate_collection_is_idempotent_and_keeps_newest_watermark(self):
+        directory = self.data / "bloggers" / "stable"
+        raw = directory / "raw_tweets.json"
+        row = {"tweet_id": "100", "created_at": "Fri Jul 24 04:00:00 +0000 2026", "text": "post"}
+        raw.write_text(json.dumps([row]), encoding="utf-8")
+        collected = [{**row, "kind": "post", "author_username": "tester"}]
+        with patch.object(FETCH, "DATA_DIR", self.data), \
+             patch("x_session_collector.collect_user", return_value=collected):
+            FETCH.fetch("tester", False, blogger_id="stable")
+        stored = json.loads(raw.read_text(encoding="utf-8"))
+        state = json.loads((directory / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(stored), 1)
+        self.assertEqual(state["newest_tweet_id"], "100")
         self.assertEqual(state["last_new_tweets_added"], 0)
-        self.assertIn("last_successful_fetch_utc", state)
 
-    def test_existing_user_lookup_persists_avatar_without_an_extra_api_call(self):
-        self.run_fetch([
-            Response(200, {"data": {
-                "id": "1",
-                "userName": "tester",
-                "profilePicture": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
-                "description": "must not be persisted",
-            }}),
-            Response(200, {"data": {"tweets": [], "has_next_page": False}}),
-        ])
+    def test_backfill_without_a_time_bound_fails_before_collection(self):
+        with patch.object(FETCH, "DATA_DIR", self.data), \
+             patch("x_session_collector.collect_user") as collect:
+            with self.assertRaises(SystemExit):
+                FETCH.fetch("tester", True, blogger_id="stable")
+        collect.assert_not_called()
 
-        profile = json.loads(self.profile.read_text(encoding="utf-8"))
-        self.assertEqual(profile["id"], "1")
-        self.assertEqual(profile["user_name"], "tester")
-        self.assertEqual(
-            profile["avatar_url"],
-            "https://pbs.twimg.com/profile_images/1/avatar.jpg",
-        )
-        self.assertIn("observed_at", profile)
-        self.assertNotIn("description", profile)
-        self.assertEqual(len(self.last_session.calls), 2)
-        self.assertTrue(self.last_session.calls[0][0][0].endswith("/twitter/user/info"))
-        self.assertTrue(self.last_session.calls[1][0][0].endswith("/twitter/user/last_tweets"))
+    def test_profile_identity_mismatch_fails_before_collection(self):
+        profile = self.data / "bloggers" / "stable" / "profile.json"
+        profile.write_text(json.dumps({"id": "987", "user_name": "someone_else"}), encoding="utf-8")
+        with patch.object(FETCH, "DATA_DIR", self.data), \
+             patch("x_session_collector.collect_user") as collect:
+            with self.assertRaises(SystemExit):
+                FETCH.fetch("tester", False, blogger_id="stable")
+        collect.assert_not_called()
 
-    def test_missing_profile_picture_is_recorded_without_failing_tweets(self):
-        self.run_fetch([
-            Response(200, {"data": {"id": "1", "userName": "tester"}}),
-            Response(200, {"data": {"tweets": [], "has_next_page": False}}),
-        ])
-
-        profile = json.loads(self.profile.read_text(encoding="utf-8"))
-        self.assertIsNone(profile["avatar_url"])
-
-    def test_mutable_handle_uses_stable_blogger_id_storage(self):
-        stable_dir = self.data_dir / "bloggers" / "stable_account"
-        self.run_fetch([
-            Response(200, {"data": {"id": "1", "userName": "CurrentHandle"}}),
-            Response(200, {"data": {"tweets": [], "has_next_page": False}}),
-        ], username="CurrentHandle", blogger_id="stable_account")
-
-        profile = json.loads((stable_dir / "profile.json").read_text(encoding="utf-8"))
-        state = json.loads((stable_dir / "state.json").read_text(encoding="utf-8"))
-        self.assertEqual(profile["id"], "1")
-        self.assertEqual(state["username"], "CurrentHandle")
-        self.assertEqual(state["blogger_id"], "stable_account")
-
-    def test_stable_blogger_id_rejects_numeric_identity_change(self):
-        self.profile.write_text(json.dumps({"id": "99", "user_name": "tester"}), encoding="utf-8")
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([Response(200, {"data": {"id": "1", "userName": "tester"}})])
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_deleted_anchor_stops_after_crossing_id_watermark(self):
-        self.run_fetch([
-            Response(200, {"data": {"id": "1"}}),
-            page([tweet("12"), tweet("9")], has_next=True, cursor="cursor-1"),
-            page([tweet("8"), tweet("7")], has_next=True, cursor="cursor-2"),
-        ])
-
-        state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["newest_tweet_id"], "12")
-        self.assertEqual(state["last_api_tweets_seen"], 4)
-        self.assertEqual(state["last_pages_fetched"], 2)
-        self.assertEqual(state["last_fetch_stop_reason"], "crossed_id_watermark")
-        self.assertFalse(state["last_anchor_seen"])
-
-    def test_time_watermark_stops_when_anchor_id_is_not_numeric(self):
-        self.state.write_text(json.dumps({
-            "newest_tweet_id": "missing-anchor",
-            "last_successful_fetch_utc": "2026-07-24T03:00:00+00:00",
+    def test_old_overlap_only_snapshot_succeeds_without_losing_watermark(self):
+        directory = self.data / "bloggers" / "stable"
+        state_path = directory / "state.json"
+        state_path.write_text(json.dumps({
+            "username": "tester", "newest_tweet_id": "500",
+            "last_successful_fetch_utc": "2026-07-24T12:00:00+00:00",
         }), encoding="utf-8")
-
-        self.run_fetch([
-            Response(200, {"data": {"id": "1"}}),
-            page([
-                tweet("old-a", "Wed Jul 22 02:00:00 +0000 2026"),
-                tweet("old-b", "Wed Jul 22 01:00:00 +0000 2026"),
-            ], has_next=True, cursor="cursor-1"),
-        ])
-
-        state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["last_fetch_stop_reason"], "crossed_time_watermark")
-        self.assertFalse(state["last_anchor_seen"])
+        older = [{"tweet_id": "499", "created_at": "Thu Jul 23 11:00:00 +0000 2026", "text": "old"}]
+        with patch.object(FETCH, "DATA_DIR", self.data), \
+             patch("x_session_collector.collect_user", return_value=older):
+            FETCH.fetch("tester", False, blogger_id="stable")
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["newest_tweet_id"], "500")
         self.assertEqual(state["last_new_tweets_added"], 0)
-        self.assertEqual(state["newest_tweet_id"], "missing-anchor")
 
-    def test_since_date_waits_for_an_entire_old_page(self):
-        self.run_fetch([
-            Response(200, {"data": {"id": "1"}}),
-            page([
-                tweet("9", "Wed Jul 22 23:00:00 +0000 2026"),
-                tweet("12", "Thu Jul 23 05:00:00 +0000 2026"),
-            ], has_next=True, cursor="cursor-1"),
-            page([
-                tweet("8", "Wed Jul 22 22:00:00 +0000 2026"),
-                tweet("7", "Wed Jul 22 21:00:00 +0000 2026"),
-            ], has_next=True, cursor="cursor-2"),
-        ], backfill=True, since_date=date(2026, 7, 23))
-
-        state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["last_fetch_stop_reason"], "crossed_since_date")
-        self.assertEqual(state["last_pages_fetched"], 2)
-        self.assertEqual(state["last_new_tweets_added"], 1)
-        self.assertEqual(state["newest_tweet_id"], "12")
-
-    def test_exact_anchor_matches_api_integer_to_saved_string(self):
-        self.run_fetch([
-            Response(200, {"data": {"id": "1"}}),
-            page([tweet("12"), tweet(10)], has_next=True, cursor="cursor-1"),
-        ])
-
-        state = json.loads(self.state.read_text(encoding="utf-8"))
-        self.assertEqual(state["last_fetch_stop_reason"], "exact_anchor")
-        self.assertTrue(state["last_anchor_seen"])
-        self.assertEqual(state["newest_tweet_id"], "12")
-
-    def test_incremental_page_budget_failure_preserves_watermark(self):
-        with (
-            patch.object(FETCH, "MAX_INCREMENTAL_PAGES", 1),
-            self.assertRaises(SystemExit) as exit_code,
-        ):
-            self.run_fetch([
-                Response(200, {"data": {"id": "1"}}),
-                page([tweet("12"), tweet("11")], has_next=True, cursor="cursor-1"),
-            ])
-
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_incremental_tweet_budget_failure_preserves_watermark(self):
-        with (
-            patch.object(FETCH, "MAX_INCREMENTAL_TWEETS", 1),
-            self.assertRaises(SystemExit) as exit_code,
-        ):
-            self.run_fetch([
-                Response(200, {"data": {"id": "1"}}),
-                page([tweet("12"), tweet("11")]),
-            ])
-
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_repeated_cursor_failure_preserves_watermark(self):
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([
-                Response(200, {"data": {"id": "1"}}),
-                page([tweet("12")], has_next=True, cursor="cursor-1"),
-                page([tweet("13")], has_next=True, cursor="cursor-1"),
-            ])
-
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_duplicate_page_failure_preserves_watermark(self):
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([
-                Response(200, {"data": {"id": "1"}}),
-                page([tweet("12"), tweet("11")], has_next=True, cursor="cursor-1"),
-                page([tweet("12"), tweet("11")], has_next=True, cursor="cursor-2"),
-            ])
-
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
-
-    def test_page_without_tweet_ids_preserves_watermark(self):
-        with self.assertRaises(SystemExit) as exit_code:
-            self.run_fetch([
-                Response(200, {"data": {"id": "1"}}),
-                page([{"createdAt": "Fri Jul 24 04:00:00 +0000 2026"}]),
-            ])
-
-        self.assertEqual(exit_code.exception.code, 1)
-        self.assertEqual(self.raw.read_bytes(), self.before_raw)
-        self.assertEqual(self.state.read_bytes(), self.before_state)
+    def test_no_api_key_provider_or_api_credentials_remain_in_production_entrypoints(self):
+        fetch_source = (ROOT / "scripts" / "fetch_tweets.py").read_text(encoding="utf-8")
+        scheduled = (ROOT / ".github" / "workflows" / "trihourly-sync.yml").read_text(encoding="utf-8")
+        backfill = (ROOT / ".github" / "workflows" / "backfill.yml").read_text(encoding="utf-8")
+        for content in (fetch_source, scheduled, backfill):
+            self.assertNotIn("TWITTERAPI_KEY", content)
+        self.assertIn("X_AUTH_TOKEN", scheduled)
+        self.assertIn("X_CT0", scheduled)
+        self.assertIn("X_AUTH_TOKEN", backfill)
+        self.assertIn("X_CT0", backfill)
 
 
 if __name__ == "__main__":
     unittest.main()
+

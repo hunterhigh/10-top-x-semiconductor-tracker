@@ -62,6 +62,12 @@ jobs:
       - name: Install dependencies
         id: install
         run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Chromium for X web timelines
+        run: python -m playwright install chromium
       - name: Validate active account roster
         id: roster
         shell: bash
@@ -79,7 +85,8 @@ jobs:
         id: fetch
         shell: bash
         env:
-          TWITTERAPI_KEY: ${{ secrets.TWITTERAPI_KEY }}
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
         run: |
           result=success
           : > "$RUNNER_TEMP/fetch-results.tsv"
@@ -142,9 +149,9 @@ jobs:
               print(f"- raw records: {len(rows)}")
               print(f"- latest ET timestamp: {max(dates).isoformat() if dates else 'unavailable'}")
               print(f"- last successful fetch UTC: {state.get('last_successful_fetch_utc', 'unavailable')}")
-              print(f"- API tweets returned: {state.get('last_api_tweets_seen', 'unavailable')}")
+              print(f"- source tweets seen: {state.get('last_source_tweets_seen', 'unavailable')}")
               print(f"- new tweets added: {state.get('last_new_tweets_added', 'unavailable')}")
-              print(f"- pages fetched: {state.get('last_pages_fetched', 'unavailable')}")
+              print(f"- timeline tabs read: {state.get('last_timelines_read', 'unavailable')}")
               print(f"- stop reason: {state.get('last_fetch_stop_reason', 'unavailable')}")
               print(f"- exact anchor seen: {state.get('last_anchor_seen', 'unavailable')}")
               if outcome != "success":
@@ -341,3 +348,4 @@ jobs:
             args+=(--published-sha "$(git rev-parse HEAD)" --manifest data/db/manifest.json --avatar-cache data/avatar_cache.json)
           fi
           python scripts/write_sync_health.py "${args[@]}"
+

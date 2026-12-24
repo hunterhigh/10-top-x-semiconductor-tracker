@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # The free-tier API is shared across accounts; serialize fetches.
+      # The authenticated web session is shared across accounts; serialize fetches.
       max-parallel: 1
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
@@ -57,9 +57,16 @@ jobs:
           key: pip-${{ hashFiles('requirements.txt') }}
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Chromium for X web timelines
+        run: python -m playwright install chromium
       - name: Fetch bounded history
         env:
-          TWITTERAPI_KEY: ${{ secrets.TWITTERAPI_KEY }}
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
         run: python scripts/fetch_tweets.py --user "${{ matrix.username }}" --blogger-id "${{ matrix.blogger_id }}" --backfill --since-date $(date -u -d "${{ inputs.since_days }} days ago" +%Y-%m-%d)
       - name: Extract opinions
         env:
@@ -186,3 +193,4 @@ jobs:
             echo "- HTML: dashboard-$REPORT_DATE-$GITHUB_SHA.html"
             echo "- Payload, validation JSON, and SHA-256 are included in the artifact."
           } >> "$GITHUB_STEP_SUMMARY"
+
