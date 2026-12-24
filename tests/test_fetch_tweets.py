@@ -246,6 +246,14 @@ class FetchIntegrationTests(unittest.TestCase):
         self.assertIn("X_AUTH_TOKEN", backfill)
         self.assertIn("X_CT0", backfill)
 
+    def test_manual_acceptance_mode_reads_selected_branch_and_skips_paid_sync(self):
+        workflow = (ROOT / ".github" / "workflows" / "trihourly-sync.yml").read_text(encoding="utf-8")
+        self.assertIn("source_acceptance_only:", workflow)
+        self.assertIn("x_session_acceptance:", workflow)
+        self.assertIn("ref: ${{ github.ref }}", workflow)
+        self.assertIn("inputs.source_acceptance_only != true", workflow)
+        self.assertIn("python -m unittest discover -s tests -p", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()
