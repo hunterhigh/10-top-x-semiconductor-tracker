@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # The free-tier API is shared across accounts; serialize fetches.
+      # The authenticated web session is shared across accounts; serialize fetches.
       max-parallel: 1
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
@@ -56,11 +56,15 @@ jobs:
           path: ~/.cache/pip
           key: pip-${{ hashFiles('requirements.txt') }}
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-public.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Chromium for X web timelines
+        run: python -m playwright install chromium
       - name: Fetch bounded history
-        env:
-          TWITTERAPI_KEY: ${{ secrets.TWITTERAPI_KEY }}
-        run: python scripts/fetch_tweets.py --user "${{ matrix.username }}" --blogger-id "${{ matrix.blogger_id }}" --backfill --since-date $(date -u -d "${{ inputs.since_days }} days ago" +%Y-%m-%d)
+        run: python scripts/fetch_tweets.py --source public --user "${{ matrix.username }}" --blogger-id "${{ matrix.blogger_id }}" --backfill --since-date $(date -u -d "${{ inputs.since_days }} days ago" +%Y-%m-%d)
       - name: Extract opinions
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

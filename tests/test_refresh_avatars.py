@@ -149,7 +149,8 @@ class RefreshAvatarsTests(unittest.TestCase):
         fetch.assert_not_called()
 
     def test_profile_username_must_match_configured_account(self):
-        status, _, report, _, fetch = self.run_refresh(
+        with patch('scripts.x_identity.resolve_user_id', return_value='different'):
+            status, _, report, _, fetch = self.run_refresh(
             {"account": VALID_AVATAR},
             (None, None),
             profile={
