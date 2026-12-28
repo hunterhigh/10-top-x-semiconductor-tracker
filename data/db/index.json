@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
-  "generated_at": "2026-12-28T07:03:13.679606+00:00",
+  "generated_at": "2026-12-28T09:08:24.742435+00:00",
   "meta": {
     "tracked_bloggers": [
       "aleabitoreddit",
@@ -16,18 +16,18 @@
       "StockMKTNewz",
       "DJTRadar"
     ],
-    "total_tickers": 2828,
-    "total_mentions": 41716,
+    "total_tickers": 2831,
+    "total_mentions": 41724,
     "dates": "ET (US Eastern); matches render/pipeline.py",
     "note": "Data layer only; windowed aggregation is computed by payload builders.",
     "stock_shards": {
-      "files": 2828,
+      "files": 2831,
       "shards": 256,
       "max_shard_width": 20,
       "warning": false,
       "within_limit": true
     },
-    "prices_updated_at": "2026-12-28T07:03:26.048825+00:00"
+    "prices_updated_at": "2026-12-28T09:08:37.717268+00:00"
   },
   "stocks": {
     "US:NVDA": {
@@ -163,7 +163,7 @@
         "michaelsikand": 1,
         "asklivermore": 1
       },
-      "price_status": "ok",
+      "price_status": "partial",
       "instrument_id": "Nasdaq Stockholm:SIVE",
       "hash": "09dccbba67e14017f5b260cd0cc6835ad74cec6ad467527b9edc1f3b5958fb25",
       "path": "stocks/09/09dccbba67e14017f5b260cd0cc6835ad74cec6ad467527b9edc1f3b5958fb25.json",
@@ -278,7 +278,7 @@
         "price_symbol": "MU",
         "verification_status": "verified"
       },
-      "cashtag": "Micron",
+      "cashtag": "$MU",
       "price_symbol": "MU",
       "exchange": "US",
       "currency": "USD",
@@ -288,14 +288,14 @@
       "industry": "Memory/HBM",
       "first_mention": "2025-09-25",
       "last_mention": "2026-12-28",
-      "total_mentions": 872,
+      "total_mentions": 873,
       "blogger_count": 13,
       "total_mentions_by_blogger": {
         "aleabitoreddit": 253,
         "ren_stocks": 168,
         "StockMKTNewz": 152,
         "jukan05": 87,
-        "octopusycc": 57,
+        "octopusycc": 58,
         "balder": 52,
         "michaelsikand": 28,
         "KawzInvests": 25,
@@ -1203,7 +1203,8 @@
       "price_status": "partial",
       "instrument_id": "US:AVGO",
       "hash": "32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e",
-      "path": "stocks/32/32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e.json"
+      "path": "stocks/32/32f4b7b133d557548330ff9a779cd05ee3446e95ed6b05d95c9542e33862531e.json",
+      "price_history_52w_status": "ok"
     },
     "US:HOOD": {
       "ticker": "HOOD",
@@ -1556,7 +1557,8 @@
       "price_status": "partial",
       "instrument_id": "US:AEHR",
       "hash": "6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d",
-      "path": "stocks/6a/6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d.json"
+      "path": "stocks/6a/6ab210fcb7edaa5e2df712d5807ee78f181c134660bd9cdfbc43c5c2ba0ab05d.json",
+      "price_history_52w_status": "ok"
     },
     "US:BE": {
       "ticker": "BE",
@@ -1720,7 +1722,8 @@
       "price_status": "partial",
       "instrument_id": "US:POET",
       "hash": "cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753",
-      "path": "stocks/cf/cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753.json"
+      "path": "stocks/cf/cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753.json",
+      "price_history_52w_status": "ok"
     },
     "US:RDDT": {
       "ticker": "RDDT",
@@ -1945,7 +1948,8 @@
       "price_status": "partial",
       "instrument_id": "US:CRDO",
       "hash": "7975b048cebb671d4544f3cbfa004b0023157678e8f83249abbc5d63b9d68b49",
-      "path": "stocks/79/7975b048cebb671d4544f3cbfa004b0023157678e8f83249abbc5d63b9d68b49.json"
+      "path": "stocks/79/7975b048cebb671d4544f3cbfa004b0023157678e8f83249abbc5d63b9d68b49.json",
+      "price_history_52w_status": "ok"
     },
     "US:TSEM": {
       "ticker": "TSEM",
@@ -1988,7 +1992,8 @@
       "price_status": "partial",
       "instrument_id": "US:TSEM",
       "hash": "a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f",
-      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json"
+      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json",
+      "price_history_52w_status": "ok"
     },
     "US:HIMS": {
       "ticker": "HIMS",
@@ -2118,7 +2123,8 @@
       "price_status": "partial",
       "instrument_id": "US:QCOM",
       "hash": "43f59101c554f002032e04bc1c3a9f5c84617e33ead9c57c5029f321600ba7d2",
-      "path": "stocks/43/43f59101c554f002032e04bc1c3a9f5c84617e33ead9c57c5029f321600ba7d2.json"
+      "path": "stocks/43/43f59101c554f002032e04bc1c3a9f5c84617e33ead9c57c5029f321600ba7d2.json",
+      "price_history_52w_status": "ok"
     },
     "US:CRCL": {
       "ticker": "CRCL",
@@ -2160,7 +2166,8 @@
       "price_status": "partial",
       "instrument_id": "US:CRCL",
       "hash": "bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe",
-      "path": "stocks/bf/bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe.json"
+      "path": "stocks/bf/bf9e3e8910b4ace38ab9122a48d4198cc70d4690806754b5fe2a283af76576fe.json",
+      "price_history_52w_status": "ok"
     },
     "UNVERIFIED:ANTHROPIC": {
       "ticker": "ANTHROPIC",
@@ -2428,7 +2435,8 @@
       "price_status": "partial",
       "instrument_id": "US:DELL",
       "hash": "a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b",
-      "path": "stocks/a9/a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b.json"
+      "path": "stocks/a9/a932846b52e5aad229cdde26bfe032ef9e60ff64dc552b3f41c300165a20b17b.json",
+      "price_history_52w_status": "ok"
     },
     "US:GOOG": {
       "ticker": "GOOG",
@@ -2515,7 +2523,8 @@
       "price_status": "partial",
       "instrument_id": "US:ASTS",
       "hash": "9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f",
-      "path": "stocks/9b/9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f.json"
+      "path": "stocks/9b/9bc9a92d8b448a28f3907c75d3dd155e9c33e68b625a577d1dd53053a4a7249f.json",
+      "price_history_52w_status": "ok"
     },
     "US:COIN": {
       "ticker": "COIN",
@@ -2601,7 +2610,8 @@
       "price_status": "partial",
       "instrument_id": "US:ASML",
       "hash": "d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065",
-      "path": "stocks/d8/d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065.json"
+      "path": "stocks/d8/d8d6001dbff6094362253aae2483390ded1903ea03c4b35e9cf3d1f419cca065.json",
+      "price_history_52w_status": "ok"
     },
     "US:WULF": {
       "ticker": "WULF",
@@ -3010,7 +3020,8 @@
       "price_status": "partial",
       "instrument_id": "US:NOK",
       "hash": "5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c",
-      "path": "stocks/5c/5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c.json"
+      "path": "stocks/5c/5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c.json",
+      "price_history_52w_status": "ok"
     },
     "US:V": {
       "ticker": "V",
@@ -3666,7 +3677,7 @@
         "price_symbol": "CVX",
         "verification_status": "verified"
       },
-      "cashtag": "CVX",
+      "cashtag": "$CVX",
       "price_symbol": "CVX",
       "exchange": "US",
       "currency": "USD",
@@ -3675,11 +3686,11 @@
       "company": "CHEVRON CORP",
       "industry": null,
       "first_mention": "2026-01-03",
-      "last_mention": "2026-11-23",
-      "total_mentions": 71,
+      "last_mention": "2026-12-28",
+      "total_mentions": 72,
       "blogger_count": 6,
       "total_mentions_by_blogger": {
-        "aleabitoreddit": 30,
+        "aleabitoreddit": 31,
         "StockMKTNewz": 17,
         "balder": 13,
         "unusual_whales": 6,
@@ -4144,7 +4155,8 @@
       "price_status": "unverified_symbol",
       "instrument_id": "UNVERIFIED:DRAM",
       "hash": "c00c3a9f9670ce37adcbd54e5c4c3722f614433275dfef54fbca895357c4de5e",
-      "path": "stocks/c0/c00c3a9f9670ce37adcbd54e5c4c3722f614433275dfef54fbca895357c4de5e.json"
+      "path": "stocks/c0/c00c3a9f9670ce37adcbd54e5c4c3722f614433275dfef54fbca895357c4de5e.json",
+      "price_history_52w_status": "unverified_symbol"
     },
     "US:LMT": {
       "ticker": "LMT",
@@ -4469,6 +4481,48 @@
       "hash": "640b7eddeba620f53a0d2905be3916b7a499b4bbf3eaab5af468e3a565b07874",
       "path": "stocks/64/640b7eddeba620f53a0d2905be3916b7a499b4bbf3eaab5af468e3a565b07874.json"
     },
+    "US:XOM": {
+      "ticker": "XOM",
+      "instrument": {
+        "instrument_id": "US:XOM",
+        "display_code": "XOM",
+        "display_name": "ExxonMobil Holdings Corp",
+        "display_market": "NYSE",
+        "aliases": [
+          "XOM"
+        ],
+        "market": "NYSE",
+        "country": "US",
+        "currency": "USD",
+        "price_symbol": "XOM",
+        "verification_status": "verified"
+      },
+      "cashtag": "$XOM",
+      "price_symbol": "XOM",
+      "exchange": "US",
+      "currency": "USD",
+      "ticker_mapped": true,
+      "verification_status": "verified",
+      "company": "ExxonMobil Holdings Corp",
+      "industry": null,
+      "first_mention": "2026-01-03",
+      "last_mention": "2026-12-28",
+      "total_mentions": 61,
+      "blogger_count": 7,
+      "total_mentions_by_blogger": {
+        "StockMKTNewz": 33,
+        "balder": 14,
+        "aleabitoreddit": 5,
+        "unusual_whales": 3,
+        "asklivermore": 3,
+        "michaelsikand": 2,
+        "DJTRadar": 1
+      },
+      "price_status": "partial",
+      "instrument_id": "US:XOM",
+      "hash": "92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad",
+      "path": "stocks/92/92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad.json"
+    },
     "US:CRM": {
       "ticker": "CRM",
       "instrument": {
@@ -4595,48 +4649,6 @@
       "hash": "d2d76618ad57717246f762e870beaa14f4ea84fc449b9dbb104541bebf4b1d89",
       "path": "stocks/d2/d2d76618ad57717246f762e870beaa14f4ea84fc449b9dbb104541bebf4b1d89.json"
     },
-    "US:XOM": {
-      "ticker": "XOM",
-      "instrument": {
-        "instrument_id": "US:XOM",
-        "display_code": "XOM",
-        "display_name": "ExxonMobil Holdings Corp",
-        "display_market": "NYSE",
-        "aliases": [
-          "XOM"
-        ],
-        "market": "NYSE",
-        "country": "US",
-        "currency": "USD",
-        "price_symbol": "XOM",
-        "verification_status": "verified"
-      },
-      "cashtag": "$XOM",
-      "price_symbol": "XOM",
-      "exchange": "US",
-      "currency": "USD",
-      "ticker_mapped": true,
-      "verification_status": "verified",
-      "company": "ExxonMobil Holdings Corp",
-      "industry": null,
-      "first_mention": "2026-01-03",
-      "last_mention": "2026-12-06",
-      "total_mentions": 60,
-      "blogger_count": 7,
-      "total_mentions_by_blogger": {
-        "StockMKTNewz": 33,
-        "balder": 14,
-        "aleabitoreddit": 4,
-        "unusual_whales": 3,
-        "asklivermore": 3,
-        "michaelsikand": 2,
-        "DJTRadar": 1
-      },
-      "price_status": "partial",
-      "instrument_id": "US:XOM",
-      "hash": "92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad",
-      "path": "stocks/92/92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad.json"
-    },
     "US:LRCX": {
       "ticker": "LRCX",
       "instrument": {
@@ -4680,7 +4692,8 @@
       "price_status": "partial",
       "instrument_id": "US:LRCX",
       "hash": "2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6",
-      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json"
+      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json",
+      "price_history_52w_status": "ok"
     },
     "US:OSS": {
       "ticker": "OSS",
@@ -5729,7 +5742,8 @@
       "price_status": "partial",
       "instrument_id": "US:LULU",
       "hash": "016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481",
-      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json"
+      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json",
+      "price_history_52w_status": "ok"
     },
     "US:SOFI": {
       "ticker": "SOFI",
@@ -7609,8 +7623,7 @@
       "price_status": "partial",
       "instrument_id": "US:KLAC",
       "hash": "62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a",
-      "path": "stocks/62/62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a.json",
-      "price_history_52w_status": "insufficient_history"
+      "path": "stocks/62/62e7dc54a256d73112abe986dcbaea7a359f0c4b1bf95e09fae4488ae387d87a.json"
     },
     "US:FORM": {
       "ticker": "FORM",
@@ -7767,7 +7780,8 @@
       "price_status": "partial",
       "instrument_id": "US:DJT",
       "hash": "27203a13869d903b5eb19a7c1d2e21f7a23551af2abc791753e70fc0a9465be8",
-      "path": "stocks/27/27203a13869d903b5eb19a7c1d2e21f7a23551af2abc791753e70fc0a9465be8.json"
+      "path": "stocks/27/27203a13869d903b5eb19a7c1d2e21f7a23551af2abc791753e70fc0a9465be8.json",
+      "price_history_52w_status": "ok"
     },
     "US:FTNT": {
       "ticker": "FTNT",
@@ -26521,6 +26535,83 @@
       "hash": "495864fc90e890348db572cddc92787e462a3c2ecb711db4152c46400beceb05",
       "path": "stocks/49/495864fc90e890348db572cddc92787e462a3c2ecb711db4152c46400beceb05.json"
     },
+    "UNVERIFIED:MTZ": {
+      "ticker": "MTZ",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:MTZ",
+        "display_code": "MTZ",
+        "display_name": "MasTec",
+        "display_market": "Market unverified",
+        "aliases": [
+          "MTZ"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "$MTZ",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "MasTec",
+      "industry": null,
+      "first_mention": "2026-10-21",
+      "last_mention": "2026-12-28",
+      "total_mentions": 6,
+      "blogger_count": 3,
+      "total_mentions_by_blogger": {
+        "StockMKTNewz": 4,
+        "ren_stocks": 1,
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:MTZ",
+      "hash": "033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07",
+      "path": "stocks/03/033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07.json"
+    },
+    "UNVERIFIED:NCLH": {
+      "ticker": "NCLH",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:NCLH",
+        "display_code": "NCLH",
+        "display_name": "Norwegian Cruise Line Holdings",
+        "display_market": "Market unverified",
+        "aliases": [
+          "NCLH"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "$NCLH",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Norwegian Cruise Line Holdings",
+      "industry": null,
+      "first_mention": "2026-08-13",
+      "last_mention": "2026-12-28",
+      "total_mentions": 6,
+      "blogger_count": 4,
+      "total_mentions_by_blogger": {
+        "StockMKTNewz": 3,
+        "asklivermore": 1,
+        "octopusycc": 1,
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:NCLH",
+      "hash": "65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab",
+      "path": "stocks/65/65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab.json"
+    },
     "UNVERIFIED:NEO": {
       "ticker": "NEO",
       "instrument": {
@@ -30489,43 +30580,6 @@
       "hash": "5612b5aadd58462c8cc5295ddb9b26fa9108408f982484a78d15d0c2d9aedef4",
       "path": "stocks/56/5612b5aadd58462c8cc5295ddb9b26fa9108408f982484a78d15d0c2d9aedef4.json"
     },
-    "UNVERIFIED:MTZ": {
-      "ticker": "MTZ",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:MTZ",
-        "display_code": "MTZ",
-        "display_name": "MasTec",
-        "display_market": "Market unverified",
-        "aliases": [
-          "MTZ"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "unverified"
-      },
-      "cashtag": "$MTZ",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "unverified",
-      "company": "MasTec",
-      "industry": null,
-      "first_mention": "2026-10-21",
-      "last_mention": "2026-12-25",
-      "total_mentions": 5,
-      "blogger_count": 2,
-      "total_mentions_by_blogger": {
-        "StockMKTNewz": 4,
-        "ren_stocks": 1
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:MTZ",
-      "hash": "033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07",
-      "path": "stocks/03/033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07.json"
-    },
     "UNVERIFIED:NAURA": {
       "ticker": "NAURA",
       "instrument": {
@@ -30562,44 +30616,6 @@
       "instrument_id": "UNVERIFIED:NAURA",
       "hash": "3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b",
       "path": "stocks/35/3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b.json"
-    },
-    "UNVERIFIED:NCLH": {
-      "ticker": "NCLH",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:NCLH",
-        "display_code": "NCLH",
-        "display_name": "Norwegian Cruise Line Holdings",
-        "display_market": "Market unverified",
-        "aliases": [
-          "NCLH"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "unverified"
-      },
-      "cashtag": "$NCLH",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "unverified",
-      "company": "Norwegian Cruise Line Holdings",
-      "industry": null,
-      "first_mention": "2026-08-13",
-      "last_mention": "2026-11-24",
-      "total_mentions": 5,
-      "blogger_count": 3,
-      "total_mentions_by_blogger": {
-        "StockMKTNewz": 3,
-        "asklivermore": 1,
-        "octopusycc": 1
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:NCLH",
-      "hash": "65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab",
-      "path": "stocks/65/65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab.json"
     },
     "UNVERIFIED:NIQ": {
       "ticker": "NIQ",
@@ -67900,6 +67916,42 @@
       "hash": "388f4528be454734d51e54767b1104d5237a2112d6b526911112a20fb8a515bc",
       "path": "stocks/38/388f4528be454734d51e54767b1104d5237a2112d6b526911112a20fb8a515bc.json"
     },
+    "UNVERIFIED:7762": {
+      "ticker": "7762",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:7762",
+        "display_code": "7762",
+        "display_name": "Citizen Watch Co., Ltd.",
+        "display_market": "Market unverified",
+        "aliases": [
+          "7762"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "7762",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Citizen Watch Co., Ltd.",
+      "industry": null,
+      "first_mention": "2026-12-26",
+      "last_mention": "2026-12-26",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:7762",
+      "hash": "a3a80cdf80d7eb7b70afbb5afc54de4ecee9c408e2532ca22df7176cc5a6fef4",
+      "path": "stocks/a3/a3a80cdf80d7eb7b70afbb5afc54de4ecee9c408e2532ca22df7176cc5a6fef4.json"
+    },
     "UNVERIFIED:7772": {
       "ticker": "7772",
       "instrument": {
@@ -90652,6 +90704,42 @@
       "hash": "9d49179aa3f2708a3de4530cc13bc99a5fa2e30524ec042f2625a8ac46a29660",
       "path": "stocks/9d/9d49179aa3f2708a3de4530cc13bc99a5fa2e30524ec042f2625a8ac46a29660.json"
     },
+    "UNVERIFIED:S.TO": {
+      "ticker": "S.TO",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:S.TO",
+        "display_code": "S.TO",
+        "display_name": "Sherritt International",
+        "display_market": "Market unverified",
+        "aliases": [
+          "S.TO"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "$S.TO",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Sherritt International",
+      "industry": null,
+      "first_mention": "2026-12-28",
+      "last_mention": "2026-12-28",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:S.TO",
+      "hash": "b895543b0dda60f0a1e75117b02e1ba0fa4266c775c8718651bab244fcf3d411",
+      "path": "stocks/b8/b895543b0dda60f0a1e75117b02e1ba0fa4266c775c8718651bab244fcf3d411.json"
+    },
     "UNVERIFIED:SAABF": {
       "ticker": "SAABF",
       "instrument": {
@@ -91155,6 +91243,42 @@
       "instrument_id": "UNVERIFIED:SDNK",
       "hash": "4ca8166840ae02e4c5e37de55a29ccc1c0abaa721efa3e6b4cdbc855aadbdbf3",
       "path": "stocks/4c/4ca8166840ae02e4c5e37de55a29ccc1c0abaa721efa3e6b4cdbc855aadbdbf3.json"
+    },
+    "UNVERIFIED:SEB": {
+      "ticker": "SEB",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:SEB",
+        "display_code": "SEB",
+        "display_name": "Seaboard Corporation",
+        "display_market": "Market unverified",
+        "aliases": [
+          "SEB"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "$SEB",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Seaboard Corporation",
+      "industry": null,
+      "first_mention": "2026-12-28",
+      "last_mention": "2026-12-28",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:SEB",
+      "hash": "d0012f616a016a2651dcd2fdf8f849b821253a32e18a51d7e2c149c114365e2f",
+      "path": "stocks/d0/d0012f616a016a2651dcd2fdf8f849b821253a32e18a51d7e2c149c114365e2f.json"
     },
     "UNVERIFIED:SECURITIZE": {
       "ticker": "SECURITIZE",
@@ -104880,6 +105004,9 @@
     "$7747": [
       "UNVERIFIED:7747"
     ],
+    "$7762": [
+      "UNVERIFIED:7762"
+    ],
     "$7772": [
       "UNVERIFIED:7772"
     ],
@@ -110661,6 +110788,9 @@
     "$S": [
       "US:S"
     ],
+    "$S.TO": [
+      "UNVERIFIED:S.TO"
+    ],
     "$SAABF": [
       "UNVERIFIED:SAABF"
     ],
@@ -110762,6 +110892,9 @@
     ],
     "$SEA": [
       "UNVERIFIED:SEA"
+    ],
+    "$SEB": [
+      "UNVERIFIED:SEB"
     ],
     "$SECURITIZE": [
       "UNVERIFIED:SECURITIZE"
@@ -113451,6 +113584,9 @@
     ],
     "7747": [
       "UNVERIFIED:7747"
+    ],
+    "7762": [
+      "UNVERIFIED:7762"
     ],
     "7772": [
       "UNVERIFIED:7772"
@@ -116339,6 +116475,9 @@
     ],
     "CITIGROUP INC": [
       "US:C"
+    ],
+    "CITIZEN WATCH CO., LTD.": [
+      "UNVERIFIED:7762"
     ],
     "CITIZENS FINANCIAL GROUP INC/RI": [
       "US:CFG"
@@ -125517,6 +125656,9 @@
     "S&P GLOBAL": [
       "UNVERIFIED:SPGI"
     ],
+    "S.TO": [
+      "UNVERIFIED:S.TO"
+    ],
     "SAABF": [
       "UNVERIFIED:SAABF"
     ],
@@ -125787,6 +125929,9 @@
     "SEA LTD": [
       "US:SE"
     ],
+    "SEABOARD CORPORATION": [
+      "UNVERIFIED:SEB"
+    ],
     "SEAGATE TECHNOLOGY HOLDINGS PLC": [
       "US:STX"
     ],
@@ -125795,6 +125940,9 @@
     ],
     "SEAPORT ENTERTAINMENT GROUP": [
       "UNVERIFIED:SEG"
+    ],
+    "SEB": [
+      "UNVERIFIED:SEB"
     ],
     "SEC-P (005935)": [
       "KRX:005935"
@@ -126031,6 +126179,9 @@
     ],
     "SHENZHEN FASTPRINT CIRCUIT TECH": [
       "UNVERIFIED:002436"
+    ],
+    "SHERRITT INTERNATIONAL": [
+      "UNVERIFIED:S.TO"
     ],
     "SHERWIN-WILLIAMS": [
       "UNVERIFIED:SHW"
@@ -128867,6 +129018,9 @@
     ],
     "UNVERIFIED:7747": [
       "UNVERIFIED:7747"
+    ],
+    "UNVERIFIED:7762": [
+      "UNVERIFIED:7762"
     ],
     "UNVERIFIED:7772": [
       "UNVERIFIED:7772"
@@ -132573,6 +132727,9 @@
     "UNVERIFIED:RYTM": [
       "UNVERIFIED:RYTM"
     ],
+    "UNVERIFIED:S.TO": [
+      "UNVERIFIED:S.TO"
+    ],
     "UNVERIFIED:SAABF": [
       "UNVERIFIED:SAABF"
     ],
@@ -132647,6 +132804,9 @@
     ],
     "UNVERIFIED:SEA": [
       "UNVERIFIED:SEA"
+    ],
+    "UNVERIFIED:SEB": [
+      "UNVERIFIED:SEB"
     ],
     "UNVERIFIED:SECURITIZE": [
       "UNVERIFIED:SECURITIZE"
@@ -138306,10 +138466,10 @@
     "stocks/e5/e53c73e0a13bf2118e96948a0b7cd3b2a2043263ea7f31bd9edd5f4ae460b281.json",
     "stocks/fb/fb9d8e52e152f353f80d619c1172a25d8c5579bc92d6aef4a05f0fe68345587f.json",
     "stocks/64/640b7eddeba620f53a0d2905be3916b7a499b4bbf3eaab5af468e3a565b07874.json",
+    "stocks/92/92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad.json",
     "stocks/5c/5cf74f1ea8a9dbf1fca1e17760a94a408b81488bb14cebda872fc29e5139868a.json",
     "stocks/25/259ab86a071ebfbcb863d62f81f8fc175010da86780175b610d571f14dfd74c7.json",
     "stocks/d2/d2d76618ad57717246f762e870beaa14f4ea84fc449b9dbb104541bebf4b1d89.json",
-    "stocks/92/92e1fce370e2fb96057a9993f65b7502e14b08d10705e20b2200d2f6486cd6ad.json",
     "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json",
     "stocks/c9/c99003b5b2daf205169a1e83674b4b24c955c67e0a4a2c15fd6f41aa87f63bd2.json",
     "stocks/e8/e8378d17a3412fe42a4aaa0bbad9105fab0bc28143dabe7c7810f7107d0efbc9.json",
@@ -138888,6 +139048,8 @@
     "stocks/a8/a83e229330137e4504947125ce957b8cf7f2d7de2b37e9ad5e5cc10f9bf7b508.json",
     "stocks/f0/f040c2dc58a7e344a3975d3c6e627e0ee09121727f225f8e140efb2610e04e9d.json",
     "stocks/49/495864fc90e890348db572cddc92787e462a3c2ecb711db4152c46400beceb05.json",
+    "stocks/03/033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07.json",
+    "stocks/65/65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab.json",
     "stocks/19/19fa1c776000927a8f1e68e0bd2ade129a5b67f39aa5b46f377143b324b55e6b.json",
     "stocks/39/3929a9e59d631f8d39bcb856a70aec481639de1be589d558930386d305b3c3f1.json",
     "stocks/e5/e5fde178cafa2d6a07b1570beeb60253e0774752bd526d8d242ac43134ea4b1f.json",
@@ -138996,9 +139158,7 @@
     "stocks/26/26e175070b188963e3a822026eda5e4a084ba49d648a0830184cf25b2ac61cd4.json",
     "stocks/e5/e5c452cc58100655e6a301e02fadb1836dcccdca7a95357223a165cd79bd7a82.json",
     "stocks/56/5612b5aadd58462c8cc5295ddb9b26fa9108408f982484a78d15d0c2d9aedef4.json",
-    "stocks/03/033c0372daef4e9432383d7c11752031bcdcf8f1aac7506134210d1f8a987d07.json",
     "stocks/35/3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b.json",
-    "stocks/65/65452b29ff1cf874114f27724f07ae4b98b6ffe379a1474d6495e7d4c59e1eab.json",
     "stocks/e2/e241e46c30eda7f6215d4c2d99cb335e9862dc017fd69b27fd3a06217721c9ac.json",
     "stocks/37/37da2458642bd5956ce3b475e50138e7ce2dda5f7f5a026122b09194e2b6d47e.json",
     "stocks/24/248875419a120e0c299b508f5e9ddf62035184e91efbca3e1f0b080576879a7c.json",
@@ -140025,6 +140185,7 @@
     "stocks/a0/a09d904d3b1476e9cc749a76f7cf711f4b249b5f57c7f71f6a86d086239a0ddc.json",
     "stocks/4e/4eb5a921abc88b30749017bceb9b392200c5111ff588edaf6fa015146496df5e.json",
     "stocks/38/388f4528be454734d51e54767b1104d5237a2112d6b526911112a20fb8a515bc.json",
+    "stocks/a3/a3a80cdf80d7eb7b70afbb5afc54de4ecee9c408e2532ca22df7176cc5a6fef4.json",
     "stocks/01/017c96ca29cd039f2a0a70bfd49d88d2e9a6065cf1e009e7ddc261c6d0fc30ba.json",
     "stocks/e1/e1067ddcbf9626109c365557f4256461b311336cd67a26b16fd6a86c87cede2e.json",
     "stocks/42/42a741dcb0649b9ee6e859db80af0c3ed6d9cf2356b78f4a9258e56d9fef6bbd.json",
@@ -140657,6 +140818,7 @@
     "stocks/63/633327538dd60aa31797a5f4153ad76d7e5b2e17acf2546cd6d440ac2a1ca256.json",
     "stocks/02/020375656248472d90fe2e4604b8fae66ea9b286479d87b29190f7ddebb44ea9.json",
     "stocks/9d/9d49179aa3f2708a3de4530cc13bc99a5fa2e30524ec042f2625a8ac46a29660.json",
+    "stocks/b8/b895543b0dda60f0a1e75117b02e1ba0fa4266c775c8718651bab244fcf3d411.json",
     "stocks/21/211fdb08f2de287bc955d06e151855c53ad8b097c704b6ccff30bc6124886967.json",
     "stocks/cb/cb52cf7bc3e006f9c97ab1e83f9e734975af5dead32e1e10f220a290d9ae0829.json",
     "stocks/14/140a0e3374d74cdc0d7b23bd5aeece8060c6bde0203188b45a5bc86df15bf20e.json",
@@ -140671,6 +140833,7 @@
     "stocks/a3/a38da08cb2111eb67756acaea2ada56b7392b8654beb5c4f91e10a007fb5994b.json",
     "stocks/15/15de3ed7f4394c45b9732539d46168cfff9eb88638cb36065bac578e0c011e1a.json",
     "stocks/4c/4ca8166840ae02e4c5e37de55a29ccc1c0abaa721efa3e6b4cdbc855aadbdbf3.json",
+    "stocks/d0/d0012f616a016a2651dcd2fdf8f849b821253a32e18a51d7e2c149c114365e2f.json",
     "stocks/82/82bf5b436923c6ffb1125d4432a828e4f61be8b25911f20aabded1cdf53e6ce8.json",
     "stocks/51/512ff705a7fe2fd721e031f2b548fb66bc9f0508db9b4e600bdf80aadeb0324a.json",
     "stocks/89/89cddd0b931d70c0bcafa12fdfce09441884fa44e88a1a1cd2b4e8b54c8dc20e.json",
