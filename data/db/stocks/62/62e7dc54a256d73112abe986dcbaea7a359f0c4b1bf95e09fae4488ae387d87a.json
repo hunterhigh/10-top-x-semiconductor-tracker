@@ -1,6 +1,6 @@
 {
   "ticker": "KLAC",
-  "cashtag": "KLAC",
+  "cashtag": "$KLAC",
   "instrument": {
     "instrument_id": "US:KLAC",
     "display_code": "KLAC",
@@ -24,18 +24,19 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-01-22",
-  "last_mention": "2026-12-01",
-  "total_mentions": 31,
+  "last_mention": "2026-12-23",
+  "total_mentions": 32,
   "total_mentions_by_blogger": {
     "StockMKTNewz": 13,
     "aleabitoreddit": 9,
     "octopusycc": 4,
     "jukan05": 3,
     "KawzInvests": 1,
-    "michaelsikand": 1
+    "michaelsikand": 1,
+    "ren_stocks": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 18,
+    "opinion": 19,
     "news": 13
   },
   "mentions": [
@@ -761,6 +762,31 @@
         "likes": 2,
         "reposts": 0,
         "replies": 0
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2135851785180811277",
+      "blogger_id": "ren_stocks",
+      "date": "2026-12-23",
+      "created_at": "2026-12-23T16:35:22-05:00",
+      "stance": "neutral",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "truce helps but waiting on chip bill decision by Trump by January 1"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$KLAC",
+      "text": "$NVDA $AMD $AVO $LITE $COHR $AXTI\n\nBULLISH NEWS FOR SEMIS\n\nThe US and China just gave their trade truce six more months. It was about to run out on January 10, and now it goes to July 10, 2027.\n\nCall it an early Christmas present for the market, but not everyone was a good boy this year.\n\nWho's on the nice list\n\nChips: $NVDA, $AMD, $AVGO. Less fear of a trade war means one less reason to sell. Nvidia closed up 4.4% today, so it's almost back to where it was before yesterday's drop.\n\nOptics: $LITE, $COHR, $AXTI. These took the biggest hit yesterday, down 8% to 15%, because they need materials that China controls. They only got 2% to 6% back today, so there's still a lot to recover.\n\nCompanies that buy from China: $AAPL, $NKE, $TGT. Tariffs stay lower for another six months, which makes it a lot easier to plan their costs.\n\nFarm names: $DE, $ADM, $BG. China promised to buy US soybeans as part of this truce, and more soybeans sold is good for everyone around the farm.\n\nWho got coal\n\nUS rare earth miners: $MP, $USAR, $CRML. They do well when China threatens to cut supply, so peace is bad for business. $MP was up 7% today, then the news came out and it closed down 2%.\n\nWho's still waiting for Santa\n\nChip equipment: $AMAT, $LRCX, $KLAC. The truce helps, but what they really care about is the chip bill, and Trump has until January 1 to decide.\n\nOverall, good news for AI infra.",
+      "url": "https://x.com/ren_stocks/status/2135851785180811277",
+      "kind": "post",
+      "engagement": {
+        "views": 11145,
+        "likes": 74,
+        "reposts": 6,
+        "replies": 2
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -1594,12 +1620,12 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-08T09:07:17.919403+00:00",
+  "price_updated_at": "2026-12-28T07:03:23.379344+00:00",
   "price_reason": "stale_series_latest_close=2026-11-13",
   "price_history_52w": {
-    "requested_start": "2025-12-03",
-    "asof": "2026-12-02",
-    "attempted_at": "2026-12-02T18:20:45.060247+00:00",
+    "requested_start": "2025-12-29",
+    "asof": "2026-12-28",
+    "attempted_at": "2026-12-28T07:03:23.323041+00:00",
     "status": "insufficient_history",
     "first_available_date": "2026-01-22",
     "last_available_date": "2026-11-13",
@@ -1610,7 +1636,7 @@
     "provider_symbol": "KLAC",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-08T09:07:17.884590+00:00",
+    "checked_at": "2026-12-28T07:03:23.323041+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null

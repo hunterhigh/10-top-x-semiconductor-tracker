@@ -1,10 +1,10 @@
 {
   "ticker": "NIO",
-  "cashtag": "$NIO",
+  "cashtag": "蔚来",
   "instrument": {
     "instrument_id": "UNVERIFIED:NIO",
     "display_code": "NIO",
-    "display_name": "NIO",
+    "display_name": "NIO Inc.",
     "display_market": "Market unverified",
     "aliases": [
       "NIO"
@@ -20,17 +20,19 @@
   "currency": null,
   "ticker_mapped": false,
   "verification_status": "unverified",
-  "company": "NIO",
+  "company": "NIO Inc.",
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-08-24",
-  "last_mention": "2026-11-20",
-  "total_mentions": 12,
+  "last_mention": "2026-12-24",
+  "total_mentions": 13,
   "total_mentions_by_blogger": {
-    "StockMKTNewz": 12
+    "StockMKTNewz": 12,
+    "balder": 1
   },
   "total_mentions_by_signal_type": {
-    "news": 12
+    "news": 12,
+    "opinion": 1
   },
   "mentions": [
     {
@@ -309,6 +311,32 @@
         "likes": 332,
         "reposts": 45,
         "replies": 36
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2136206396433846273",
+      "blogger_id": "balder",
+      "date": "2026-12-24",
+      "created_at": "2026-12-24T16:04:28-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "per-vehicle cost rose ~16,000 yuan vs end of last year due to memory price increases",
+        "brands stacking more intelligent driving features will see worse profit margins next year"
+      ],
+      "is_risk": true,
+      "conviction": null,
+      "raw_mention": "蔚来",
+      "text": "美光一个季度净赚472亿美元，比中国整个汽车业前十个月的利润加起来还多🫪 车企的钱正往存储厂那边流：内存这些零件一涨价，蔚来三季度每台车的成本比去年底多了约1.6万元。我看智驾配置堆得越多的中高端品牌，明年利润率掉得越狠。",
+      "url": "https://x.com/Balder13946731/status/2136206396433846273",
+      "kind": "post",
+      "engagement": {
+        "views": 4030,
+        "likes": 20,
+        "reposts": null,
+        "replies": 1
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"

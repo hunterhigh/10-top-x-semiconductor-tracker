@@ -1,10 +1,10 @@
 {
   "ticker": "2317",
-  "cashtag": "Foxconn",
+  "cashtag": "2317",
   "instrument": {
     "instrument_id": "UNVERIFIED:2317",
     "display_code": "2317",
-    "display_name": "Name unverified",
+    "display_name": "Foxconn Industrial Internet (Hon Hai Precision)",
     "display_market": "Market unverified",
     "aliases": [
       "2317"
@@ -20,17 +20,18 @@
   "currency": null,
   "ticker_mapped": false,
   "verification_status": "unverified",
-  "company": null,
+  "company": "Foxconn Industrial Internet (Hon Hai Precision)",
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-03-30",
-  "last_mention": "2026-06-09",
-  "total_mentions": 2,
+  "last_mention": "2026-12-26",
+  "total_mentions": 3,
   "total_mentions_by_blogger": {
-    "aleabitoreddit": 2
+    "aleabitoreddit": 2,
+    "ren_stocks": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 2
+    "opinion": 3
   },
   "mentions": [
     {
@@ -78,8 +79,44 @@
       },
       "extractor_model": "claude-opus-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2136998338029310017",
+      "blogger_id": "ren_stocks",
+      "date": "2026-12-26",
+      "created_at": "2026-12-26T20:31:21-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "2317",
+      "text": "Mexico passed Taiwan as the #1 supplier of servers to the U.S.\n\n It’s not even close: 56% to 29%.\n\nThat's $83B between July and October alone, more than in all of 2025.\n\nIt might just be time for a deep dive on Mexico's AI infra supply chain.\n\nSo who's building them?\n\nThe ones you can buy in the U.S.:\n$FLEX is putting $1B into Mexico over two years, a lot of it around Guadalajara\n$SANM has a campus there with about eight factories\n$JBL builds AI storage racks in Mexico for one of the big cloud companies\n\nThe Taiwanese giants:\nFoxconn (2317): a ~$900M AI server plant near Guadalajara\nWistron (3231): AI is 80% of its sales this year, and it's Wiwynn's parent company\nWiwynn (6669): three plants in Juárez, all ramping up AI servers\nInventec (2356): a $450M expansion in Juárez\nQuanta (2382): its upgraded Mexico plant started volume production this year, and sales grew 125% last quarter\n\nThe margins aren't all that, to be honest, but it's still worth taking a look.",
+      "url": "https://x.com/ren_stocks/status/2136998338029310017",
+      "kind": "post",
+      "engagement": {
+        "views": 7492,
+        "likes": 39,
+        "reposts": 5,
+        "replies": 2
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [],
-  "price_status": "pending"
+  "price_status": "unverified_symbol",
+  "price_unit": "",
+  "price_reason": "unverified_instrument_identity",
+  "price_source_state": {
+    "provider": null,
+    "provider_symbol": null,
+    "status": "symbol_unresolved",
+    "reason": "unverified_instrument_identity",
+    "checked_at": "2026-12-28T07:03:24.299903+00:00",
+    "attempts": 1,
+    "next_retry_at": null,
+    "http_status": null
+  },
+  "price_updated_at": "2026-12-28T07:03:24.299925+00:00"
 }

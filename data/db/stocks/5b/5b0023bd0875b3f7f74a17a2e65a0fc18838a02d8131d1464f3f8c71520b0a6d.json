@@ -24,13 +24,15 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-09-02",
-  "last_mention": "2026-12-04",
-  "total_mentions": 9,
+  "last_mention": "2026-12-26",
+  "total_mentions": 10,
   "total_mentions_by_blogger": {
-    "StockMKTNewz": 9
+    "StockMKTNewz": 9,
+    "aleabitoreddit": 1
   },
   "total_mentions_by_signal_type": {
-    "news": 9
+    "news": 9,
+    "opinion": 1
   },
   "mentions": [
     {
@@ -236,6 +238,29 @@
         "likes": 40,
         "reposts": 6,
         "replies": 5
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2136699852868485455",
+      "blogger_id": "aleabitoreddit",
+      "date": "2026-12-26",
+      "created_at": "2026-12-26T00:45:17-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$DOCU",
+      "text": "From what I see $NVDA will cook with base models and certainly will have enough compute to compete vs. OpenAI/Anthropic.\n\nIt draws parallels to GPU/ASIC argument, where it makes more sense to specialize models for each domain:\n\n- For finance: Samaya Sterling Large for example was post-trained on Nvidia Nemotron 3.5, and hit #1 on frontier finance benchmarks.\n\n- For physical AI: Researchers adapted Nvidia's Alpamayo 1.5 and got 2nd in NeurIPS's autonomous driving competition\n\n- For cybersecurity: You have $CRWD post-training cybersecurity models on Nemotron\n\n- For legal, Harvey was an obvious example (post-trained Nemotron 3.5 Super VL), but you have other companies like $DOCU doing it with Nvidia for their own use cases.\n\n- For eCommerce, $SHOP already did this with post-trained Nvidia Nemotron for its own purpose\n\nSo you can go on-and-on with biotech, sports, industrial, chip design, etc; with many other random startups like Wisp for Pokemon in even more niche fields (maybe one for League of Legends, World of Warcraft, and so on).\n\nRather than routing all requests through $ANT and a select few players, who are vertically integrating away from Nvidia + learning from them:\n\nYou might get thousands of specialized companies becoming independent sources of compute demand\n\nI think buying HuggingFace gives Nvidia distribution for this strategy.",
+      "url": "https://x.com/aleabitoreddit/status/2136699852868485455",
+      "kind": "reply",
+      "engagement": {
+        "views": 19252,
+        "likes": 127,
+        "reposts": 8,
+        "replies": 9
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"

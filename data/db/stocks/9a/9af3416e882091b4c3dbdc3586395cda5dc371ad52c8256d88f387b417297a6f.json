@@ -1,6 +1,6 @@
 {
   "ticker": "ZEC",
-  "cashtag": "Zcash",
+  "cashtag": "ZEC",
   "instrument": {
     "instrument_id": "UNVERIFIED:ZEC",
     "display_code": "ZEC",
@@ -24,14 +24,15 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2025-11-09",
-  "last_mention": "2026-08-25",
-  "total_mentions": 2,
+  "last_mention": "2026-12-22",
+  "total_mentions": 3,
   "total_mentions_by_blogger": {
     "aleabitoreddit": 1,
-    "balder": 1
+    "balder": 1,
+    "michaelsikand": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 2
+    "opinion": 3
   },
   "mentions": [
     {
@@ -79,20 +80,48 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2135495528641376435",
+      "blogger_id": "michaelsikand",
+      "date": "2026-12-22",
+      "created_at": "2026-12-22T16:59:44-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "runs the most sophisticated cryptography ever deployed",
+        "new authority in encryption",
+        "crypto bros could move to ZCash as nothing feels safe",
+        "good risk/reward"
+      ],
+      "is_risk": false,
+      "conviction": "medium",
+      "raw_mention": "ZEC",
+      "text": "I longed ZEC because $ANT research pointed out it runs \"the most sophisticated cryptography ever deployed\".\n\nAs the new authority in encryption that carries weight.\n\nI like the R/R because I could see crypto bros moving over to ZCash in an industry where nothing feels safe.",
+      "url": "https://x.com/michaelsikand/status/2135495528641376435",
+      "kind": "post",
+      "engagement": {
+        "views": 26879,
+        "likes": 79,
+        "reposts": 4,
+        "replies": 14
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [],
   "price_status": "unverified_symbol",
   "price_unit": "",
-  "price_updated_at": "2026-09-25T03:16:56.874601+00:00",
+  "price_updated_at": "2026-12-28T07:03:25.441982+00:00",
   "price_reason": "unverified_instrument_identity",
   "price_source_state": {
     "provider": null,
     "provider_symbol": null,
     "status": "symbol_unresolved",
     "reason": "unverified_instrument_identity",
-    "checked_at": "2026-09-25T03:16:56.874587+00:00",
-    "attempts": 13,
+    "checked_at": "2026-12-28T07:03:25.441966+00:00",
+    "attempts": 14,
     "next_retry_at": null,
     "http_status": null
   }
