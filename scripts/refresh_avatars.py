@@ -106,7 +106,12 @@ def profile_avatar_url(profiles_root: Path, blogger_id: str, username: str) -> t
         if not str(profile.get("id", "")).isdigit():
             raise AvatarValidationError("profile did not contain a numeric user id")
         if str(profile.get("user_name", "")).casefold() != username.casefold():
-            raise AvatarValidationError("profile username does not match the configured account")
+            try:
+                from .x_identity import verify_handle
+            except ImportError:
+                from x_identity import verify_handle
+            if not verify_handle(profile, username):
+                raise AvatarValidationError("profile username does not match the configured account")
         if not isinstance(profile.get("observed_at"), str) or not profile["observed_at"]:
             raise AvatarValidationError("profile did not contain an observation time")
         return validate_avatar_url(profile.get("avatar_url")), None
