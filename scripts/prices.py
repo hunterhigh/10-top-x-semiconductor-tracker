@@ -496,7 +496,8 @@ def save_cache(price_symbol, currency, price_unit, series, history_52w=None, sou
 
 
 # --------------------------------------------------------------------------- fetch one ticker
-def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, history_start=None):
+def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, history_start=None,
+              *, retry_unsupported_us=False):
     """Return series, display status, unit, reason, coverage and provider state."""
     sym = stock_doc["ticker"]
     price_symbol = stock_doc.get("price_symbol")
@@ -547,7 +548,8 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
     previous_source = (cache or {}).get("price_source_state") or previous_source
 
     # A known provider-local miss is re-probed on a cooldown, not every three hours.
-    if previous_source.get("status") == "unsupported" and not retry_is_due(previous_source):
+    retry_miss = retry_unsupported_us and prov_key == "akshare_us" and not cached_series
+    if previous_source.get("status") == "unsupported" and not retry_miss and not retry_is_due(previous_source):
         reason = previous_source.get("reason") or "provider_symbol_unsupported"
         history = previous_history or terminal_history_coverage(
             "unavailable", history_start, today_iso, attempted_at, reason
@@ -807,6 +809,8 @@ def main():
     ap.add_argument("--history-scope", choices=("recent-28d",), default="recent-28d",
                     help="scope for --history-weeks (monthly rows union active-account monthly top picks)")
     ap.add_argument("--force", action="store_true", help="ignore cache; full re-fetch from first_mention")
+    ap.add_argument("--retry-unsupported-us", action="store_true",
+                    help="recheck US symbols without cached closes during manual provider recovery")
     ap.add_argument("--provider-test", action="store_true", help="just check provider connectivity")
     ap.add_argument("--all-codes", action="store_true", help="provider-test: hit ALL non-US codes, not just unverified")
     ap.add_argument("--annotate-existing", action="store_true",
@@ -909,7 +913,8 @@ def main():
 
         ticker_history_start = history_start if sym in history_tickers else None
         series, status, price_unit, reason, history, source = fetch_one(
-            doc, tmap, providers, call_counter, args.force, today_iso, ticker_history_start
+            doc, tmap, providers, call_counter, args.force, today_iso, ticker_history_start,
+            retry_unsupported_us=args.retry_unsupported_us,
         )
         # write back ONLY the price fields (no baked returns; render derives those)
         doc["price_series"] = series

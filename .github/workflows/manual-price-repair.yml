@@ -42,7 +42,7 @@ jobs:
           if [ "${{ inputs.annotate_existing }}" = "true" ]; then
             python scripts/prices.py --annotate-existing
           elif [ "${{ inputs.backfill_52w }}" = "true" ]; then
-            python scripts/prices.py --history-weeks 52 --history-scope recent-28d
+            python scripts/prices.py --history-weeks 52 --history-scope recent-28d --retry-unsupported-us
           else
             python scripts/prices.py
           fi

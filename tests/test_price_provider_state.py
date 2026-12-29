@@ -67,6 +67,19 @@ class PriceProviderStateTests(unittest.TestCase):
         self.assertEqual(source["status"], "retryable_error")
         self.assertEqual(fetch.call_count, prices.RETRY)
 
+    def test_manual_recovery_rechecks_only_empty_us_misses(self):
+        doc = {"ticker": "ABC", "price_symbol": "ABC", "ticker_mapped": True, "exchange": "US",
+               "currency": "USD", "first_mention": "2026-07-31",
+               "price_source_state": {"status": "unsupported", "next_retry_at": "2099-01-01T00:00:00+00:00"}}
+        provider = Mock()
+        provider.fetch_daily.return_value = [{"date": "2026-12-28", "close": 42}]
+        args = (doc, {}, {"akshare_us": provider}, {"n": 0}, False, "2026-12-29")
+        with patch.object(prices, "load_cache", return_value=None), patch.object(prices, "save_cache"):
+            self.assertEqual(prices.fetch_one(*args)[-1]["status"], "unsupported")
+            provider.fetch_daily.assert_not_called()
+            self.assertEqual(prices.fetch_one(*args, retry_unsupported_us=True)[-1]["status"], "supported")
+            provider.fetch_daily.assert_called_once()
+
     def test_empty_refresh_keeps_stale_series_and_complete_history(self):
         cached = [{"date": "2025-12-30", "close": 80}, {"date": "2026-11-13", "close": 100}]
         ak = SimpleNamespace(stock_us_hist_sina=Mock(return_value=[]))

@@ -38,7 +38,7 @@ jobs:
           tickers={r['instrument']['display_code'] for r in rows}
           print(sorted(tickers))
           prices.in_scope=lambda r,*args:r['ticker'] in tickers
-          sys.argv=['prices.py','--history-weeks','52','--status-output','/tmp/health.json']
+          sys.argv=['prices.py','--history-weeks','52','--retry-unsupported-us','--status-output','/tmp/health.json']
           prices.main()
           print(json.load(open('/tmp/health.json')))
           PY
@@ -53,5 +53,6 @@ jobs:
           for d in (a,b):
               print([(r['instrument']['display_code'],r['price_change_28d']['status'],r['price_change_28d']['end_date']) for r in d['monthly']['rows']])
           assert strip(a)==strip(b)
+          assert all(row['price_change_28d']['status']=='ok' for row in b['monthly']['rows'])
           print('schema and non-price comparison passed')
           PY
