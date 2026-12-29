@@ -41,6 +41,21 @@ THREAD_PAGE = """
 
 
 class PublicSourceTests(unittest.TestCase):
+    def test_visible_consecutive_author_posts_share_the_earliest_id(self):
+        rows, _ = x_public_source.parse_page(THREAD_PAGE, 'Franktradinglog')
+        self.assertEqual([r['conversation_id'] for r in rows], ['2134338637663985946'] * 2)
+        self.assertEqual(rows[1]['kind'], 'self_thread')
+
+    def test_other_people_or_a_collapsed_gap_break_the_group(self):
+        other = """<div class="timeline-item thread thread-middle">
+            <a class="tweet-link" href="/other/status/2134338897255063009"></a>
+            <div class="tweet-header"><a class="username">@other</a></div></div>"""
+        for gap in (other, '<div class="timeline-item thread more-replies-thread"></div>', '</div><div>'):
+            marker = '<div class="timeline-item author-Franktradinglog thread thread-last"'
+            page = THREAD_PAGE.replace(marker, gap + marker)
+            rows, _ = x_public_source.parse_page(page, 'Franktradinglog')
+            self.assertEqual([r['conversation_id'] for r in rows], [None, None])
+
     def test_quote_context_is_separate_from_authored_text_and_reply(self):
         rows, _ = x_public_source.parse_page(THREAD_PAGE, 'Franktradinglog')
         self.assertEqual(rows[0]['quoted_author'], 'maitian99')

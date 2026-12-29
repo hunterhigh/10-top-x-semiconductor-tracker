@@ -80,6 +80,24 @@ class ContextTests(unittest.TestCase):
             client.responses.create.assert_called_once()
             return client.responses.create.call_args.kwargs, extract_script.load_json(extracted, {})
 
+    def test_up_to_three_previous_successes_are_context_only(self):
+        tweets = [{"tweet_id": str(i), "conversation_id": "1", "text": f"body-{i}"}
+                  for i in range(7, 0, -1)]
+        done = {str(i): {"prompt_version": "extract-v2"} for i in range(1, 7)}
+        done["5"]["missing_from_model"] = True
+        done["6"]["error"] = True
+        request, data = self.run_extraction(tweets, done, [
+            {"tweet_id": "3", "tickers": [{"reasons": ["body-3"]}]},
+            {"tweet_id": "7", "tickers": [{"reasons": ["body-4"]}]},
+        ], "--limit", "1")
+        self.assertIn("already processed", request["input"])
+        for i in (2, 3, 4, 7):
+            self.assertIn(f"body-{i}", request["input"])
+        for i in (1, 5, 6):
+            self.assertNotIn(f"body-{i}", request["input"])
+        self.assertEqual({k: data[k] for k in done}, done)
+        self.assertEqual(data["7"]["tickers"][0]["reasons"], [])
+
     def test_quote_context_and_reason_origin_without_reextracting_history(self):
         tweets = [{"tweet_id": "3", "text": "I added on strong guidance",
                    "quoted_author": "someone", "quoted_text": "$MU earnings beat"},

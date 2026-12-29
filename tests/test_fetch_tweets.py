@@ -27,6 +27,15 @@ SESSION = load_module("x_session_collector", "x_session_collector.py")
 ROSTER = load_module("roster", "roster.py")
 
 
+class ConversationMergeTests(unittest.TestCase):
+    def test_partial_thread_does_not_move_an_existing_post(self):
+        known = {"tweet_id": "33", "conversation_id": "11"}
+        for root in (None, "22"):
+            observed = {"tweet_id": "33", "conversation_id": root}
+            self.assertEqual(FETCH.merge_tweet(known, observed)["conversation_id"], "11")
+        self.assertEqual(FETCH.merge_tweet({}, known)["conversation_id"], "11")
+
+
 class SessionCollectorContractTests(unittest.TestCase):
     class FakePage:
         class Locator:

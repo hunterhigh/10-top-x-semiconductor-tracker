@@ -117,7 +117,11 @@ def lookup_status(username, ident, *, base=BASE):
 def parse_page(html, username, *, cutoff=None):
     soup = BeautifulSoup(html, 'html.parser')
     rows = {}
+    previous = None
     for item in soup.select('.timeline-item'):
+        # Only adjacent authored items in the same visible group qualify.
+        # Any skipped item (including a collapsed-replies marker) breaks the run.
+        prior, previous = previous, None
         # A retweet may link to the tracked user's own earlier post. It is not
         # a new authored post and must not be counted as one.
         if item.select_one('.retweet-header'):
@@ -138,26 +142,33 @@ def parse_page(html, username, *, cutoff=None):
         if not match or match[1].casefold() != username.casefold() or author.get_text(strip=True).lstrip('@').casefold() != username.casefold():
             continue
         ident = match[2]
+        conversation_id = None
+        if 'thread-line' in item.parent.get('class', []):
+            previous = (item.parent, ident)
+            if prior and prior[0] is item.parent:
+                first = rows[prior[1]]
+                conversation_id = first.get('conversation_id') or prior[1]
+                first['conversation_id'] = conversation_id
         created = datetime.fromtimestamp(((int(ident) >> 22) + 1288834974657) / 1000, timezone.utc)
         if cutoff and created < cutoff and not item.select_one('.pinned'):
             # Keep a boundary marker without interpreting old article/media bodies.
             rows[ident] = {'tweet_id': ident, 'created_at': created.strftime('%a %b %d %H:%M:%S %z %Y'),
-                           '_pinned': False, '_boundary_only': True}
+                           '_pinned': False, '_boundary_only': True, 'conversation_id': conversation_id}
             continue
         parent = next((a for a in item.select('.replying-to a') if not a.find_parent(class_='quote')), None)
         parent_name = parent.get_text(strip=True).lstrip('@') if parent else None
         parent_id = None
         if not parent_name and any(c in item.get('class', []) for c in ('thread-last', 'thread-middle')):
-            previous = item.find_previous_sibling(class_='timeline-item')
-            while previous:
-                previous_link = previous.select_one('a.tweet-link')
+            sibling = item.find_previous_sibling(class_='timeline-item')
+            while sibling:
+                previous_link = sibling.select_one('a.tweet-link')
                 previous_match = STATUS.match(previous_link.get('href') or '') if previous_link else None
                 if previous_match:
                     # Thread layout shows adjacent context, which is not proof
                     # of the direct parent ID. Preserve only the observed author.
                     parent_name = previous_match[1]
                     break
-                previous = previous.find_previous_sibling(class_='timeline-item')
+                sibling = sibling.find_previous_sibling(class_='timeline-item')
         if not content:
             raise ValueError('authored status missing body; timeline may be incomplete')
         for br in content.select('br'):
@@ -185,7 +196,7 @@ def parse_page(html, username, *, cutoff=None):
                        'author_username': username, 'is_reply': bool(parent_name),
                        'in_reply_to_username': parent_name, 'in_reply_to_id': parent_id,
                        'lang': None, **stats, 'bookmark_count': None,
-                       'conversation_id': None, 'is_retweet': False, 'is_quote': bool(item.select_one('.quote')),
+                       'conversation_id': conversation_id, 'is_retweet': False, 'is_quote': bool(item.select_one('.quote')),
                        'quoted_tweet_id': quoted[2] if quoted else None, 'retweeted_tweet_id': None, 'entities': None,
                        'cashtags': list(dict.fromkeys(tag.upper() for tag in re.findall(r'(?<![A-Za-z0-9_])\$([A-Za-z][A-Za-z0-9.-]{0,14})', text)))}
         if block:
@@ -261,6 +272,9 @@ def collect(username, *, base=BASE, cutoff=None, max_pages=10, receipts=None, ma
                         row['cashtags'] = list(dict.fromkeys(tag.upper() for tag in re.findall(
                             r'(?<![A-Za-z0-9_])\$([A-Za-z][A-Za-z0-9.-]{0,14})', row['text'])))
                 for row in page:
+                    earlier = rows.get(row['tweet_id'])
+                    if earlier and earlier.get('conversation_id'):
+                        row['conversation_id'] = earlier['conversation_id']
                     rows[row['tweet_id']] = row
                 dates = [datetime.strptime(r['created_at'], '%a %b %d %H:%M:%S %z %Y')
                          for r in page if not r.get('_pinned')]

@@ -126,6 +126,8 @@ def merge_tweet(previous, observed):
             continue
         if key == "text" and len(str(value)) < len(str(previous.get(key) or "")):
             continue
+        if key == "conversation_id" and previous.get(key):
+            continue
         if key in {"is_quote", "is_retweet"} and previous.get(key) is True and value is False:
             continue
         if key not in metrics and key in {"conversation_id", "in_reply_to_id", "quoted_tweet_id", "lang"} and previous.get(key) and not value:
@@ -247,6 +249,10 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
     added = 0
     for tweet in filtered:
         tid = str(tweet["tweet_id"])
+        # A partial page can start at an already-known continuation.
+        root = by_id.get(tweet.get("conversation_id"))
+        if root and root.get("conversation_id"):
+            tweet["conversation_id"] = root["conversation_id"]
         if tid not in by_id:
             added += 1
         by_id[tid] = merge_tweet(by_id[tid], tweet) if tid in by_id else tweet

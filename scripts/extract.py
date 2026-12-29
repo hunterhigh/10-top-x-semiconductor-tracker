@@ -183,7 +183,7 @@ Output ONLY valid JSON, no prose, no markdown fences. Schema:
     }
   ]
 }
-Every input tweet_id MUST appear exactly once in results."""
+Every target tweet_id MUST appear exactly once in results. Never output previously processed context."""
 
 
 def build_system_prompt(handle: str, display_name: str) -> str:
@@ -195,9 +195,14 @@ def build_system_prompt(handle: str, display_name: str) -> str:
     return SYSTEM_PROMPT_TEMPLATE.replace('{handle}', handle).replace('{display_name}', display_name)
 
 
-def build_user_message(convo_tweets):
+def build_user_message(convo_tweets, previous=()):
     """Render one conversation's tweets (this blogger's only) as the user message."""
     lines = ["Here are their tweets from one conversation, in order:\n"]
+    if previous:
+        lines.append("[Earlier posts: already processed, context only, do not output results]")
+        for prior in previous:
+            lines.append(json.dumps({"previous_id": prior["tweet_id"], "text": prior.get("text")}, ensure_ascii=False))
+    lines.append("[Target tweets]")
     for t in convo_tweets:
         kind = t.get("kind")
         rt = t.get("in_reply_to_username")
@@ -308,8 +313,8 @@ def strip_fences(s: str) -> str:
     return s.strip()
 
 
-def call_model(client, provider, model, system_prompt, convo_tweets, usage=None):
-    user_msg = build_user_message(convo_tweets)
+def call_model(client, provider, model, system_prompt, convo_tweets, usage=None, previous=()):
+    user_msg = build_user_message(convo_tweets, previous)
     last_err = None
     for attempt in range(1, RETRY + 1):
         try:
@@ -349,6 +354,16 @@ def call_model(client, provider, model, system_prompt, convo_tweets, usage=None)
             time.sleep(wait)
     log(f"    !! group failed after {RETRY} tries: {last_err}")
     return None
+
+
+def prior_context(thread, done, first_id):
+    earlier = []
+    for t in thread:
+        tid = t["tweet_id"]
+        record = done.get(tid)
+        if int(tid) < int(first_id) and record and not record.get("error") and not record.get("missing_from_model"):
+            earlier.append(t)
+    return sorted(earlier, key=lambda t: int(t["tweet_id"]))[-3:]
 
 
 def extract_with_adaptive_chunks(convo_tweets, extractor):
@@ -451,6 +466,12 @@ def main():
     for g in groups.values():
         g.sort(key=lambda t: int(t["tweet_id"]) if str(t["tweet_id"]).isdigit() else 0)
 
+    threads = defaultdict(list)
+    for tweet in raw:
+        cid = tweet.get("conversation_id")
+        if cid and cid in groups:
+            threads[cid].append(tweet)
+
     client = get_client(provider)
     log(f"Extractor: {provider} / {model}")
     now = datetime.now(timezone.utc).isoformat()
@@ -466,7 +487,8 @@ def main():
             leaves = extract_with_adaptive_chunks(
                 chunk,
                 lambda part: call_model(
-                    client, provider, model, system_prompt, part, usage
+                    client, provider, model, system_prompt, part, usage,
+                    previous=prior_context(threads.get(part[0].get("conversation_id"), ()), done, part[0]["tweet_id"]),
                 ),
             )
             for leaf, results in leaves:
