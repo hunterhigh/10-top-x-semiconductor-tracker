@@ -24,16 +24,16 @@
   "industry": "Compound Semiconductors",
   "thesis_summary": null,
   "first_mention": "2025-12-27",
-  "last_mention": "2026-12-22",
-  "total_mentions": 209,
+  "last_mention": "2026-12-29",
+  "total_mentions": 210,
   "total_mentions_by_blogger": {
-    "aleabitoreddit": 206,
+    "aleabitoreddit": 207,
     "ren_stocks": 1,
     "michaelsikand": 1,
     "KawzInvests": 1
   },
   "total_mentions_by_signal_type": {
-    "opinion": 209
+    "opinion": 210
   },
   "mentions": [
     {
@@ -5298,6 +5298,31 @@
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2137942568013074784",
+      "blogger_id": "aleabitoreddit",
+      "date": "2026-12-29",
+      "created_at": "2026-12-29T11:03:23-05:00",
+      "stance": "bullish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "honorable mention in photonics/optical supply chain"
+      ],
+      "is_risk": false,
+      "conviction": "low",
+      "raw_mention": "$IQE",
+      "text": "Probably $SIVE then $COHR then $TSEM as the three. \n\nHonorable mentions to $AXTI, $SOI, $IQE, Win Semi and the optical supply chains I've posted research on. \n\nI think markets really misunderestand the parabolic growth curve for photonics relative to AI server shipments.",
+      "url": "https://x.com/aleabitoreddit/status/2137942568013074784",
+      "kind": "reply",
+      "engagement": {
+        "views": 6588,
+        "likes": 74,
+        "reposts": 7,
+        "replies": 9
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
     }
   ],
   "price_series": [
@@ -6314,17 +6339,18 @@
       "close": 31.9
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "GBp",
-  "price_updated_at": "2026-12-29T00:09:18.808882+00:00",
+  "price_updated_at": "2026-12-29T18:09:24.388927+00:00",
   "price_source_state": {
     "provider": "eodhd",
-    "provider_symbol": "IQE.L",
-    "status": "supported",
-    "reason": null,
-    "checked_at": "2026-12-29T00:09:18.083234+00:00",
-    "attempts": 0,
-    "next_retry_at": null,
+    "provider_symbol": "IQE.LSE",
+    "status": "deferred",
+    "reason": "EODHD 402 (account quota or subscription limit)",
+    "checked_at": "2026-12-29T18:09:24.135923+00:00",
+    "attempts": 1,
+    "next_retry_at": "2026-12-29T21:09:24.135923+00:00",
     "http_status": null
-  }
+  },
+  "price_reason": "EODHD 402 (account quota or subscription limit)"
 }
