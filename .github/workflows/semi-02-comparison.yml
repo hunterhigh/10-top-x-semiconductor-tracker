@@ -1,0 +1,136 @@
+name: SEMI-02 private comparison
+on:
+  push:
+    branches: [codex/semi-02-comparison]
+    paths: [.github/workflows/semi-02-comparison.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 6
+          sparse-checkout: |
+            scripts
+            config
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare candidate and prior extractor
+        run: |
+          pip install -q -r requirements.lock
+          git show a39cc6683e415b5b0495b8692b7c8f9eb9b8b2ce:scripts/extract.py > extract_v2.py
+          cat > recipient.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELzCCApegAwIBAgIUF0M1f2r67uNDJ8o35bLzj/O5TPcwDQYJKoZIhvcNAQEL
+          BQAwJzElMCMGA1UEAwwcU0VNSS0wMiByZWFkLW9ubHkgYWNjZXB0YW5jZTAeFw0y
+          NjEyMjkwOTU3NDJaFw0yNzAxMDEwOTU3NDJaMCcxJTAjBgNVBAMMHFNFTUktMDIg
+          cmVhZC1vbmx5IGFjY2VwdGFuY2UwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
+          AoIBgQDcv0LmbeHMDUIoffd0AsUzloeP1CIP7rNUkEMy4TF4iLJV2Jm8a5nY+9AY
+          bW2T/vZx6/W9Il0GOyXXyYlEa7TEfjQXtiOWkTK8nBeNVMzrsnipBaa9l+6Ot++Y
+          hZfnNRnyiWufg+j/m3254MLlAnL/H1yUBgzCzJTsxVKwGxK0gO1SgOfxE0ifKZJs
+          4c4Oiyw2VUTtxicrE3qzLjiJYHb8aNonXpDCYQGgPYcDB6aPmmQKh5VITd1DRBEo
+          TbQS1cZzHVDVPuG9uiKgeRjLsgLUs/6WeUya+4aRpYHGrVq7id7ZAfaDfj1fXaT5
+          H9bu1CN924QGPNCAANvCFtEWw4Sc3VaTp7B2PlxIIVP2TQBoWN9GA7eVfHTp9be7
+          hKlmKes5bUiDzhwDxZqOUCdkLXVdN7GX/l9rhzPMScXvNOP16FjgpnWj/OZbn/sh
+          tU27nNmmA3MyrjhmhU27vlzNBFi8TW28Ib6959QmQ+lapTtHHZPysviwsuu0GKvW
+          LB03M3MCAwEAAaNTMFEwHQYDVR0OBBYEFAMe/dnS82z98cDy92SZgeBfrxc3MB8G
+          A1UdIwQYMBaAFAMe/dnS82z98cDy92SZgeBfrxc3MA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggGBAFuRTOhrdO8BKnIuAXJkRntqD1GZM44X0d6T6b3l
+          V1zAq886duOfC+ad1PTaFVn20uL+ptSPjKN1gKots/4LVb6gohuvHnBFM0JcPaW9
+          fbG3RAwFrvQzcUw/bQmQQ8Q8l405AdlkfwJ3ibciG60bp3UW3Ah04ABS4EWguCvt
+          WttP15pJPXvH8ciqEwCL5qUdjIHq9rsZz3pVbSBiYTdWrmRs3GDXbqyxlggWP/qE
+          6w152/UZ0Cl596njdeY6f2jb7LxOm3mA/25xj9KS2SRP45Zp+0vj2zkTfyDHvIj5
+          GXo7cHhB55K4iMKnpfx3f4tU/tQqstVu0RG0HNJ5hxwtmpGujHxn4SoycMqXUYTH
+          wiENkLCEwBAytaa3D8wNzFDQPpSZhB4Ec5Ttwx3VOrvuR4AEwgSIEO1BuYLveFF/
+          q4LCJmaV1Hy+wagmYKy+2NdQjpQvhnLQWSzxpHxH2fv58TfS0wijYDCtwxhns3VG
+          b18DH610k0cEI43bfD5TG6EkKw==
+          -----END CERTIFICATE-----
+          CERT
+          cat > prepare.py <<'PY'
+          """Collect recent public timeline targets and report only aggregate checks."""
+          import collections,hashlib,json,os,sys,time
+          from pathlib import Path
+          from urllib.parse import urljoin,urlparse
+          import requests
+          sys.path.insert(0,'scripts')
+          import x_public_source as source,extract as v3,extract_v2 as v2
+          
+          def digest(t):
+              return hashlib.sha256(json.dumps(t,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+          
+          def collect():
+              users={b['handle'].lstrip('@'):b['display_name'] for b in json.loads(Path('config/bloggers.json').read_bytes())['bloggers'] if b.get('active',True)}
+              urls={author:source.BASE+'/'+author+'/with_replies' for author in users}
+              rows={}
+              with requests.Session() as session:
+                  for number in range(1,11):
+                      for author in users:
+                          url=urls.get(author)
+                          if not url:continue
+                          if urlparse(url).netloc!=urlparse(source.BASE).netloc:raise RuntimeError('host')
+                          res=source.public_get(session,url)
+                          if urlparse(res.url).netloc!=urlparse(source.BASE).netloc:raise RuntimeError('redirect')
+                          parsed,nxt=source.parse_page(res.content,author)
+                          urls[author]=urljoin(source.BASE,nxt) if nxt else None
+                          for row in parsed:
+                              tid=row['tweet_id']
+                              if row.get('_article_path') or not row['text']:continue
+                              if not rows.get(tid,{}).get('conversation_id'):
+                                  rows[tid]={k:row.get(k) for k in ('author_username','tweet_id','text','kind','in_reply_to_username','quoted_author','quoted_text','conversation_id','url')}
+                      targets=sorted(rows.values(),key=lambda r:int(r['tweet_id']),reverse=True)
+                      threads=[t for t in targets if t.get('conversation_id')][:50]
+                      quotes=[t for t in targets if t.get('quoted_text') and t not in threads][:50]
+                      if len(threads)==len(quotes)==50:break
+              sample=[dict(t,category=c,display=users[t['author_username']]) for c,group in [('thread',threads),('quote',quotes)] for t in group]
+              return sample,number
+          
+          def batches(sample):
+              groups=collections.defaultdict(list)
+              for r in sample:
+                  groups[r['author_username'],r['conversation_id'] or r['tweet_id']].append(r)
+              for g in groups.values():
+                  rows=sorted(g,key=lambda t:int(t['tweet_id']))
+                  for i in range(0,len(rows),v3.MAX_TWEETS_PER_CALL):
+                      yield rows[i:i+v3.MAX_TWEETS_PER_CALL],rows[max(0,i-3):i]
+          
+          def save(obj):
+              Path('result.json').write_text(json.dumps(obj,ensure_ascii=False),encoding='utf8')
+          
+          def summary(sample,n):
+              batch=list(batches(sample))
+              def size(m,rows,prev):
+                  system=m.build_system_prompt(rows[0]['author_username'],rows[0]['display'])
+                  text=m.build_user_message(rows,prev) if m is v3 else m.build_user_message(rows)
+                  return len((system+text).encode())
+              return {'pages':n,'fingerprint':digest(sample),'counts':dict(collections.Counter(t['category'] for t in sample)),
+                      'unique':len({t['tweet_id'] for t in sample}),'v2_calls':len(sample),'v3_calls':len(batch),
+                      'v2_bytes':sum(size(v2,[t],[]) for t in sample),'v3_bytes':sum(size(v3,r,p) for r,p in batch)}
+          
+          if __name__=='__main__':
+              sample,n=collect()
+              stats=summary(sample,n)
+              save({'stage':'sampling','summary':stats,'sample':sample})
+              print({k:v for k,v in stats.items() if k!='fingerprint'})
+              if stats['counts']!={'thread':50,'quote':50} or stats['unique']!=100:raise SystemExit(2)
+          PY
+      - name: Read recent timeline sample
+        run: python prepare.py 2>/dev/null
+
+      - name: Encrypt the report for the local recipient
+        if: always()
+        run: |
+          test -s result.json
+          openssl cms -encrypt -binary -aes-256-cbc -in result.json -out report.der -outform DER recipient.pem
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sealed-acceptance
+          path: report.der
+          retention-days: 1
+          if-no-files-found: error
