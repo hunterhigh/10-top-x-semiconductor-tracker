@@ -44,13 +44,13 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: requirements.lock
       - name: Install dependencies
-        run: pip install -r requirements-public.txt
+        run: pip install -r requirements.lock
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.lock') }}
       - name: Install Chromium for X web timelines
         run: python -m playwright install chromium
       - name: Select every active account
@@ -136,14 +136,14 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
+          cache-dependency-path: requirements.lock
       - name: Install dependencies
         id: install
-        run: pip install -r requirements-public.txt
+        run: pip install -r requirements.lock
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.lock') }}
       - name: Install Chromium for X web timelines
         run: python -m playwright install chromium
       - name: Validate active account roster
@@ -272,7 +272,7 @@ jobs:
         id: prices
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
-        run: python scripts/prices.py --history-weeks 52 --history-scope recent-28d
+        run: python scripts/prices.py --history-weeks 52 --history-scope recent-28d --status-output "$RUNNER_TEMP/price-health.json"
       - name: Refresh embedded avatars
         id: avatars
         run: python scripts/refresh_avatars.py --status-output "$RUNNER_TEMP/avatar-health.json"
@@ -393,6 +393,7 @@ jobs:
           DASHBOARD_ARTIFACT_OUTCOME: ${{ steps.dashboard_artifact.outcome }}
         run: >-
           python scripts/write_sync_health.py classify
+          --price-status "$RUNNER_TEMP/price-health.json"
           --avatar-status "$RUNNER_TEMP/avatar-health.json"
           --publish-error-code "$RUNNER_TEMP/publish-error-code"
       - name: Record terminal sync health

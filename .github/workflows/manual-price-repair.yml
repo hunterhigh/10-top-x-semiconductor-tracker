@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.lock
       - name: Update prices
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}

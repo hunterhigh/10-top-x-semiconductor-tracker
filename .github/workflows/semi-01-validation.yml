@@ -1,4 +1,4 @@
-name: SEMI-01 Sina validation
+name: SEMI-01 integration validation
 on:
   push:
     branches: [codex/semi-01-price-recovery]
@@ -6,43 +6,52 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: data/prices_cache
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q akshare==1.20.98
-      - name: Compare unadjusted daily closes
+      - name: Install twice and compare
         run: |
+          for i in 1 2; do
+            python -m venv /tmp/env$i
+            /tmp/env$i/bin/pip install -q -r requirements.lock
+            /tmp/env$i/bin/pip check
+            /tmp/env$i/bin/pip freeze | sort > /tmp/installed$i
+          done
+          diff -u /tmp/installed1 /tmp/installed2
+          wc -l /tmp/installed1
+          cat /tmp/installed1
+      - name: Compare report before and after refreshing monthly US stocks
+        run: |
+          source /tmp/env1/bin/activate
+          cutoff=$(python -c "import json;print(json.load(open('data/db/manifest.json'))['date_range'][1])")
+          python skill/scripts/dashboard_payload.py "$cutoff" --output /tmp/before.json
+          PYTHONPATH=scripts python -u - <<'PY'
+          import json,sys,prices
+          rows=json.load(open('/tmp/before.json'))['monthly']['rows']
+          tickers={r['instrument']['display_code'] for r in rows}
+          print(sorted(tickers))
+          prices.in_scope=lambda r,*args:r['ticker'] in tickers
+          sys.argv=['prices.py','--history-weeks','52','--status-output','/tmp/health.json']
+          prices.main()
+          print(json.load(open('/tmp/health.json')))
+          PY
+          python skill/scripts/dashboard_payload.py "$cutoff" --output /tmp/after.json
           python -u - <<'PY'
-          import json, pathlib, akshare as ak
-          print(ak.__version__)
-          symbols = ['NVDA', 'AAPL', 'MSFT', 'AMD', 'AVGO']
-          caches = {}
-          for path in pathlib.Path("data/prices_cache").rglob("*.json"):
-              doc = json.loads(path.read_text())
-              if doc.get('price_symbol') in symbols:
-                  caches[doc['price_symbol']] = doc['series']
-          errors = []
-          for symbol in symbols:
-              try:
-                  df = ak.stock_us_hist_sina(symbol=symbol, adjust="")
-                  print(symbol, len(df), list(df.columns))
-                  closes = {str(d)[:10]:float(c) for d,c in zip(df.date,df.close)}
-                  print(sorted(closes.items())[-5:])
-                  overlap = [(abs(closes[r['date']]/r['close']-1), r['date']) for r in caches[symbol] if r['date'] in closes]
-                  print("overlap",len(overlap),"max relative diff",max(overlap))
-                  if max(overlap)[0] > 0.01 or max(closes) <= '2026-11-13':
-                      errors.append(symbol)
-              except Exception as exc:
-                  print(symbol, type(exc).__name__, str(exc)[:200])
-                  errors.append(symbol)
-          if errors:
-              raise SystemExit(str(errors))
+          import json
+          def strip(obj):
+              if isinstance(obj,list):return list(map(strip,obj))
+              if isinstance(obj,dict):return {k:strip(v) for k,v in obj.items() if k not in {'price_change','price_change_28d','price_change_52w','price_status','price_series','generated_at','data_cutoff_at','data_snapshot_id'}}
+              return obj
+          a,b=[json.load(open('/tmp/'+n+'.json')) for n in ('before','after')]
+          for d in (a,b):
+              print([(r['instrument']['display_code'],r['price_change_28d']['status'],r['price_change_28d']['end_date']) for r in d['monthly']['rows']])
+          assert strip(a)==strip(b)
+          print('schema and non-price comparison passed')
           PY

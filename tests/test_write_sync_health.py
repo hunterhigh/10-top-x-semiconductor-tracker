@@ -232,6 +232,37 @@ class GitHubHealthStoreTests(unittest.TestCase):
 
 
 class OutcomeClassificationTests(unittest.TestCase):
+    def test_stale_majority_outranks_avatar_degradation_but_not_failure(self):
+        price = {"total": 5, "stale": 3, "latest_close": "2026-11-13"}
+        avatar = {"fallback": ["one"]}
+        result = health.classify_outcome({}, avatar_report=avatar, price_report=price)
+        self.assertEqual((result["status"], result["severity"], result["stage"], result["error_code"]),
+                         ("degraded", "P2", "prices", "PRICE_REFRESH_DEGRADED"))
+        self.assertIn("3/5", result["summary"])
+        self.assertIn("2026-11-13", result["summary"])
+        result = health.classify_outcome({"PRICES_OUTCOME": "failure"}, avatar_report=avatar, price_report=price)
+        self.assertEqual(result["error_code"], "PRICE_REFRESH_FAILED")
+
+    def test_half_or_fewer_stale_prices_are_not_degraded(self):
+        for total, stale in ((0, 0), (2, 1), (10, 1)):
+            with self.subTest(total=total, stale=stale):
+                result = health.classify_outcome(
+                    {}, avatar_report={},
+                    price_report={"total": total, "stale": stale, "latest_close": "2026-12-28"},
+                )
+                self.assertEqual(result["status"], "healthy")
+
+    def test_missing_price_report_is_unknown(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            avatar = root / "avatar.json"
+            avatar.write_text("{}", encoding="utf-8")
+            argv = ["health", "classify", "--avatar-status", str(avatar),
+                    "--price-status", str(root / "absent.json")]
+            with patch("sys.argv", argv), patch.dict(os.environ, {}, clear=True), patch("builtins.print") as output:
+                self.assertEqual(health.main(), 0)
+                self.assertEqual(json.loads(output.call_args.args[0])["status"], "healthy")
+
     def test_account_failure_outranks_the_closed_gate(self):
         result = health.classify_outcome(
             {"FETCH_RESULT": "failure", "GATE_OUTCOME": "failure"},

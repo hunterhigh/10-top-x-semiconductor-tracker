@@ -1,6 +1,9 @@
 import sys
 import unittest
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +34,61 @@ class FakeRequests:
 
 
 class PriceProviderStateTests(unittest.TestCase):
+    def fetch_us(self, ak, cached):
+        provider = prices.AkshareUSProvider.__new__(prices.AkshareUSProvider)
+        provider._ak = ak
+        doc = {
+            "ticker": "ABC", "price_symbol": "ABC", "ticker_mapped": True,
+            "currency": "USD", "exchange": "NASDAQ", "first_mention": "2025-12-30",
+        }
+        with patch.object(prices, "load_cache", return_value={"series": cached}), \
+                patch.object(prices, "save_cache"), patch.object(prices.time, "sleep"):
+            return prices.fetch_one(doc, {}, {"akshare_us": provider}, {"n": 0}, False,
+                                    "2026-12-29", "2025-12-30")
+
+    def test_missing_akshare_function_retries_even_without_cache(self):
+        for cached in ([], [{"date": "2026-11-13", "close": 100}]):
+            with self.subTest(cached=cached):
+                series, _, _, _, _, source = self.fetch_us(SimpleNamespace(), cached)
+                self.assertEqual(series, cached)
+                self.assertEqual(source["status"], "retryable_error")
+                self.assertIn("AttributeError", source["reason"])
+
+    def test_akshare_parse_failure_retries_only_for_known_prices(self):
+        fetch = Mock(side_effect=IndexError("invalid response"))
+        ak = SimpleNamespace(stock_us_hist_sina=fetch)
+        *_, source = self.fetch_us(ak, [])
+        self.assertEqual(source["status"], "unsupported")
+        fetch.assert_called_once_with(symbol="ABC", adjust="")
+        fetch.reset_mock()
+        cached = [{"date": "2026-11-13", "close": 100}]
+        series, _, _, _, _, source = self.fetch_us(ak, cached)
+        self.assertEqual(series, cached)
+        self.assertEqual(source["status"], "retryable_error")
+        self.assertEqual(fetch.call_count, prices.RETRY)
+
+    def test_empty_refresh_keeps_stale_series_and_complete_history(self):
+        cached = [{"date": "2025-12-30", "close": 80}, {"date": "2026-11-13", "close": 100}]
+        ak = SimpleNamespace(stock_us_hist_sina=Mock(return_value=[]))
+        series, status, _, _, history, source = self.fetch_us(ak, cached)
+        self.assertEqual(series, cached)
+        self.assertEqual(status, "partial")
+        self.assertEqual(history["status"], "ok")
+        self.assertEqual(source["status"], "retryable_error")
+        self.assertEqual(source["reason"], "provider_returned_no_new_closes:latest=2026-11-13")
+        self.assertEqual(datetime.fromisoformat(source["next_retry_at"]) -
+                         datetime.fromisoformat(source["checked_at"]), timedelta(hours=3))
+        report = prices.us_price_summary([{"price_source_state": source, "price_series": series}],
+                                         date(2026, 12, 29))
+        self.assertEqual(report, {"total": 1, "stale": 1, "latest_close": "2026-11-13"})
+
+    def test_summary_only_counts_us_prices_and_allows_five_days(self):
+        docs = [{"price_source_state": {"provider": provider}, "price_series": [{"date": day}]}
+                for provider, day in (("akshare_us", "2026-12-23"), ("akshare_us", "2026-12-24"),
+                                      ("eodhd", "2026-12-29"))]
+        self.assertEqual(prices.us_price_summary(docs, date(2026, 12, 29)),
+                         {"total": 2, "stale": 1, "latest_close": "2026-12-24"})
+
     def provider(self, rows):
         counter = {"n": 0}
         provider = prices.EODHDProvider("test-key", counter)
