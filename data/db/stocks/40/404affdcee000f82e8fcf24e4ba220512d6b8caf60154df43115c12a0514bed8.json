@@ -1,6 +1,6 @@
 {
   "ticker": "SYRE",
-  "cashtag": "SYRE",
+  "cashtag": "$SYRE",
   "instrument": {
     "instrument_id": "US:SYRE",
     "display_code": "SYRE",
@@ -24,14 +24,14 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-06-22",
-  "last_mention": "2026-08-24",
-  "total_mentions": 5,
+  "last_mention": "2026-12-17",
+  "total_mentions": 6,
   "total_mentions_by_blogger": {
-    "StockMKTNewz": 4,
+    "StockMKTNewz": 5,
     "octopusycc": 1
   },
   "total_mentions_by_signal_type": {
-    "news": 4,
+    "news": 5,
     "opinion": 1
   },
   "mentions": [
@@ -146,6 +146,29 @@
         "likes": 41,
         "reposts": 15,
         "replies": 19
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2133660841908076650",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-17",
+      "created_at": "2026-12-17T15:29:20-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$SYRE",
+      "text": "All these stocks hit new 52 WEEK HIGHS at some point today \n\nModerna $MRNA\nRelay Therapeutics $RLAY\nArista Networks $ANET\nLattice Semiconductor $LSCC\nKodiak Sciences $KOD\nAlkermes $ALKS\nAdaptive Biotechnologies $ADPT\nOruka Therapeutics $ORKA\nSpyre Therapeutics $SYRE\nHinge Health $HNGE\nHaemonetics $HAE\nThe Awareness Group $FRHC\nSilicon Labs $SLAB",
+      "url": "https://x.com/StockMKTNewz/status/2133660841908076650",
+      "kind": "post",
+      "engagement": {
+        "views": 41278,
+        "likes": 102,
+        "reposts": 12,
+        "replies": 11
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -413,17 +436,18 @@
       "close": 91.97
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-09-23T12:17:37.939016+00:00",
+  "price_updated_at": "2026-12-29T03:34:08.493982+00:00",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "SYRE",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-09-23T12:17:36.889729+00:00",
+    "checked_at": "2026-12-29T03:34:08.459991+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
-  }
+  },
+  "price_reason": "stale_series_latest_close=2026-09-22"
 }

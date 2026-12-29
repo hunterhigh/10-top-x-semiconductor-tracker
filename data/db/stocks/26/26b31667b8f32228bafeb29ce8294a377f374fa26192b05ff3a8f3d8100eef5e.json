@@ -24,13 +24,13 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-07-14",
-  "last_mention": "2026-07-27",
-  "total_mentions": 3,
+  "last_mention": "2026-12-16",
+  "total_mentions": 4,
   "total_mentions_by_blogger": {
-    "StockMKTNewz": 3
+    "StockMKTNewz": 4
   },
   "total_mentions_by_signal_type": {
-    "news": 3
+    "news": 4
   },
   "mentions": [
     {
@@ -98,6 +98,29 @@
         "likes": 83,
         "reposts": 10,
         "replies": 11
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2133303040769716628",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-16",
+      "created_at": "2026-12-16T15:47:34-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$HSBC",
+      "text": "All these stocks hit new 52 WEEK LOWS at some point today\n\nNvidia $NVDA\nStellantis $STLA\nGrab $GRAB\nBitmine $BMNR\nSoFi $SOFI\nBank of America $BAC\nLloyds $LYG\nFirst Majestic Silver $AG\nStrategy $MSTR\nAlphabet $GOOGL\nServiceNow $NOW\nUber $UBER\nHuntington $HBAN\nQXO $QXO\nAlphabet $GOOG\nAST SpaceMobile $ASTS\nAurora $AUR\nCoinbase $COIN\nBoeing $BA\nKeyCorp $KEY\nCorteva $CTVA\nFIS $FIS\nBarclays $BCS\nCircle $CRCL\nFigma $FIG\nGeneral Mills $GIS\nRegions $RF\nDraftKings $DKNG\nEQT $EQT\nFirst Horizon $FHN\nMP Materials $MP\nTruist $TFC\nCitizens $CFG\nLas Vegas Sands $LVS\nCarrier $CARR\nF.N.B. $FNB\nHSBC $HSBC\nLennar $LEN\nU.S. Bancorp $USB\nCapital One $COF\nUGI $UGI\nCemex $CX\nOld National $ONB\nExpand Energy $EXE\nColumbia Banking $COLB\nHormel $HRL\nDeckers $DECK\nVipshop $VIPS\nAlly $ALLY",
+      "url": "https://x.com/StockMKTNewz/status/2133303040769716628",
+      "kind": "post",
+      "engagement": {
+        "views": 65692,
+        "likes": 258,
+        "reposts": 34,
+        "replies": 26
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -233,17 +256,18 @@
       "close": 103.65
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-08-27T00:19:41.518116+00:00",
+  "price_updated_at": "2026-12-29T03:34:08.083460+00:00",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "HSBC",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-08-27T00:19:40.521384+00:00",
+    "checked_at": "2026-12-29T03:34:08.049234+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
-  }
+  },
+  "price_reason": "stale_series_latest_close=2026-08-26"
 }

@@ -1,6 +1,6 @@
 {
   "ticker": "JD",
-  "cashtag": "JD",
+  "cashtag": "$JD",
   "instrument": {
     "instrument_id": "US:JD",
     "display_code": "JD",
@@ -24,18 +24,20 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2025-09-16",
-  "last_mention": "2026-07-20",
-  "total_mentions": 9,
+  "last_mention": "2026-12-10",
+  "total_mentions": 10,
   "total_mentions_by_blogger": {
     "aleabitoreddit": 5,
     "unusual_whales": 2,
     "octopusycc": 1,
-    "DJTRadar": 1
+    "DJTRadar": 1,
+    "StockMKTNewz": 1
   },
   "total_mentions_by_signal_type": {
     "opinion": 6,
     "flow": 2,
-    "disclosure": 1
+    "disclosure": 1,
+    "news": 1
   },
   "mentions": [
     {
@@ -251,6 +253,29 @@
         "likes": 61,
         "reposts": 1,
         "replies": 30
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2131013239375114459",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-10",
+      "created_at": "2026-12-10T08:08:43-05:00",
+      "stance": "neutral",
+      "mention_type": "quote_or_other",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$JD",
+      "text": "For those curious here are the only 9 that they all agree are buys\n\nNvidia $NVDA \nSalesforce $CRM\nServiceNow $NOW\n$NU \nCapital One $COF\n$KKR \nVeeva $VEEV\n$JD \nCelestica $CLS \n\nI will be tracking this to see if the AI sucks or not",
+      "url": "https://x.com/StockMKTNewz/status/2131013239375114459",
+      "kind": "self_thread",
+      "engagement": {
+        "views": 12103,
+        "likes": 26,
+        "reposts": 2,
+        "replies": null
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -1182,17 +1207,18 @@
       "close": 28.5
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-08-18T12:20:45.983668+00:00",
+  "price_updated_at": "2026-12-29T03:34:08.157548+00:00",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "JD",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-08-18T12:20:45.293246+00:00",
+    "checked_at": "2026-12-29T03:34:08.122367+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
-  }
+  },
+  "price_reason": "stale_series_latest_close=2026-08-17"
 }

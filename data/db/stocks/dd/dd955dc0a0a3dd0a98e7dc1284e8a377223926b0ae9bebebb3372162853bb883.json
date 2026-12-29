@@ -1,6 +1,6 @@
 {
   "ticker": "IRDM",
-  "cashtag": "$IRDM",
+  "cashtag": "Iridium",
   "instrument": {
     "instrument_id": "US:IRDM",
     "display_code": "IRDM",
@@ -24,13 +24,13 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-06-29",
-  "last_mention": "2026-07-31",
-  "total_mentions": 4,
+  "last_mention": "2026-12-17",
+  "total_mentions": 6,
   "total_mentions_by_blogger": {
-    "StockMKTNewz": 4
+    "StockMKTNewz": 6
   },
   "total_mentions_by_signal_type": {
-    "news": 4
+    "news": 6
   },
   "mentions": [
     {
@@ -121,6 +121,52 @@
         "likes": 21,
         "reposts": 3,
         "replies": 6
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2132950864658825378",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-15",
+      "created_at": "2026-12-15T16:28:09-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "Iridium",
+      "text": "Rocket Lab $RKLB just had its acquisition of Iridium approved by the US FCC",
+      "url": "https://x.com/StockMKTNewz/status/2132950864658825378",
+      "kind": "post",
+      "engagement": {
+        "views": 35840,
+        "likes": 150,
+        "reposts": 5,
+        "replies": 13
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2133563903145816116",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-17",
+      "created_at": "2026-12-17T09:04:08-05:00",
+      "stance": "neutral",
+      "mention_type": "background",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "Iridium",
+      "text": "Rocket Lab $RKLB just confirmed it has completed its acquisition of Iridium",
+      "url": "https://x.com/StockMKTNewz/status/2133563903145816116",
+      "kind": "post",
+      "engagement": {
+        "views": 38105,
+        "likes": 375,
+        "reposts": 20,
+        "replies": 4
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -304,17 +350,18 @@
       "close": 46.6
     }
   ],
-  "price_status": "ok",
+  "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-08-31T00:18:31.447886+00:00",
+  "price_updated_at": "2026-12-29T03:34:08.121187+00:00",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "IRDM",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-08-31T00:18:30.078927+00:00",
+    "checked_at": "2026-12-29T03:34:08.086112+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
-  }
+  },
+  "price_reason": "stale_series_latest_close=2026-08-28"
 }
