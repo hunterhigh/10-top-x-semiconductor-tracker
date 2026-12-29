@@ -1,0 +1,48 @@
+name: SEMI-01 Sina validation
+on:
+  push:
+    branches: [codex/semi-01-price-recovery]
+    paths: [.github/workflows/semi-01-validation.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: data/prices_cache
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q akshare==1.20.98
+      - name: Compare unadjusted daily closes
+        run: |
+          python -u - <<'PY'
+          import json, pathlib, akshare as ak
+          print(ak.__version__)
+          symbols = ['NVDA', 'AAPL', 'MSFT', 'AMD', 'AVGO']
+          caches = {}
+          for path in pathlib.Path("data/prices_cache").rglob("*.json"):
+              doc = json.loads(path.read_text())
+              if doc.get('price_symbol') in symbols:
+                  caches[doc['price_symbol']] = doc['series']
+          errors = []
+          for symbol in symbols:
+              try:
+                  df = ak.stock_us_hist_sina(symbol=symbol, adjust="")
+                  print(symbol, len(df), list(df.columns))
+                  closes = {str(d)[:10]:float(c) for d,c in zip(df.date,df.close)}
+                  print(sorted(closes.items())[-5:])
+                  overlap = [(abs(closes[r['date']]/r['close']-1), r['date']) for r in caches[symbol] if r['date'] in closes]
+                  print("overlap",len(overlap),"max relative diff",max(overlap))
+                  if max(overlap)[0] > 0.01 or max(closes) <= '2026-11-13':
+                      errors.append(symbol)
+              except Exception as exc:
+                  print(symbol, type(exc).__name__, str(exc)[:200])
+                  errors.append(symbol)
+          if errors:
+              raise SystemExit(str(errors))
+          PY
