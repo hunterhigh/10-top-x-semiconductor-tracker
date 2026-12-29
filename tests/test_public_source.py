@@ -10,7 +10,52 @@ import fetch_tweets
 import x_public_source
 
 
+# Reduced from nitter.gq/Franktradinglog/with_replies, 2026-12-29.
+# The two visible texts and quoted text are replaced, preserving group and quote boundaries.
+THREAD_PAGE = """
+<div class="thread-line">
+  <div class="timeline-item author-Franktradinglog thread thread-first" data-username="Franktradinglog">
+    <a class="tweet-link" href="/Franktradinglog/status/2134338637663985946#m"></a>
+    <div class="tweet-body">
+      <div><div class="tweet-header"><a class="username">@Franktradinglog</a></div></div>
+      <div class="tweet-content media-body">$MU earnings beat</div>
+      <div class="quote quote-big">
+        <a class="quote-link" href="/maitian99/status/2134337894604996721"></a>
+        <div class="tweet-name-row"><div class="fullname-and-username">
+          <span class="tweet-author-meta"><a class="username" href="/maitian99">@maitian99</a></span>
+        </div></div>
+        <div class="replying-to">Replying to <a href="/maitian99">@maitian99</a></div>
+        <div class="quote-text" dir="auto">$NVDA guidance</div>
+      </div>
+    </div>
+  </div>
+  <div class="timeline-item author-Franktradinglog thread thread-last" data-username="Franktradinglog">
+    <a class="tweet-link" href="/Franktradinglog/status/2134338987255063009#m"></a>
+    <div class="tweet-body">
+      <div><div class="tweet-header"><a class="username">@Franktradinglog</a></div></div>
+      <div class="tweet-content media-body">I added today</div>
+    </div>
+  </div>
+</div>
+"""
+
+
 class PublicSourceTests(unittest.TestCase):
+    def test_quote_context_is_separate_from_authored_text_and_reply(self):
+        rows, _ = x_public_source.parse_page(THREAD_PAGE, 'Franktradinglog')
+        self.assertEqual(rows[0]['quoted_author'], 'maitian99')
+        self.assertEqual(rows[0]['quoted_text'], '$NVDA guidance')
+        self.assertEqual(rows[0]['text'], '$MU earnings beat')
+        self.assertEqual(rows[0]['cashtags'], ['MU'])
+        self.assertFalse(rows[0]['is_reply'])
+        self.assertNotIn('quoted_text', rows[1])
+        self.assertNotIn('quoted_author', rows[1])
+
+    def test_quote_is_single_level_and_bounded(self):
+        body = '<div class="quote"><div class="quote-text">nested</div></div>' + '字' * 2100
+        rows, _ = x_public_source.parse_page(THREAD_PAGE.replace('$NVDA guidance', body), 'Franktradinglog')
+        self.assertEqual(rows[0]['quoted_text'], '字' * 2000)
+
     def test_absent_old_overlap_is_retained_without_claiming_new_data(self):
         from datetime import datetime, timezone, timedelta
         with tempfile.TemporaryDirectory() as temp:

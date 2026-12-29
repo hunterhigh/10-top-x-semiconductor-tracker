@@ -61,8 +61,38 @@ class SyncWindowTests(unittest.TestCase):
             self.assertEqual(set(result), {"1", "2", "3", "4", "5"})
             self.assertEqual({k: result[k] for k in successes}, successes)
             for k in ("3", "4", "5"):
-                self.assertEqual(result[k]["prompt_version"], "extract-v2")
+                self.assertEqual(result[k]["prompt_version"], "extract-v3")
                 self.assertFalse(result[k].get("missing_from_model") or result[k].get("error"))
+
+
+class ContextTests(unittest.TestCase):
+    def run_extraction(self, tweets, done, results, *options):
+        with TemporaryDirectory() as temp, patch.object(extract_script, "DATA_DIR", Path(temp)):
+            raw, extracted = extract_script.blogger_paths("test")
+            extract_script.save_json(raw, tweets)
+            extract_script.save_json(extracted, done)
+            client = Mock()
+            client.responses.create.return_value.output_text = json.dumps({"results": results})
+            argv = ["extract.py", "--user", "test", "--provider", "openai", *options]
+            with patch("sys.argv", argv), patch.object(extract_script, "get_client", return_value=client), \
+                    patch("time.sleep"):
+                extract_script.main()
+            client.responses.create.assert_called_once()
+            return client.responses.create.call_args.kwargs, extract_script.load_json(extracted, {})
+
+    def test_quote_context_and_reason_origin_without_reextracting_history(self):
+        tweets = [{"tweet_id": "3", "text": "I added on strong guidance",
+                   "quoted_author": "someone", "quoted_text": "$MU earnings beat"},
+                  {"tweet_id": "2", "text": "previous v3"}, {"tweet_id": "1", "text": "previous v2"}]
+        done = {"1": {"prompt_version": "extract-v2"}, "2": {"prompt_version": "extract-v3"}}
+        request, data = self.run_extraction(tweets, done, [
+            {"tweet_id": "3", "tickers": [{"reasons": ["strong guidance", "earnings beat"]}]},
+        ])
+        self.assertIn("@someone", request["input"])
+        self.assertIn("$MU earnings beat", request["input"])
+        self.assertNotIn("previous", request["input"])
+        self.assertEqual(data["3"]["tickers"][0]["reasons"], ["strong guidance"])
+        self.assertEqual({k: data[k] for k in done}, done)
 
 
 class AdaptiveChunkTests(unittest.TestCase):

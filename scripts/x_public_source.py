@@ -144,7 +144,7 @@ def parse_page(html, username, *, cutoff=None):
             rows[ident] = {'tweet_id': ident, 'created_at': created.strftime('%a %b %d %H:%M:%S %z %Y'),
                            '_pinned': False, '_boundary_only': True}
             continue
-        parent = item.select_one('.replying-to a')
+        parent = next((a for a in item.select('.replying-to a') if not a.find_parent(class_='quote')), None)
         parent_name = parent.get_text(strip=True).lstrip('@') if parent else None
         parent_id = None
         if not parent_name and any(c in item.get('class', []) for c in ('thread-last', 'thread-middle')):
@@ -173,7 +173,8 @@ def parse_page(html, username, *, cutoff=None):
         for group in attachments:
             media.extend(a.get('href') for a in group.select('video source[src], video[src], a[href*=".mp4"]')
                          if a.get('href') or a.get('src'))
-        quote = item.select_one('.quote .quote-link')
+        block = body.find(class_='quote', recursive=False)
+        quote = block.find(class_='quote-link', recursive=False) if block else None
         quoted = STATUS.match(quote.get('href') or '') if quote else None
         if not text and not article_path and not media and not quoted:
             raise ValueError(f'authored status {ident} has empty body; media-only or incomplete rendering')
@@ -187,6 +188,20 @@ def parse_page(html, username, *, cutoff=None):
                        'conversation_id': None, 'is_retweet': False, 'is_quote': bool(item.select_one('.quote')),
                        'quoted_tweet_id': quoted[2] if quoted else None, 'retweeted_tweet_id': None, 'entities': None,
                        'cashtags': list(dict.fromkeys(tag.upper() for tag in re.findall(r'(?<![A-Za-z0-9_])\$([A-Za-z][A-Za-z0-9.-]{0,14})', text)))}
+        if block:
+            author_row = block.find(class_='tweet-name-row', recursive=False)
+            handle = author_row.select_one('.username') if author_row else None
+            quote_text = block.find(class_='quote-text', recursive=False)
+            if handle and handle.get_text(strip=True):
+                rows[ident]['quoted_author'] = handle.get_text(strip=True).lstrip('@')
+            if quote_text:
+                for nested in quote_text.select('.quote'):
+                    nested.decompose()
+                for br in quote_text.select('br'):
+                    br.replace_with('\n')
+                excerpt = quote_text.get_text().strip()[:2000]
+                if excerpt:
+                    rows[ident]['quoted_text'] = excerpt
         rows[ident]['_pinned'] = bool(item.select_one('.pinned'))
         if media:
             rows[ident]['media_urls'] = media
