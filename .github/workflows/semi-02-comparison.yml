@@ -68,6 +68,7 @@ jobs:
               users={b['handle'].lstrip('@'):b['display_name'] for b in json.loads(Path('config/bloggers.json').read_bytes())['bloggers'] if b.get('active',True)}
               urls={author:source.BASE+'/'+author+'/with_replies' for author in users}
               rows={}
+              eligible=set(['01436cbbd528ab35f2eb0da289869b27767b3265a4267ea735c96cb6ecd1818d', '01c294005ee445c14bfe810f4f16181fab2a8a344541f2ac40165153e5d7f7e0', '0d6b6af30faa9b2969c1546c55caaf974eed1334baab3aa7f944f6fe0b397274', '0fe1841b617c7064888f573e60f0966035ce0eb2f6255fbc24fdcecdd1ba3a64', '11fbc5ed05f3aed93920667f2f0a228b749c314d426b750b44f8e3a53c8f4165', '157bb2ba9854423d889ee0fc94f9955369929b7ad8466cb76a1a3f90807ff898', '182773426988c254d14eec623ac6cab7299849ce75132427937bcaefa964a6f5', '1a8e9df7b299343c87b8b652870de10c1d0ef12a87a1be02bd47e891718468a4', '21b995651b19e19e94d8a0f1b978064d94edd9d2a31698b0cebc12899a33d610', '2517b5fca7884dbb4b20f297c1e399511dd323d63366d2cf7abab9c9a4981946', '2909183d854807130f824cdb5ff55fd06f60f91b5f4d0e86c5d82555515b3afe', '298c3b5d69f61b06bd63877eda253ef43dbeeb6130dae859523817ddf5785052', '2eca1439a122dfa729e295531bd5b9fa2d3813182f0c323bc870fd811df6c88d', '31093de8d44b4988bf92a98bb7ae1934ee877d0d9e88c40928ed26fd16c14ff2', '326500b3d08e9b00b11f787dfe4458037d5b79dfec4be368b6ac1168742bf791', '3682fc071204a33c38bfe74ed6690d1725b35513a2eb13752af2241ff002f482', '399a1858cf0fc0fada636f92c02aa9640640d43a35fcb3c7d747631df9f52c5c', '3a1bbe468cb634e2049ea4c288d65f3bf9434b057021c297ccc8ccb57eb9426a', '3e24688deb5aea1861d9203c644ba03dfa3d51a496e55ddf31751b334666537e', '3e7cc51a53f8421e037a8eb07e6d97f18958368610aa88791c1c3a70fcaf65e0', '41af4080bba68828972c4ad82667879e57a99f57b23860b22384ec7f09b19439', '426356103839daf87da8d67eb430df316f76cbd53400a0e0ef7a57ad55b2431b', '42fc546443980604d1d66f51627f93ff34d09b3df3dfeaed8da421ff783b0843', '483a62591fa4b29b2fb9c3ce3bf8e7b01fef2b1464d3e467fe8de9548a67fe46', '4ebe04691344b02ecebe03c203be90bd8100264e512eb1df9b04c50bea195fd7', '4efd64993f204a6ec0562229f21ac411d3fb061022a7a549f4b21a04d9814753', '4fc2e5f551f1c0e7e328774c0d5b6c70c296fc7095950ddb4d7cc5e8c8cdbb0b', '4fdee5e45e12919cdc49a67a33d84e59594e96fa495887a12dbf2d4d2a4fc0e1', '52f60c7b1c6febeea1f704095206975efd6150290428b5428e5b8437bba1c77e', '53aa2b4a0d1f5aeb2f943d4e6a595a96e15f5cf6768a9596c0a99c0503e3b17b', '55ff4de08a1758b446c2fdd2d8efc262445f5051631add6a5689001b72233979', '57726dc89bbef9fa2d0080f984ad459871d99cc3170ec12beb329c127e995f18', '59a7c6d6ce68e9145a8af7885071aa8b9ffc709bfc7ff2c930d0c05a62641c57', '5b98cfaf76c6fd22259e1add541fa2134dab19634b51c518908cc9348e85ac0c', '6358074203a6cf9ac845f5afbb2cec3c959c58e375cc8ee878fea7dc8b9222de', '63a2ac89db99f2c093af35de0ab1d71ff74213c8d7628377d39e608385a4f660', '640528cd6d8c77b57008e26a09ec9e33602a2a30becb3d34df1e6504bf8213e4', '6553bacf0d360b4b46ce14ce6606142242992966a81c7bd0b71d151d156cd882', '663f3a488ac6e5ece6277a62f5bccf63c938d27998a66bb9a6f8a41c60ece523', '66e43c983ba95d1b95b16e71faddc50a029f6b7675d2a7fe638268ce21e3221d', '67dd3290b9e0613e721bc1fc7ffa4089d62f3a992eac77213ddaf92d110b97d7', '6e01eb15c0df6842bb1abafdc8b1f8ffb0996fb8fd50a61516538b1e4ccc83af', '6e8beebdfc2bdcd0697ceec4704cdab8d283c6739358892906d74e1488689bd3', '72bdac0a98c25711e67109f015a575cdc1ba727a3f972e2badf357ad7dd3601a', '72e3f95e7950978fe6358942e3ef48408c2086ee18d9db2641d41775a9186723', '734fb3e8ea30fb5ca8b9c9954ad4cea16de8994af32d5a11849d36a4249054ab', '76c01e8b92043dc8e2a2a4df642f5826ecbb323a87f20528294abf24edf358b0', '775375a49e86ae09f648f8b6bf2839676a4ea8427503982d0973b83da4163b7d', '79648b3473cb652a8600b574e99d2dca4e3412f79ba99e7440a4954aa190dd5c', '7dbf3889cc0cff63eaa22638a19a668f3a60bd9207e396fe4e5540a6ae73153d', '855c56698fc47d449117525b10d20e0055c308e703c2ffbf9edaa466da66db75', '875d374c6c655ad8c06a6b8ee2b448457f36d97f4075b7f6195141c3e1cbfc36', '87ae95fb317476987b1fb541209dcb1d3bff820474372417c593490ccabab8e6', '87dab11e1dc2c1ec500a15ee3274aebb6ac6fb9e5309280483ec6ebb1a37254a', '89056619f0959b7f208e02275048ed1e8efaea093434632c93a7a906619f46b5', '89d6aaee086ccb99fc6875358882586318cb776c3cd714c67253c82cd97322c6', '8a6d3f37497a4538f29a7fab50d59cb26ad7218c6e4ec72d6d7280f5ec348fc3', '8a9dba233fa99092113c19939ee7ef5c335ec9c56f3e0235e44ca52a8d7f1189', '8abb90ae25503ae9fc554460de5f6ca708b59634a78d8c237b85762319a68af1', '8bfb532b1f5fabd53336eccbd6a0f1e03cf4f9ca461bcf7c71b6a6931ab1e0cf', '8c09100d63c80edcf274abdc3a08ba2ff635cd4373260672a1674653244760ad', '8c85589f5f0925dd74d925412cc3fb77647945a168c1f75c8a2f52c6b862b900', '923706389cbaf0dbadcd6d14c10006346546b5ecb6e419e00cbcaff34d5bd6da', '95047c391508dd0625d943ad8df8f20f6986324604c0a5ff8b45c3ba572024c3', '97cafea757474eeea7d4fa23cfba00ec635fc2355c3b2c7383be20ff04838e39', '9ffab582470650a0b1b169eec5038c38788fba18d12a59d83380d05044e34fa9', 'a29eba7f4df0f1dca400f7ebebd5e4b5e71ab767d656b703773f7fdf438dbb96', 'a98c160f03d5c8f71f20f9aa6768512185b3688000bce38f0402f5b80cfb4965', 'ad34ee15bf25311894763d4d528314b4ddd0bc692f55512aae2fb6fb7dfe0ac9', 'b143a6290c08c85d6073bd28597fe5e59f894c61c5799c570edc57c717b7b534', 'b473c208bb3c59c16edeaaff8023a121df7ec478a55fc97f268f9a2727f7c44a', 'b5829827ecc9ff317fe5fbf5e0280a3853d8313fdfde083de2c16acbfefaeff3', 'b60b49d0b1e81ed1515dbd6fd8012d695e0f7366cd1bcadeb1b2901f2f81b3d1', 'b60ec3aed7aec6f2676d4a2e466af48afa7e08bf02fd107aa4177b1999f1c09e', 'b6b5fcdd601b476ac7fb2f8d33c9d8ba9f54862bf230b1ef99d5694278cdb75a', 'b7decdfe70f825eb5a137c1f9df3e7245a20d1c20e4c8e206ebec4dc781e8a79', 'c024d4ddf20a2c62665d21a56ca232e51630cee2989293f1ef8b5524dff1d036', 'c57e9c3ba1565173de9b762755e460c1f951e8107545a4284a802826de46a70a', 'c8fd46d751ba2775b1e918e6de706f1fe1707f92f6f1721c34425ae8f8a78043', 'caad66e68fef249ffcfa67b4d45113f8eb0f2457204355403d7a0ad5471ed032', 'cffcdb5dc9233b3c690da7a4495dfd9b22de58af8a828c17e54b23a673f8e6f0', 'd342d9c7ba730b9b10e512c4a802fd8e00da2ba30d7808c67941f86762974e4e', 'd3df05d5922907d65a68932d27159f4af2b42096a303a300b3e0b97a762ab426', 'd64beb180ff6ca5e18475675fd3c43afdd2317a6edda50a0eb22a83d06c6bb23', 'db8cbc5a8c87876553deb227e5bd118770a2fa8136ee8ba22fc7c32ce97eb9d1', 'dc67dd322eacbda877775db827fcbf602a5d5bb7b8280f5011982c6fb818bdc3', 'de426578e681df0eafeb215c18c589036cf0bbf77e2cdd55f55e858da2a74b21', 'e0584350dbe56d6a5a86536da9e85ff5e6d3bf403e8bfbc959ce4dfc29c8967a', 'e14e958a72b46baf7f42b28a98d1a7377ac1fc22b841c1f821a04f93df350f96', 'e6bfb3d2eb107e66ff46d29a88e4c5f79162d235fbf4633b9793077169196b70', 'e89c5b726dc992ff03d0f24145c9fd73cdeb189b0acc66c3239dbe11ffb6e033', 'eb18ae900648a5d3c634da393751f6c24a638f8e9880c3bae35d11f4d085b019', 'f38595830cbc1e7f983d938d33e43e8ca16834b1a319460030ac6ddbb70c277b', 'f7666cc6ae26d4b6a52e7023f13de592eae74e632671b22d0e2101df85ade1d2', 'f995d0ac3b2af86f30d692cf8069e04724caadd5c5f4bd3ad37c65f105ac8691', 'fa0acd9c30afcfa8d3b9d2a14d7e117ec6775d45ade8280d0fa01510387d52ce', 'fbb396bca8bcfd01c9de2d871bd66af8ccd3405603720f16300d8fcfc9568619', 'fc3da46c3244027c42a9f5caed352b51141c88d23a5dcbe34cbb0f7dc0cd6de6', 'fcc05176f6583a635cc7b42489b32d99a854537ef30ec6f4508870fa35dafa41', 'fffcf9b6f352cfe0143bc3654a0daea25bb5e910d54691a3716bc123be2fb354'])
               with requests.Session() as session:
                   for number in range(1,11):
                       for author in users:
@@ -84,11 +85,14 @@ jobs:
                               if not rows.get(tid,{}).get('conversation_id'):
                                   rows[tid]={k:row.get(k) for k in ('author_username','tweet_id','text','kind','in_reply_to_username','quoted_author','quoted_text','conversation_id','url')}
                       targets=sorted(rows.values(),key=lambda r:int(r['tweet_id']),reverse=True)
+                      targets=[t for t in targets if digest(t['tweet_id']) in eligible]
                       threads=[t for t in targets if t.get('conversation_id')][:50]
                       quotes=[t for t in targets if t.get('quoted_text') and t not in threads][:50]
                       if len(threads)==len(quotes)==50:break
               sample=[dict(t,category=c,display=users[t['author_username']]) for c,group in [('thread',threads),('quote',quotes)] for t in group]
-              return sample,number
+              roots={t['conversation_id'] for t in sample if t['conversation_id']} - {t['tweet_id'] for t in sample}
+              prior={k:rows[k] for k in roots if k in rows}
+              return sample,number,prior
           
           def batches(sample):
               groups=collections.defaultdict(list)
@@ -113,14 +117,71 @@ jobs:
                       'v2_bytes':sum(size(v2,[t],[]) for t in sample),'v3_bytes':sum(size(v3,r,p) for r,p in batch)}
           
           if __name__=='__main__':
-              sample,n=collect()
+              sample,n,prior=collect()
               stats=summary(sample,n)
-              save({'stage':'sampling','summary':stats,'sample':sample})
+              save({'prior':prior,'stage':'sampling','summary':stats,'sample':sample})
               print({k:v for k,v in stats.items() if k!='fingerprint'})
               if stats['counts']!={'thread':50,'quote':50} or stats['unique']!=100:raise SystemExit(2)
           PY
       - name: Read recent timeline sample
         run: python prepare.py 2>/dev/null
+
+      - name: Compare the approved sample once
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python - > /dev/null 2>&1 <<'PY'
+          from prepare import *
+          from contextlib import redirect_stdout,redirect_stderr
+          
+          def invoke(module,client,items,context,usage):
+              prompt=module.build_system_prompt(items[0]['author_username'],items[0]['display'])
+              if module is v3:
+                  values=module.call_model(client,'anthropic',v3.DEFAULT_ANTHROPIC_MODEL,prompt,items,usage,previous=context)
+              else:
+                  values=module.call_model(client,'anthropic',v3.DEFAULT_ANTHROPIC_MODEL,prompt,items,usage)
+              time.sleep(module.REQUEST_PACING_SEC)
+              if not values or sorted(r.get('tweet_id') for r in values)!=sorted(t['tweet_id'] for t in items):
+                  raise ValueError('incomplete')
+              return {r['tweet_id']:{k:r[k] for k in ('has_investment_content','tickers')} for r in values}
+          
+          def run():
+              data=json.loads(Path('result.json').read_bytes())
+              sample=data['sample']
+              if digest(sample)!='9f091f5ecab124b7ef76eaf78b9fe115fa399cfc5db1b2fa0aea6b52552306df' or len(sample)!=100:
+                  data['stage']='changed-sample-no-model-calls'
+                  save(data)
+                  raise SystemExit(2)
+              prior=data['prior']
+              if len(prior)!=1 or any(t['author_username']!=next(s['author_username'] for s in sample if s.get('conversation_id')==k) for k,t in prior.items()):
+                  raise SystemExit(2)
+              used={'v2':collections.Counter(),'v3':collections.Counter()}
+              data.update(stage='processing',v2={},v3={},usage=used,model=v3.DEFAULT_ANTHROPIC_MODEL)
+              if os.environ.get('GITHUB_RUN_ATTEMPT')!='1':raise SystemExit(2)
+              client=v3.get_client('anthropic').with_options(max_retries=0,timeout=90)
+              v2.RETRY=v3.RETRY=1
+              try:
+                  for rows,previous in batches(sample):
+                      cid=rows[0].get('conversation_id')
+                      if cid in prior and not previous:previous=[prior[cid]]
+                      data['v3'].update(invoke(v3,client,rows,previous,used['v3']))
+                      for row in rows:
+                          item=data['v3'][row['tweet_id']]
+                          for tk in item['tickers']:
+                              if any(not isinstance(r,str) or not r.strip() or r not in row['text'] for r in tk.get('reasons') or []):
+                                  data.update(stage='stop-reason',target=row['tweet_id'])
+                                  raise SystemExit(3)
+                          data['v2'].update(invoke(v2,client,[row],[],used['v2']))
+                      save(data)
+                  data.update(stage='complete')
+              except Exception as exc:
+                  data.update(stage='stop-error',error_type=type(exc).__name__)
+                  raise SystemExit(4)
+              finally:
+                  save(data)
+          
+          run()
+          PY
 
       - name: Encrypt the report for the local recipient
         if: always()
