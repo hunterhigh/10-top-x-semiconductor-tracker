@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-30T03:10:03.290284+00:00",
+  "generated_at": "2026-12-30T04:09:22.331020+00:00",
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
   "stock_count": 2902,
-  "index_sha256": "fb3a3b3fc1f6afaf9620bc69444513beda1fbfb706c92c743604e435adf666df",
+  "index_sha256": "bef1ec051ba25c20df05d34cb026c105807521473bb38bebf13fc79e310d3bb9",
   "blogger_profiles_sha256": "280055c801ac13a9d7697785ec0950b49c128853fb7f6f27aa376862cae1808c",
   "blogger_roster_sha256": "ac1ac1f6296b26cdef0a72158fda4e58da159392ebb8bec760efee65af48ade7",
   "profile_config_sha256": "b9500609c489d816e2d49d7a6270469594e4d2489cbe81709622dbe51c7a9515",
   "avatar_cache_sha256": "e36f74536ff6adf37bdfeb048a6d6567af25c7b5d7776c7e09c6da567528a368",
   "stocks_root": "stocks",
-  "price_cache_count": 902,
-  "price_cache_index_sha256": "b237786df7b62f16bf1932ffaf6bed64739dfaed5b5c16c1b12befe1a8ba6ad3",
+  "price_cache_count": 903,
+  "price_cache_index_sha256": "63901330d3f471094eece82d7961d05d948cce7913fe8b6740e74317c20bfe46",
   "price_cache_root": "prices_cache",
   "tickers": 2902,
   "total_mentions": 43450,
-  "priced_tickers": 759,
+  "priced_tickers": 760,
   "date_range": [
     "2025-07-02",
     "2026-12-29"
   ],
-  "size_mb": 76.7,
+  "size_mb": 76.8,
   "tracked_bloggers": 11,
   "mentions_by_blogger": {
     "aleabitoreddit": 17469,
@@ -42,7 +42,7 @@
     "identified": 336,
     "unverified": 1638,
     "market_pending_review": 1974,
-    "price_unavailable_or_unverified": 1700
+    "price_unavailable_or_unverified": 1699
   },
   "storage_stats": {
     "schema_version": 2,
@@ -55,7 +55,7 @@
       "within_limit": true
     },
     "price_cache": {
-      "files": 902,
+      "files": 903,
       "shards": 250,
       "max_shard_width": 10,
       "warning": false,
@@ -67,27 +67,25 @@
     "min_mentions": 50,
     "tickers": 699,
     "status_counts": {
-      "partial": 322,
-      "ok": 2,
-      "unavailable": 8,
-      "unverified_symbol": 367
+      "ok": 63,
+      "partial": 262,
+      "unverified_symbol": 367,
+      "unavailable": 7
     },
     "pending": 0,
     "reason_counts": {
-      "stale_series_latest_close=2026-11-13": 129,
+      "stale_series_latest_close=2026-11-13": 95,
       "EODHD 402 (account quota or subscription limit)": 14,
-      "stale_series_latest_close=2026-11-12": 113,
-      "no_daily_closes_returned": 2,
+      "stale_series_latest_close=2026-11-12": 90,
       "unverified_instrument_identity": 367,
+      "no_daily_closes_returned": 1,
       "EODHD 402 (search capacity unavailable)": 1,
-      "stale_series_latest_close=2026-10-30": 3,
       "EODHD 404 (symbol not found: 5802.TSE)": 1,
       "stale_series_latest_close=2026-11-05": 3,
       "EODHD 404 (symbol not found: 6981.TSE)": 1,
       "EODHD 404 (symbol not found: 8035.TSE)": 1,
-      "stale_series_latest_close=2026-09-25": 1,
-      "stale_series_latest_close=2026-10-27": 2,
       "provider_symbol_not_found_after_search": 2,
+      "stale_series_latest_close=2026-10-30": 2,
       "stale_series_latest_close=2026-10-21": 1,
       "stale_series_latest_close=2026-11-11": 2,
       "stale_series_latest_close=2026-10-08": 1,
@@ -120,6 +118,7 @@
       "stale_series_latest_close=2026-10-19": 1,
       "stale_series_latest_close=2026-07-17": 1,
       "stale_series_latest_close=2026-08-13": 1,
+      "stale_series_latest_close=2026-10-27": 1,
       "stale_series_latest_close=2026-08-26": 1,
       "stale_series_latest_close=2026-08-20": 1,
       "stale_series_latest_close=2026-07-21": 1,
@@ -135,16 +134,14 @@
     "target_start": "2025-12-30",
     "tickers": 22,
     "status_counts": {
-      "ok": 18,
-      "insufficient_history": 3,
-      "unavailable": 1
+      "ok": 20,
+      "insufficient_history": 2
     },
     "missing_reason": 0,
     "provider_state_counts": {
-      "supported": 21,
-      "unsupported": 1
+      "supported": 22
     },
-    "retry_queue": 1,
+    "retry_queue": 0,
     "scope_counts": {
       "monthly_consensus": 18,
       "top_pick_cards": 11,

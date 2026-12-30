@@ -7253,28 +7253,136 @@
       "prompt_version": "extract-v2"
     }
   ],
-  "price_series": [],
-  "price_status": "unavailable",
+  "price_series": [
+    {
+      "date": "2026-11-19",
+      "close": 97.17
+    },
+    {
+      "date": "2026-11-20",
+      "close": 88.91
+    },
+    {
+      "date": "2026-11-23",
+      "close": 87.64
+    },
+    {
+      "date": "2026-11-24",
+      "close": 81.905
+    },
+    {
+      "date": "2026-11-25",
+      "close": 82.79
+    },
+    {
+      "date": "2026-11-27",
+      "close": 91.7614
+    },
+    {
+      "date": "2026-11-30",
+      "close": 106.45
+    },
+    {
+      "date": "2026-12-01",
+      "close": 110.76
+    },
+    {
+      "date": "2026-12-02",
+      "close": 111.78
+    },
+    {
+      "date": "2026-12-03",
+      "close": 121.04
+    },
+    {
+      "date": "2026-12-04",
+      "close": 126.0
+    },
+    {
+      "date": "2026-12-07",
+      "close": 115.68
+    },
+    {
+      "date": "2026-12-08",
+      "close": 116.8
+    },
+    {
+      "date": "2026-12-09",
+      "close": 118.47
+    },
+    {
+      "date": "2026-12-10",
+      "close": 116.2
+    },
+    {
+      "date": "2026-12-11",
+      "close": 121.64
+    },
+    {
+      "date": "2026-12-14",
+      "close": 123.21
+    },
+    {
+      "date": "2026-12-15",
+      "close": 129.22
+    },
+    {
+      "date": "2026-12-16",
+      "close": 131.4
+    },
+    {
+      "date": "2026-12-17",
+      "close": 137.5
+    },
+    {
+      "date": "2026-12-18",
+      "close": 155.07
+    },
+    {
+      "date": "2026-12-21",
+      "close": 148.5
+    },
+    {
+      "date": "2026-12-22",
+      "close": 137.85
+    },
+    {
+      "date": "2026-12-23",
+      "close": 152.91
+    },
+    {
+      "date": "2026-12-24",
+      "close": 157.05
+    },
+    {
+      "date": "2026-12-28",
+      "close": 154.16
+    },
+    {
+      "date": "2026-12-29",
+      "close": 150.34
+    }
+  ],
+  "price_status": "ok",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-30T03:09:45.613739+00:00",
-  "price_reason": "no_daily_closes_returned",
+  "price_updated_at": "2026-12-30T04:08:22.256466+00:00",
   "price_history_52w": {
-    "requested_start": "2025-12-29",
-    "asof": "2026-12-28",
-    "attempted_at": "2026-12-28T07:03:23.010512+00:00",
-    "status": "unavailable",
-    "first_available_date": null,
-    "last_available_date": null,
-    "reason": "no_daily_closes_returned"
+    "requested_start": "2025-12-30",
+    "asof": "2026-12-29",
+    "attempted_at": "2026-12-30T04:08:21.767396+00:00",
+    "status": "insufficient_history",
+    "first_available_date": "2026-11-19",
+    "last_available_date": "2026-12-29",
+    "reason": "first_available_close=2026-11-19"
   },
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "ANT",
-    "status": "unsupported",
-    "reason": "no_daily_closes_returned",
-    "checked_at": "2026-12-28T07:03:23.010512+00:00",
+    "status": "supported",
+    "reason": null,
+    "checked_at": "2026-12-30T04:08:21.767396+00:00",
     "attempts": 57,
-    "next_retry_at": "2027-01-27T07:03:23.010512+00:00",
+    "next_retry_at": null,
     "http_status": null
   }
 }
