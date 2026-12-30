@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import fetch_tweets
@@ -11,6 +11,94 @@ import x_public_source
 
 
 class PublicSourceTests(unittest.TestCase):
+    def test_failed_replies_restart_at_posts_without_mixing_mirrors(self):
+        from datetime import date
+        from types import SimpleNamespace
+        mirrors = ('https://first.example', 'https://second.example')
+        urls = []
+
+        def respond(session, url, deadline):
+            urls.append(url)
+            if url == mirrors[0] + '/tester/with_replies':
+                raise x_public_source.requests.HTTPError('503')
+            latest = '1900000000000000001' if url.startswith(mirrors[0]) else '1900000000000000002'
+            html = ''.join(
+                f'<div class="timeline-item"><a class="tweet-link" href="/tester/status/{ident}"></a>'
+                '<div class="tweet-header"><a class="username">@tester</a></div>'
+                '<div class="tweet-content">post</div></div>'
+                for ident in (latest, '1800000000000000000')
+            )
+            return SimpleNamespace(url=url, content=html.encode())
+
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp) / 'bloggers' / 'stable'
+            directory.mkdir(parents=True)
+            (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
+            with (
+                patch.object(fetch_tweets, 'DATA_DIR', Path(temp)),
+                patch.object(x_public_source, 'MIRRORS', mirrors),
+                patch.object(x_public_source, 'public_get', side_effect=respond),
+            ):
+                fetch_tweets.fetch('tester', True, since_date=date(2025, 1, 1), blogger_id='stable', source='public')
+            self.assertEqual(urls, [base + tab for base in mirrors for tab in ('/tester', '/tester/with_replies')])
+            rows = json.loads((directory / 'raw_tweets.json').read_text())
+            self.assertEqual([row['tweet_id'] for row in rows], ['1900000000000000002'])
+
+    def test_mirror_retry_restarts_identity_timelines_and_detail_recovery(self):
+        mirrors = ('https://first.example', 'https://second.example')
+        complete = {'posts': 'cutoff', '/with_replies': 'end'}
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp) / 'bloggers' / 'stable'
+            directory.mkdir(parents=True)
+            (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'old'}))
+            (directory / 'state.json').write_text(json.dumps({'last_run_utc': '2026-12-24T12:00:00+00:00'}))
+            known = {'tweet_id': '100', 'created_at': 'Thu Dec 24 13:00:00 +0000 2026'}
+            raw = directory / 'raw_tweets.json'
+            raw.write_text(json.dumps([known]))
+            with (
+                patch.object(fetch_tweets, 'DATA_DIR', Path(temp)),
+                patch.object(x_public_source, 'MIRRORS', mirrors),
+                patch.object(x_public_source, 'verify_profile_id') as verify,
+                patch.object(x_public_source, 'collect', side_effect=[
+                    ([{'tweet_id': '101'}], complete), ([{'tweet_id': '102'}], complete)
+                ]) as collect,
+                patch.object(x_public_source, 'lookup_status', side_effect=[
+                    x_public_source.requests.HTTPError('503'), {**known, 'text': 'recovered'}
+                ]) as lookup,
+            ):
+                fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
+            self.assertEqual(verify.call_args_list, [call('tester', '123', base=m) for m in mirrors])
+            self.assertEqual([c.kwargs['base'] for c in collect.call_args_list], list(mirrors))
+            self.assertEqual(lookup.call_args_list, [call('tester', '100', base=m) for m in mirrors])
+            self.assertEqual(json.loads(raw.read_text()), [{'tweet_id': '102'}, {**known, 'text': 'recovered'}])
+            state = json.loads((directory / 'state.json').read_text())
+            self.assertEqual(state['source_mirror'], mirrors[1])
+            self.assertEqual(state['last_new_tweets_added'], 1)
+
+    def test_all_mirrors_fail_without_writing_any_account_files(self):
+        mirrors = ('https://first.example', 'https://second.example', 'https://third.example')
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp) / 'bloggers' / 'stable'
+            directory.mkdir(parents=True)
+            (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'old'}))
+            (directory / 'state.json').write_text(json.dumps({'last_run_utc': '2026-12-24T12:00:00+00:00'}))
+            (directory / 'raw_tweets.json').write_text('[]')
+            before = {p: p.read_bytes() for p in directory.iterdir()}
+            with (
+                patch.object(fetch_tweets, 'DATA_DIR', Path(temp)),
+                patch.object(x_public_source, 'MIRRORS', mirrors),
+                patch.object(x_public_source, 'verify_profile_id', side_effect=[True, ValueError('ID mismatch'), True]),
+                patch.object(x_public_source, 'collect', side_effect=[
+                    x_public_source.requests.HTTPError('503'),
+                    ([{'tweet_id': '105'}], {'posts': 'cutoff', '/with_replies': 'unverified_end'}),
+                ]) as collect,
+            ):
+                with self.assertRaises(SystemExit) as exc:
+                    fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
+            self.assertEqual(exc.exception.code, 1)
+            self.assertEqual([c.kwargs['base'] for c in collect.call_args_list], [mirrors[0], mirrors[2]])
+            self.assertEqual(before, {p: p.read_bytes() for p in directory.iterdir()})
+
     def test_absent_old_overlap_is_retained_without_claiming_new_data(self):
         from datetime import datetime, timezone, timedelta
         with tempfile.TemporaryDirectory() as temp:
@@ -188,9 +276,11 @@ class PublicSourceTests(unittest.TestCase):
             profile = directory / 'profile.json'
             profile.write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
             with patch.object(fetch_tweets, 'DATA_DIR', Path(temp)), \
-                 patch.object(x_public_source, 'verify_profile_id', side_effect=ValueError('ID mismatch')), \
+                 patch.object(x_public_source, 'verify_profile_id', side_effect=ValueError('ID mismatch')) as verify, \
                  patch.object(x_public_source, 'collect') as collect:
+                from datetime import date
                 with self.assertRaises(SystemExit):
-                    fetch_tweets.fetch('renamed', False, blogger_id='stable', source='public')
+                    fetch_tweets.fetch('renamed', True, since_date=date(2026, 12, 1), blogger_id='stable', source='public')
+                verify.assert_called_once_with('renamed', '123', base=x_public_source.MIRRORS[0])
                 collect.assert_not_called()
             self.assertEqual(list(directory.iterdir()), [profile])

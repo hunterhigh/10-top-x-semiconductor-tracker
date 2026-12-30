@@ -134,6 +134,47 @@ def merge_tweet(previous, observed):
     return merged
 
 
+def _collect_public(username, profile, renamed, boundary, state, existing):
+    """Retry the entire account on one mirror at a time, including detail recovery."""
+    from x_public_source import MIRRORS, collect, lookup_status, verify_profile_id
+
+    # The overlap protects against delayed publication. Older records are
+    # already durable and may since have been deleted or become unavailable.
+    # Only missing records in the new interval require live recovery.
+    new_boundary = (
+        _parse_state_datetime(state.get("last_successful_fetch_utc"))
+        or _parse_state_datetime(state.get("last_run_utc"))
+        or boundary
+    )
+    expected = {str(row["tweet_id"]) for row in existing if row.get("tweet_id") and not row.get("is_retweet")
+                and (created := _parse_raw_timestamp(row.get("created_at"))) is not None
+                and created > new_boundary}
+    failures = []
+    for base in MIRRORS:
+        try:
+            if renamed:
+                verify_profile_id(username, profile["id"], base=base)
+            tweets, boundaries = collect(username, base=base, cutoff=boundary, max_pages=100)
+            if set(boundaries) != {"posts", "/with_replies"} or any(
+                value not in {"cutoff", "end"} for value in boundaries.values()
+            ):
+                raise ValueError(f"both public timelines must reach their boundary: {boundaries}")
+            seen = {str(row.get("tweet_id")) for row in tweets}
+            for ident in sorted(expected - seen):
+                tweets.append(lookup_status(username, ident, base=base))
+        except (ValueError, OSError, RequestException) as exc:
+            failures.append(f"{base}: {exc}")
+            continue
+        retained_overlap = sum(1 for row in existing if row.get("tweet_id")
+            and str(row["tweet_id"]) not in seen and not row.get("is_retweet")
+            and (created := _parse_raw_timestamp(row.get("created_at"))) is not None
+            and boundary <= created <= new_boundary)
+        if retained_overlap:
+            log(f"@{username}: retained {retained_overlap} stored overlap records absent from the public timeline")
+        return tweets, base
+    raise ValueError("all public mirrors failed: " + "; ".join(failures))
+
+
 # ----------------------------------------------------------------------------- main fetch
 def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None = None, source="session") -> None:
     """Fetch one account through the X web session and atomically publish a complete snapshot."""
@@ -151,8 +192,7 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
     from x_identity import verify_handle
     try:
         if source == "public" and str(profile.get("user_name") or "").casefold() != username.casefold():
-            from x_public_source import verify_profile_id
-            verify_profile_id(username, profile.get("id"))
+            # Check the permanent ID on the same mirror as both timelines.
             renamed = True
         else:
             renamed = verify_handle(profile, username)
@@ -188,52 +228,16 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
 
     try:
         if source == "public":
-            from x_public_source import collect
             if not cutoff:
                 raise ValueError("public collection requires an explicit time boundary")
-            tweets, boundaries = collect(username, cutoff=datetime.fromisoformat(cutoff), max_pages=100)
-            if set(boundaries) != {"posts", "/with_replies"} or any(
-                value not in {"cutoff", "end"} for value in boundaries.values()
-            ):
-                raise ValueError(f"both public timelines must reach their boundary: {boundaries}")
+            tweets, mirror = _collect_public(
+                username, profile, renamed, datetime.fromisoformat(cutoff), state, existing
+            )
         else:
             tweets = collect_user(username, stop_ids=known_ids if not cutoff else set(), cutoff_iso=cutoff)
     except (SessionCollectionError, ValueError, OSError, RequestException) as exc:
-        log(f"FAILING: @{username} session collection incomplete; raw tweets and state watermark were left unchanged: {exc}")
+        log(f"FAILING: @{username} {source} collection incomplete; raw tweets and state watermark were left unchanged: {exc}")
         sys.exit(1)
-
-    if source == "public" and cutoff:
-        boundary = datetime.fromisoformat(cutoff)
-        seen = {str(row.get("tweet_id")) for row in tweets}
-        # The overlap protects against delayed publication. Older records are
-        # already durable and may since have been deleted or become unavailable.
-        # Only missing records in the new interval require live recovery.
-        new_boundary = (
-            _parse_state_datetime(state.get("last_successful_fetch_utc"))
-            or _parse_state_datetime(state.get("last_run_utc"))
-            or boundary
-        )
-        expected = {str(row["tweet_id"]) for row in existing if row.get("tweet_id") and not row.get("is_retweet")
-                    and (created := _parse_raw_timestamp(row.get("created_at"))) is not None
-                    and created > new_boundary}
-        retained_overlap = sum(1 for row in existing if row.get("tweet_id")
-            and str(row["tweet_id"]) not in seen and not row.get("is_retweet")
-            and (created := _parse_raw_timestamp(row.get("created_at"))) is not None
-            and boundary <= created <= new_boundary)
-        from x_public_source import lookup_status
-        for ident in sorted(expected - seen):
-            try:
-                recovered = lookup_status(username, ident)
-                tweets.append(recovered)
-                seen.add(ident)
-            except (ValueError, OSError, RequestException) as exc:
-                log(f"FAILING: @{username} cannot verify known status {ident}; watermark unchanged: {exc}")
-                sys.exit(1)
-        if expected - seen:
-            log(f"FAILING: @{username} public timeline omitted {len(expected - seen)} known records; watermark unchanged: {','.join(sorted(expected - seen))}")
-            sys.exit(1)
-        if retained_overlap:
-            log(f"@{username}: retained {retained_overlap} stored overlap records absent from the public timeline")
 
     filtered = []
     for tweet in tweets:
@@ -263,6 +267,11 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
         "blogger_id": blogger_id,
         "source": "x_public_mirror" if source == "public" else "x_web_session",
     })
+    if source == "public":
+        state["source_mirror"] = mirror
+        log(f"@{username}: collected from {mirror}")
+    else:
+        state.pop("source_mirror", None)
     if filtered:
         state["newest_tweet_id"] = _newest_tweet_id(
             state.get("newest_tweet_id"), *[row["tweet_id"] for row in filtered]

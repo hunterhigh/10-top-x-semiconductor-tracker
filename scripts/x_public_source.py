@@ -7,7 +7,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
-BASE = 'https://nitter.gq'
+# In priority order. Add only approved mirrors that pass source acceptance.
+MIRRORS = ('https://nitter.gq',)
 STATUS = re.compile(r'^/([A-Za-z0-9_]+)/status/(\d+)')
 
 
@@ -28,7 +29,7 @@ def public_get(session, url, deadline=None):
             time.sleep(2 ** attempt)
 
 
-def verify_profile_id(username, expected_id, *, base=BASE):
+def verify_profile_id(username, expected_id, *, base=MIRRORS[0]):
     """Require the public profile banner's permanent X ID to match storage."""
     if not re.fullmatch(r'[A-Za-z0-9_]{1,15}', username) or not str(expected_id).isdigit():
         raise ValueError('invalid profile identity')
@@ -90,7 +91,7 @@ def article_text(session, base, path, username, ident, deadline=None):
     return body
 
 
-def lookup_status(username, ident, *, base=BASE):
+def lookup_status(username, ident, *, base=MIRRORS[0]):
     """Recover a known authored status from its public detail page."""
     if not re.fullmatch(r'[A-Za-z0-9_]{1,15}', username) or not str(ident).isdigit():
         raise ValueError('invalid status identity')
@@ -198,7 +199,7 @@ def parse_page(html, username, *, cutoff=None):
     return list(rows.values()), next_url
 
 
-def collect(username, *, base=BASE, cutoff=None, max_pages=10, receipts=None, max_seconds=600):
+def collect(username, *, base=MIRRORS[0], cutoff=None, max_pages=10, receipts=None, max_seconds=600):
     if not re.fullmatch(r'[A-Za-z0-9_]{1,15}', username):
         raise ValueError('invalid username')
     if cutoff is not None and cutoff.tzinfo is None:
