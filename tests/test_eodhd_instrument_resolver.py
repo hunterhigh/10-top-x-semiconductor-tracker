@@ -37,6 +37,14 @@ class EodhdResolverTests(unittest.TestCase):
         self.assertFalse(any(value in str(audit) for value in (token, "api_token=", "https://")))
         self.assertEqual(audit[0]["reason"], "provider_error:TimeoutError")
 
+    def test_http_error_summary_only_includes_type_and_status(self):
+        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple"}]}
+        for code in (401, 403, 402, 429, 500):
+            error = OSError("private error details")
+            error.response = Mock(status_code=code)
+            _, audit = resolve(review, {}, Mock(search=Mock(side_effect=error)))
+            self.assertEqual(audit[0]["reason"], f"provider_error:OSError:HTTP {code}")
+
     def test_exact_primary_us_equity_is_verified(self):
         match, reason = select_verified_us_equity("AAPL", "Apple", [AAPL])
         self.assertEqual(match, AAPL)

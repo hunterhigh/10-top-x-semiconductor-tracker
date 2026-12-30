@@ -134,7 +134,7 @@ class PriceProviderStateTests(unittest.TestCase):
         url = "https://example.invalid/fixture?api_token=" + "synthetic-secret"
         for failure in (TimeoutError(url), FakeResponse({"message": url}),
                         FakeResponse([{"date": "2026-12-28", "close": url}]),
-                        FakeResponse([], 503), Mock(status_code=200, json=Mock(side_effect=ValueError(url)))):
+                        FakeResponse([], 500), FakeResponse([], 503), Mock(status_code=200, json=Mock(side_effect=ValueError(url)))):
             provider = prices.EODHDProvider("synthetic-secret", {"n": 0})
             provider._requests = Mock(get=Mock(side_effect=[failure] * prices.RETRY))
             source = self.fetch_eodhd(provider)

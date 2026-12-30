@@ -70,6 +70,7 @@ from storage_layout import (
     write_price_cache_index,
 )
 from roster import load_bloggers
+from resolve_tickers_eodhd import safe_provider_error
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -416,7 +417,7 @@ class EODHDProvider:
         try:
             resp = self._requests.get(url, params=params, timeout=30)
         except Exception as exc:
-            raise ProviderError(f"EODHD request failed: {type(exc).__name__}") from None
+            raise ProviderError(safe_provider_error(exc)) from None
         status = resp.status_code
         if status in {401, 403}:
             raise ProviderAuthError(f"EODHD {status} (authentication rejected)")
@@ -604,7 +605,7 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
                                             last_err, checked_at=attempted_at, retry_after_hours=3)
                     break
                 except Exception as resolve_error:
-                    last_err = f"symbol_resolution_failed:{type(resolve_error).__name__}:{resolve_error}"
+                    last_err = f"symbol_resolution_failed:{safe_provider_error(resolve_error)}"
                 source = provider_state(previous_source, prov_key, to_eodhd_symbol(price_symbol), "unsupported",
                                         "provider_symbol_not_found_after_search", checked_at=attempted_at,
                                         retry_after_hours=24 * 30, http_status=404)
@@ -623,7 +624,7 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
                 last_err = str(e)
                 time.sleep(2 * attempt)
             except Exception as e:
-                last_err = f"{type(e).__name__}: {e}"
+                last_err = safe_provider_error(e) if prov_key == "eodhd" else f"{type(e).__name__}: {e}"
                 time.sleep(2 * attempt)
         if last_err:
             if source is None:
@@ -783,7 +784,7 @@ def provider_test(args):
             last = rows[-1] if rows else "NONE"
             log(f"  [eodhd] {sym:8} {ps:10}->{eod:12} {len(rows):>3} rows; last={last} [{cur}]{flag}")
         except Exception as e:
-            log(f"  [eodhd] {sym:8} {ps:10}->{eod:12} FAILED — {type(e).__name__}: {e}{flag}")
+            log(f"  [eodhd] {sym:8} {ps:10}->{eod:12} FAILED — {safe_provider_error(e)}{flag}")
     log("\nReminder: LSE may report in pence (GBp). RPI should be ~hundreds; if single digits, prices are in GBP and need x100.")
 
 

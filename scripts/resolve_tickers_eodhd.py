@@ -102,6 +102,13 @@ def select_verified_us_equity(symbol, company_hint, results):
     return matches[0], None
 
 
+def safe_provider_error(exc):
+    """Report only exception class and HTTP status, never the request URL."""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    kind = type(exc).__name__
+    return f"provider_error:{kind}:HTTP {status}" if isinstance(status, int) else f"provider_error:{kind}"
+
+
 class EodhdSearchClient:
     def __init__(self, api_token, request_get=requests.get):
         if not api_token:
@@ -162,12 +169,7 @@ def resolve(review, ticker_map, client, limit=0):
             results = client.search(symbol)
             match, reason = select_verified_us_equity(symbol, hint, results)
         except Exception as exc:
-            # HTTP exceptions include the authenticated URL in their text.
-            status = getattr(getattr(exc, "response", None), "status_code", None)
-            reason = f"provider_error:{type(exc).__name__}"
-            if isinstance(status, int):
-                reason += f":HTTP {status}"
-            match = None
+            match, reason = None, safe_provider_error(exc)
         if match:
             resolved[symbol] = registry_entry(symbol, match)
         audit_rows.append({
