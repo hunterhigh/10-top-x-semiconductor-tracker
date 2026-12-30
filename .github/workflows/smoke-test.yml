@@ -54,7 +54,7 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies and Chromium
         run: |
-          pip install -r requirements.txt
+          pip install -r requirements.lock
           python -m playwright install --with-deps chromium
       - name: Validate v2 data model and approved aggregation rules
         run: |

@@ -54,13 +54,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-${{ hashFiles('requirements.txt') }}
+          key: pip-${{ hashFiles('requirements.lock') }}
       - name: Install dependencies
-        run: pip install -r requirements-public.txt
+        run: pip install -r requirements.lock
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.lock') }}
       - name: Install Chromium for X web timelines
         run: python -m playwright install chromium
       - name: Fetch bounded history
@@ -92,7 +92,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.lock
       - name: Download requested blogger artifacts
         uses: actions/download-artifact@v4
         with:

@@ -89,6 +89,7 @@ from report_scope import monthly_history_scope  # noqa: E402
 
 DEFAULT_MIN_MENTIONS = 50      # core set ~= the 41 deep-divable tickers; tune with --min-mentions
 RECENT_WINDOW_DAYS = 30        # matches the initial backfill and 28-day Month view
+PRICE_FRESHNESS_DAYS = 5
 HISTORY_START_TOLERANCE_DAYS = 7
 RETRY = 3
 PACING_SEC = 0.4               # polite pause between symbols
@@ -318,6 +319,10 @@ class ProviderError(Exception):
     pass
 
 
+class AkshareParseError(ProviderError):
+    """Sina could not parse this symbol, which may be an unknown listing."""
+
+
 class ProviderAuthError(ProviderError):
     """A global configuration failure. Publishing must stop."""
 
@@ -352,20 +357,15 @@ class AkshareUSProvider:
 
     @staticmethod
     def _symbol(price_symbol):
-        # akshare stock_us_daily takes the PLAIN ticker (e.g. 'NVDA'), no prefix
+        # akshare stock_us_hist_sina takes the PLAIN ticker (e.g. 'NVDA'), no prefix
         # (source: https://finance.sina.com.cn/staticdata/us/{symbol}). Identity is correct.
         return price_symbol
 
     def _fetch_df(self, price_symbol):
-        # akshare's Sina parser throws IndexError/SyntaxError/etc when the symbol isn't a
-        # US ticker on Sina (foreign/private/unknown names that defaulted to US). Treat that
-        # as "no data for this symbol" -> caller marks unavailable, NO retry, NO scary log.
-        # Genuine network errors (requests ConnectionError/Timeout) are NOT swallowed -> they
-        # propagate so the caller can retry.
         try:
-            return self._ak.stock_us_daily(symbol=self._symbol(price_symbol))
-        except (IndexError, SyntaxError, KeyError, ValueError, AttributeError, TypeError):
-            return None
+            return self._ak.stock_us_hist_sina(symbol=self._symbol(price_symbol), adjust="")
+        except (IndexError, SyntaxError, KeyError, ValueError, TypeError) as exc:
+            raise AkshareParseError(f"{type(exc).__name__}: {exc}") from exc
 
     def fetch_daily(self, price_symbol, start, end):
         # adjust='' (default) => UNADJUSTED close, to match the raw prices he quotes.
@@ -496,7 +496,8 @@ def save_cache(price_symbol, currency, price_unit, series, history_52w=None, sou
 
 
 # --------------------------------------------------------------------------- fetch one ticker
-def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, history_start=None):
+def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, history_start=None,
+              *, retry_unsupported_us=False):
     """Return series, display status, unit, reason, coverage and provider state."""
     sym = stock_doc["ticker"]
     price_symbol = stock_doc.get("price_symbol")
@@ -547,7 +548,8 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
     previous_source = (cache or {}).get("price_source_state") or previous_source
 
     # A known provider-local miss is re-probed on a cooldown, not every three hours.
-    if previous_source.get("status") == "unsupported" and not retry_is_due(previous_source):
+    retry_miss = retry_unsupported_us and prov_key == "akshare_us" and not cached_series
+    if previous_source.get("status") == "unsupported" and not retry_miss and not retry_is_due(previous_source):
         reason = previous_source.get("reason") or "provider_symbol_unsupported"
         history = previous_history or terminal_history_coverage(
             "unavailable", history_start, today_iso, attempted_at, reason
@@ -609,6 +611,10 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
                                         http_status=429 if "429" in last_err else None)
                 break
             except ProviderError as e:
+                # A parse miss is only evidence of an unknown symbol without prior closes.
+                if isinstance(e, AkshareParseError) and not cached_series:
+                    last_err = None
+                    break
                 last_err = str(e)
                 time.sleep(2 * attempt)
             except Exception as e:
@@ -648,11 +654,16 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
 
     # freshness: ok if the latest close is within ~5 calendar days of today
     latest = date.fromisoformat(series[-1]["date"])
-    status = "ok" if (date.fromisoformat(today_iso) - latest).days <= 5 else "partial"
+    status = "ok" if (date.fromisoformat(today_iso) - latest).days <= PRICE_FRESHNESS_DAYS else "partial"
     reason = None if status == "ok" else f"stale_series_latest_close={latest.isoformat()}"
     history = history_coverage(series, history_start, today_iso, attempted_at) if history_start else previous_history
 
-    source = provider_state(previous_source, prov_key, provider_symbol_used, "supported", None, checked_at=attempted_at)
+    if status == "partial":
+        source = provider_state(previous_source, prov_key, provider_symbol_used, "retryable_error",
+                                f"provider_returned_no_new_closes:latest={latest.isoformat()}",
+                                checked_at=attempted_at, retry_after_hours=3)
+    else:
+        source = provider_state(previous_source, prov_key, provider_symbol_used, "supported", checked_at=attempted_at)
     save_cache(price_symbol, currency, price_unit, series, history, source)
     return series, status, price_unit, reason, history, source
 
@@ -771,8 +782,25 @@ def provider_test(args):
     log("\nReminder: LSE may report in pence (GBp). RPI should be ~hundreds; if single digits, prices are in GBP and need x100.")
 
 
+def us_price_summary(documents, asof):
+    latest = []
+    total = 0
+    for doc in documents:
+        if (doc.get("price_source_state") or {}).get("provider") != "akshare_us":
+            continue
+        total += 1
+        if doc.get("price_series"):
+            latest.append(doc["price_series"][-1]["date"])
+    return {
+        "total": total,
+        "stale": sum((asof - date.fromisoformat(day)).days > PRICE_FRESHNESS_DAYS for day in latest),
+        "latest_close": max(latest, default=None),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--status-output", type=Path, help="write US price freshness for sync health")
     ap.add_argument("--ticker", default="", help="only this ticker (test)")
     ap.add_argument("--min-mentions", type=int, default=DEFAULT_MIN_MENTIONS)
     ap.add_argument("--asof", default="", help="pin 'today' for the 30d window + freshness (YYYY-MM-DD)")
@@ -781,6 +809,8 @@ def main():
     ap.add_argument("--history-scope", choices=("recent-28d",), default="recent-28d",
                     help="scope for --history-weeks (monthly rows union active-account monthly top picks)")
     ap.add_argument("--force", action="store_true", help="ignore cache; full re-fetch from first_mention")
+    ap.add_argument("--retry-unsupported-us", action="store_true",
+                    help="recheck US symbols without cached closes during manual provider recovery")
     ap.add_argument("--provider-test", action="store_true", help="just check provider connectivity")
     ap.add_argument("--all-codes", action="store_true", help="provider-test: hit ALL non-US codes, not just unverified")
     ap.add_argument("--annotate-existing", action="store_true",
@@ -883,7 +913,8 @@ def main():
 
         ticker_history_start = history_start if sym in history_tickers else None
         series, status, price_unit, reason, history, source = fetch_one(
-            doc, tmap, providers, call_counter, args.force, today_iso, ticker_history_start
+            doc, tmap, providers, call_counter, args.force, today_iso, ticker_history_start,
+            retry_unsupported_us=args.retry_unsupported_us,
         )
         # write back ONLY the price fields (no baked returns; render derives those)
         doc["price_series"] = series
@@ -939,6 +970,9 @@ def main():
     queue["updated_at"] = datetime.now(timezone.utc).isoformat()
     queue["report_asof"] = today_iso
     save_json(QUEUE_PATH, queue)
+    if args.status_output:
+        refreshed = (docs_by_ticker[row["ticker"]] for row in scope if row["ticker"] in docs_by_ticker)
+        save_json(args.status_output, us_price_summary(refreshed, asof_date))
 
     log("")
     log("===== prices summary =====")

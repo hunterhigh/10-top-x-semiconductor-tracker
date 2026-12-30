@@ -315,6 +315,7 @@ def classify_outcome(
     outcomes: dict[str, str],
     *,
     avatar_report: dict[str, Any] | None,
+    price_report: dict[str, Any] | None = None,
     publish_error_code: str | None = None,
 ) -> dict[str, str]:
     for stage, variable, severity, code, summary in OUTCOME_CHECKS:
@@ -336,6 +337,17 @@ def classify_outcome(
             "stage": "health-collection",
             "error_code": "UNKNOWN_PIPELINE_ERROR",
             "summary": "Avatar health result is missing after a successful avatar step",
+        }
+    if price_report and price_report["stale"] * 2 > price_report["total"]:
+        return {
+            "status": "degraded",
+            "severity": "P2",
+            "stage": "prices",
+            "error_code": "PRICE_REFRESH_DEGRADED",
+            "summary": (
+                f"Stale US prices: {price_report['stale']}/{price_report['total']}; "
+                f"latest close: {price_report['latest_close']}"
+            ),
         }
     stale_cache = avatar_report.get("stale_cache") or []
     fallback = avatar_report.get("fallback") or []
@@ -445,6 +457,7 @@ def parser() -> argparse.ArgumentParser:
     finish.add_argument("--avatar-cache", type=Path)
     classify = subparsers.add_parser("classify")
     classify.add_argument("--avatar-status", type=Path, required=True)
+    classify.add_argument("--price-status", type=Path)
     classify.add_argument("--publish-error-code", type=Path)
     return result
 
@@ -461,7 +474,13 @@ def main() -> int:
         publish_error_code = None
         if args.publish_error_code and args.publish_error_code.exists():
             publish_error_code = args.publish_error_code.read_text(encoding="utf-8").strip()
-        result = classify_outcome(dict(os.environ), avatar_report=avatar_report, publish_error_code=publish_error_code)
+        price_report = None
+        if args.price_status and args.price_status.exists():
+            price_report = json.loads(args.price_status.read_text(encoding="utf-8"))
+        result = classify_outcome(
+            dict(os.environ), avatar_report=avatar_report,
+            price_report=price_report, publish_error_code=publish_error_code,
+        )
         output_path = os.environ.get("GITHUB_OUTPUT")
         if output_path:
             with open(output_path, "a", encoding="utf-8") as output:

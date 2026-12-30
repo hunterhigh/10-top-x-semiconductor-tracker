@@ -34,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.lock
       - name: Update prices
         env:
           EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
@@ -42,7 +42,7 @@ jobs:
           if [ "${{ inputs.annotate_existing }}" = "true" ]; then
             python scripts/prices.py --annotate-existing
           elif [ "${{ inputs.backfill_52w }}" = "true" ]; then
-            python scripts/prices.py --history-weeks 52 --history-scope recent-28d
+            python scripts/prices.py --history-weeks 52 --history-scope recent-28d --retry-unsupported-us
           else
             python scripts/prices.py
           fi
