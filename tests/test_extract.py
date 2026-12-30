@@ -1,11 +1,10 @@
 import importlib.util
-import io
 import json
 import unittest
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,42 +26,10 @@ class SyncWindowTests(unittest.TestCase):
                     self.assertEqual(extract_script.sync_extract_since("", today), expected)
 
     def test_manual_override_and_strict_calendar_date(self):
-        self.assertEqual(extract_script.sync_extract_since("2026-12-08"), "2026-12-08")
-        for invalid in ("2026-02-29", "2026-1-1", "20261208", "2026-W50-2", "2026-12-08\nX=1"):
+        self.assertEqual(extract_script.sync_extract_since("2028-02-29"), "2028-02-29")
+        for invalid in ("2026-02-29", "2026-1-1", "20261208", "2026-W50-2", "2028-02-29\nX=1"):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 extract_script.sync_extract_since(invalid)
-
-    def test_manual_backfill_preserves_successes_and_retries_only_gaps(self):
-        with TemporaryDirectory() as temp, patch.object(extract_script, "DATA_DIR", Path(temp)):
-            raw, extracted = extract_script.blogger_paths("test")
-            tweets = [
-                {"tweet_id": str(i), "created_at": "Tue Dec 08 12:00:00 +0000 2026", "conversation_id": "1"}
-                for i in range(1, 6)
-            ]
-            tweets.append({"tweet_id": "6", "created_at": "Mon Dec 07 23:00:00 +0000 2026"})
-            successes = {"1": {"prompt_version": "extract-v2"}, "2": {"prompt_version": "extract-v1"}}
-            extract_script.save_json(raw, tweets)
-            extract_script.save_json(extracted, {
-                **successes, "3": {"error": True}, "4": {"missing_from_model": True},
-            })
-            client = Mock()
-            response = client.responses.create.return_value
-            response.usage.input_tokens, response.usage.output_tokens = 123, 45
-            response.output_text = json.dumps({"results": [{"tweet_id": k} for k in ("3", "4", "5")]})
-            argv = ["extract.py", "--user", "test", "--since", "2026-12-08", "--provider", "openai", "--missing-only"]
-            with patch("sys.argv", argv), patch.object(extract_script, "get_client", return_value=client), \
-                 patch("time.sleep"), patch("sys.stdout", new_callable=io.StringIO) as output:
-                extract_script.main()
-                extract_script.main()
-            client.responses.create.assert_called_once()
-            self.assertIn("3 selected, 0 failed", output.getvalue())
-            self.assertIn("'input_tokens': 123", output.getvalue())
-            result = extract_script.load_json(extracted, {})
-            self.assertEqual(set(result), {"1", "2", "3", "4", "5"})
-            self.assertEqual({k: result[k] for k in successes}, successes)
-            for k in ("3", "4", "5"):
-                self.assertEqual(result[k]["prompt_version"], "extract-v2")
-                self.assertFalse(result[k].get("missing_from_model") or result[k].get("error"))
 
 
 class AdaptiveChunkTests(unittest.TestCase):

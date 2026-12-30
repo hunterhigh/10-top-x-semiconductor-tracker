@@ -60,7 +60,6 @@ import json
 import os
 import sys
 import time
-from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -303,7 +302,7 @@ def strip_fences(s: str) -> str:
     return s.strip()
 
 
-def call_model(client, provider, model, system_prompt, convo_tweets, usage=None):
+def call_model(client, provider, model, system_prompt, convo_tweets):
     user_msg = build_user_message(convo_tweets)
     last_err = None
     for attempt in range(1, RETRY + 1):
@@ -324,10 +323,6 @@ def call_model(client, provider, model, system_prompt, convo_tweets, usage=None)
                     messages=[{"role": "user", "content": user_msg}],
                 )
                 raw = "".join(b.text for b in resp.content if getattr(b, "type", None) == "text")
-            if usage is not None and getattr(resp, "usage", None):
-                usage["responses"] += 1
-                usage["input_tokens"] += resp.usage.input_tokens
-                usage["output_tokens"] += resp.usage.output_tokens
             data = json.loads(strip_fences(raw))
             return data.get("results", [])
         except json.JSONDecodeError as e:
@@ -375,8 +370,6 @@ def main():
     ap.add_argument("--user", default=DEFAULT_USER, help="blogger id (matches config/bloggers.json + fetch_tweets.py --user)")
     ap.add_argument("--limit", type=int, default=0, help="only process first N tweets (test)")
     ap.add_argument("--since", default="", help="only process tweets created on/after this date, YYYY-MM-DD (e.g. 2026-02-01)")
-    ap.add_argument("--missing-only", action="store_true",
-                    help="backfill missing results and retry failed or omitted tweets, preserving all successes")
     ap.add_argument("--provider", choices=("auto", "anthropic", "openai"),
                     default=os.environ.get("EXTRACT_PROVIDER", "auto"))
     ap.add_argument("--model", default=os.environ.get("EXTRACT_MODEL", ""),
@@ -402,18 +395,14 @@ def main():
     def _is_done(tid, r):
         if r.get("error"):
             return False  # always retry errors
-        if args.missing_only:
-            return not r.get("missing_from_model")
         # if this record was made by an older prompt version, it is NOT considered done
         if r.get("prompt_version") and r.get("prompt_version") != CURRENT_PROMPT_VERSION:
             return False  # re-extract with current prompt
         return True
     done_ids = {tid for tid, r in done.items() if _is_done(tid, r)}
     err_ids = {tid for tid, r in done.items() if r.get("error")}
-    stale_ids = set() if args.missing_only else {
-        tid for tid, r in done.items()
-        if not r.get("error") and r.get("prompt_version") and r.get("prompt_version") != CURRENT_PROMPT_VERSION
-    }
+    stale_ids = {tid for tid, r in done.items()
+                 if not r.get("error") and r.get("prompt_version") and r.get("prompt_version") != CURRENT_PROMPT_VERSION}
     log(f"Loaded {len(raw)} raw tweets; {len(done_ids)} already extracted (current prompt)"
         + (f"; {len(err_ids)} errors to retry" if err_ids else "")
         + (f"; {len(stale_ids)} old-prompt records eligible for re-extraction (filtered by --since if set)" if stale_ids else "")
@@ -458,7 +447,6 @@ def main():
     group_list = list(groups.values())
     total_groups = len(group_list)
     processed = 0
-    usage = Counter() if args.missing_only else None
 
     for gi, convo in enumerate(group_list, 1):
         # chunk overly long conversations
@@ -467,7 +455,7 @@ def main():
             leaves = extract_with_adaptive_chunks(
                 chunk,
                 lambda part: call_model(
-                    client, provider, model, system_prompt, part, usage
+                    client, provider, model, system_prompt, part
                 ),
             )
             for leaf, results in leaves:
@@ -508,11 +496,6 @@ def main():
     log(f"  extracted total   : {len(done)}  -> {out_path}")
     log(f"  with investment   : {inv}")
     log(f"  errors            : {errs}")
-    if args.missing_only:
-        results = [done[t["tweet_id"]] for t in work]
-        failed = sum(bool(r.get("error") or r.get("missing_from_model")) for r in results)
-        log(f"  backfill          : {len(results)} selected, {failed} failed or omitted")
-        log(f"  model usage       : {dict(usage) if usage else 'unavailable'}")
     log("===================")
     if args.limit:
         log(f"This was a --limit test run. Inspect {out_path} for quality,")
