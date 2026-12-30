@@ -159,10 +159,41 @@ class PriceProviderStateTests(unittest.TestCase):
             provider, calls = self.provider([])
             provider._requests = FakeRequests(FakeResponse([], code))
             if code in (401, 403):
-                with self.assertRaises(prices.ProviderAuthError):
-                    self.fetch_eodhd(provider)
+                for _ in range(2):
+                    state = self.fetch_eodhd(provider)
+                    self.assertEqual(state["status"], "retryable_error")
+                    self.assertEqual(state["http_status"], code)
             else:
                 self.assertEqual(self.fetch_eodhd(provider)["status"], "deferred")
+            self.assertEqual(calls["n"], 1)
+
+    def test_eodhd_authentication_on_lookup_or_resolved_symbol_stops_provider(self):
+        found = FakeResponse([{"Code": "ABC", "Exchange": "KO", "Currency": "KRW"}])
+        for code, replies in [(401, [FakeResponse([], 404), FakeResponse([], 401)]),
+                              (403, [FakeResponse([], 404), found, FakeResponse([], 403)])]:
+            provider, calls = self.provider([])
+            get = Mock(side_effect=replies)
+            provider._requests = Mock(get=get)
+            for _ in range(2):
+                state = self.fetch_eodhd(provider)
+                self.assertEqual(state["status"], "retryable_error")
+                self.assertEqual(state["http_status"], code)
+            self.assertEqual(get.call_count, len(replies))
+            self.assertEqual(calls["n"], len(replies))
+
+    def test_eodhd_rejection_keeps_published_closes_when_cache_is_missing(self):
+        old = [{"date": "2025-12-30", "close": 90.0}]
+        doc = {"ticker": "ABC", "price_symbol": "ABC.KS", "currency": "KRW",
+               "exchange": "KO", "ticker_mapped": True, "price_series": old}
+        provider, calls = self.provider([])
+        provider._requests = FakeRequests(FakeResponse([], 401))
+        with patch.object(prices, "load_cache", return_value=None), patch.object(prices, "save_cache") as save:
+            for force in (False, True):
+                series, status, _, _, history, source = prices.fetch_one(
+                    doc, {}, {"eodhd": provider}, calls, force, "2026-12-29", "2025-12-30")
+                self.assertEqual((series, status, history["status"]), (old, "partial", "ok"))
+                self.assertEqual(source["status"], "retryable_error")
+            save.assert_not_called()
             self.assertEqual(calls["n"], 1)
 
     def test_search_auto_selects_only_one_exact_code_and_currency(self):

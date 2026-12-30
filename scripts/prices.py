@@ -70,7 +70,7 @@ from storage_layout import (
     write_price_cache_index,
 )
 from roster import load_bloggers
-from resolve_tickers_eodhd import safe_provider_error
+from resolve_tickers_eodhd import auth_status_path, safe_provider_error
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -325,7 +325,7 @@ class AkshareParseError(ProviderError):
 
 
 class ProviderAuthError(ProviderError):
-    """A global configuration failure. Publishing must stop."""
+    """Do not make another request with these credentials in this run."""
 
 
 class ProviderDeferred(ProviderError):
@@ -406,9 +406,12 @@ class EODHDProvider:
         if not api_key:
             raise ProviderAuthError("EODHD_API_KEY not set in environment")
         self._key = api_key
+        self.auth_status = None
         self._calls = call_counter   # dict {"n": int} shared across symbols this run
 
     def _request_rows(self, url, params, *, daily_symbol=None):
+        if self.auth_status:
+            raise ProviderAuthError("EODHD authentication rejected")
         if self._calls["n"] >= EODHD_DAILY_CALL_BUDGET:
             raise ProviderDeferred(f"EODHD daily call budget ({EODHD_DAILY_CALL_BUDGET}) exhausted")
         self._calls["n"] += 1
@@ -420,6 +423,7 @@ class EODHDProvider:
             raise ProviderError(safe_provider_error(exc)) from None
         status = resp.status_code
         if status in {401, 403}:
+            self.auth_status = status
             raise ProviderAuthError(f"EODHD {status} (authentication rejected)")
         if status in {402, 429}:
             reason = "account quota or subscription limit" if status == 402 else "rate limited"
@@ -553,6 +557,23 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
     previous_history = (cache or {}).get("price_history_52w") or previous_history
     previous_source = (cache or {}).get("price_source_state") or previous_source
 
+    def auth_failure():
+        status = getattr(provider, "auth_status", None)
+        reason = "EODHD authentication rejected"
+        series = stock_doc.get("price_series") or cached_series
+        if not series and force:
+            series = (load_cache(price_symbol) or {}).get("series", [])
+        history = history_coverage(series, history_start, today_iso, attempted_at) or previous_history
+        if history_start and history["status"] != "ok":
+            history = history_coverage(series, history_start, today_iso, attempted_at, failure=reason)
+        source = provider_state(previous_source, prov_key, price_symbol, "retryable_error", reason,
+                                checked_at=attempted_at, retry_after_hours=3,
+                                http_status=status if status in (401, 403) else None)
+        return series, "partial" if series else "unavailable", price_unit, reason, history, source
+
+    if prov_key == "eodhd" and getattr(provider, "auth_status", None) in (401, 403):
+        return auth_failure()
+
     # A known provider-local miss is re-probed on a cooldown, not every three hours.
     retry_miss = retry_unsupported_us and prov_key == "akshare_us" and not cached_series
     if previous_source.get("status") == "unsupported" and not retry_miss and not retry_is_due(previous_source):
@@ -586,7 +607,9 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
                 last_err = None
                 break
             except ProviderAuthError:
-                raise
+                if prov_key != "eodhd":
+                    raise
+                return auth_failure()
             except ProviderSymbolNotFound as e:
                 last_err = str(e)
                 try:
@@ -598,7 +621,9 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
                         log(f"    {sym}: provider symbol resolved to {provider_symbol_used}")
                         break
                 except ProviderAuthError:
-                    raise
+                    if prov_key != "eodhd":
+                        raise
+                    return auth_failure()
                 except ProviderDeferred as deferred:
                     last_err = str(deferred)
                     source = provider_state(previous_source, prov_key, provider_symbol_used, "deferred",
@@ -722,7 +747,14 @@ def build_providers(args):
     except ProviderError as e:
         log(f"NOTE: akshare provider unavailable -> US tickers will be 'unavailable'. ({e})")
     try:
-        providers["eodhd"] = EODHDProvider(os.environ.get("EODHD_API_KEY", "").strip(), call_counter)
+        provider = EODHDProvider(os.environ.get("EODHD_API_KEY", "").strip(), call_counter)
+        # The identity resolver runs in a separate process in the same job.
+        marker = auth_status_path()
+        if marker and marker.is_file():
+            rejection = marker.read_text(encoding="ascii")
+            if rejection in ("401", "403"):
+                provider.auth_status = int(rejection)
+        providers["eodhd"] = provider
     except ProviderAuthError as e:
         providers["eodhd"] = UnavailableProvider(e)
     except ProviderError as e:
