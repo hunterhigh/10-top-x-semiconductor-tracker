@@ -1,6 +1,6 @@
 {
   "ticker": "PANW",
-  "cashtag": "$PANW",
+  "cashtag": "PANW",
   "instrument": {
     "instrument_id": "US:PANW",
     "display_code": "PANW",
@@ -25,12 +25,12 @@
   "thesis_summary": null,
   "first_mention": "2026-06-23",
   "last_mention": "2026-12-29",
-  "total_mentions": 72,
+  "total_mentions": 74,
   "total_mentions_by_blogger": {
     "StockMKTNewz": 35,
     "balder": 17,
     "ren_stocks": 6,
-    "michaelsikand": 3,
+    "michaelsikand": 5,
     "asklivermore": 3,
     "octopusycc": 2,
     "frank_trading": 2,
@@ -40,7 +40,7 @@
   },
   "total_mentions_by_signal_type": {
     "news": 35,
-    "opinion": 36,
+    "opinion": 38,
     "flow": 1
   },
   "mentions": [
@@ -1708,7 +1708,7 @@
       "url": "https://x.com/ren_stocks/status/2137935894544064585",
       "kind": "post",
       "engagement": {
-        "views": 5320,
+        "views": 5666,
         "likes": 21,
         "reposts": 1,
         "replies": 1
@@ -1731,10 +1731,63 @@
       "url": "https://x.com/StockMKTNewz/status/2138006389855301653",
       "kind": "post",
       "engagement": {
-        "views": 18280,
-        "likes": 45,
-        "reposts": 8,
-        "replies": 12
+        "views": 32600,
+        "likes": 108,
+        "reposts": 14,
+        "replies": 24
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2138020495153152323",
+      "blogger_id": "michaelsikand",
+      "date": "2026-12-29",
+      "created_at": "2026-12-29T16:13:03-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "shorting cyber software stocks has great R/R for 2027",
+        "considering OTM puts as asymmetrical bet",
+        "every AI bottleneck TAM revision has eventually corrected hard",
+        "ANT and OpenAI entering the market as competition"
+      ],
+      "is_risk": false,
+      "conviction": "medium",
+      "raw_mention": "$PANW",
+      "text": "I think shorting cyber software stocks has great R/R for 2027.\n\nI'm long cyber hardware of course (PQC cycle) but as a pair personally considering OTM puts on $CRWD / $PANW which presents an asymmetrical bet.\n\nAnecdotal but these companies are not what you think they are. When I lived in Austin, $CRWD BDR's were slugging beers on the lake by 2 pm on a weekday. \n\nEvery \"AI bottleneck\" that was foreseen to see TAM get revised up forever has eventually corrected hard.\n\nWhether it was energy, chips, memory, optics, etc.\n\nWhy should cyber be any different, especially when $ANT and OpenAI are entering the market.\n\nYou want defense from the companies who build nukes not AK47's.",
+      "url": "https://x.com/michaelsikand/status/2138020495153152323",
+      "kind": "post",
+      "engagement": {
+        "views": 15993,
+        "likes": 83,
+        "reposts": 2,
+        "replies": 14
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2138033963616944128",
+      "blogger_id": "michaelsikand",
+      "date": "2026-12-29",
+      "created_at": "2026-12-29T17:06:34-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "valuations too high to put personal capital meaningfully long"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "PANW",
+      "text": "you make a good point rjc but there's not a shot in hell you are putting your personal capital meaningfully long into a PANW or CRWD at these valuations",
+      "url": "https://x.com/michaelsikand/status/2138033963616944128",
+      "kind": "reply",
+      "engagement": {
+        "views": 873,
+        "likes": 4,
+        "reposts": null,
+        "replies": null
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -2928,15 +2981,15 @@
   ],
   "price_status": "partial",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-29T06:08:36.449289+00:00",
+  "price_updated_at": "2026-12-30T00:09:04.368562+00:00",
   "price_reason": "stale_series_latest_close=2026-11-12",
   "price_history_52w": {
-    "requested_start": "2025-09-25",
-    "asof": "2026-09-24",
-    "attempted_at": "2026-09-25T06:16:47.382255+00:00",
+    "requested_start": "2025-12-30",
+    "asof": "2026-12-29",
+    "attempted_at": "2026-12-30T00:09:04.321405+00:00",
     "status": "ok",
-    "first_available_date": "2025-09-25",
-    "last_available_date": "2026-09-24",
+    "first_available_date": "2025-12-30",
+    "last_available_date": "2026-11-12",
     "reason": null
   },
   "price_source_state": {
@@ -2944,7 +2997,7 @@
     "provider_symbol": "PANW",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-29T06:08:36.400616+00:00",
+    "checked_at": "2026-12-30T00:09:04.321405+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null
