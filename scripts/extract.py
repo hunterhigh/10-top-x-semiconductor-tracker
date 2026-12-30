@@ -60,7 +60,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -74,6 +74,18 @@ MAX_TWEETS_PER_CALL = 8               # smaller groups -> shorter JSON output ->
 RETRY = 3
 REQUEST_PACING_SEC = 0.5              # polite pause between calls to avoid tripping limits
 RATE_LIMIT_WAIT = 30                  # base seconds to wait when a 429 is hit (×attempt)
+
+
+def sync_extract_since(override: str, today: date | None = None) -> str:
+    """Use the pre-refresh publication, even when collection has already caught up."""
+    if override:
+        if date.fromisoformat(override).isoformat() != override:
+            raise ValueError("extract_since must use YYYY-MM-DD")
+        return override
+    today = today or datetime.now(timezone.utc).date()
+    manifest = json.loads((DATA_DIR / "db" / "manifest.json").read_text(encoding="utf-8"))
+    cutoff = date.fromisoformat(manifest["date_range"][1])
+    return min(today - timedelta(days=7), cutoff - timedelta(days=1)).isoformat()
 
 
 def blogger_paths(username: str) -> tuple[Path, Path]:
@@ -261,7 +273,6 @@ def get_client(provider: str):
         kwargs = {"auth_token": auth_token, "base_url": base_url}
         log(f"Mode: INTERNAL gateway")
         log(f"  base_url : {base_url}")
-        log(f"  auth     : Authorization: Bearer (token starts '{auth_token[:6]}…')")
     else:
         if not api_key:
             log("ERROR: no usable credentials.")
@@ -273,7 +284,6 @@ def get_client(provider: str):
             sys.exit(1)
         kwargs = {"api_key": api_key}
         log("Mode: OFFICIAL Anthropic endpoint")
-        log(f"  auth     : x-api-key (key starts '{api_key[:8]}…')")
         if auth_token:
             log("  WARNING: ANTHROPIC_AUTH_TOKEN is still set but ignored (no base_url). "
                 "Clear it to avoid confusion: setx ANTHROPIC_AUTH_TOKEN \"\"")

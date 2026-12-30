@@ -7,6 +7,11 @@ on:
     types: [cloudflare_trihourly_sync]
   workflow_dispatch:
     inputs:
+      extract_since:
+        description: "Optional inclusive start date for extraction (YYYY-MM-DD)"
+        required: false
+        default: ""
+        type: string
       extraction_provider:
         description: "auto, anthropic, or openai"
         required: false
@@ -146,10 +151,17 @@ jobs:
           key: playwright-chromium-${{ runner.os }}-${{ hashFiles('requirements.lock') }}
       - name: Install Chromium for X web timelines
         run: python -m playwright install chromium
-      - name: Validate active account roster
+      - name: Choose extraction start and validate active account roster
         id: roster
         shell: bash
+        env:
+          EXTRACT_SINCE: ${{ inputs.extract_since || '' }}
         run: |
+          python - <<'PY' >> "$GITHUB_ENV"
+          import os
+          from scripts.extract import sync_extract_since
+          print("EXTRACT_SINCE=" + sync_extract_since(os.environ["EXTRACT_SINCE"]))
+          PY
           count=$(python scripts/roster.py --count)
           echo "- active accounts: $count" >> "$GITHUB_STEP_SUMMARY"
           python scripts/roster.py --matrix |
@@ -185,13 +197,13 @@ jobs:
           EXTRACT_PROVIDER: ${{ inputs.extraction_provider || 'auto' }}
           EXTRACT_MODEL: ${{ inputs.extraction_model || '' }}
         run: |
-          since=$(date -u -d '7 days ago' +%Y-%m-%d)
+          echo "- extract since: $EXTRACT_SINCE" >> "$GITHUB_STEP_SUMMARY"
           awk -F '\t' '$3 == "success" { print $1 }' "$RUNNER_TEMP/fetch-results.tsv" |
             xargs -r -n 1 -P 4 bash -c '
               args=(--user "$2" --since "$1")
               if [ -n "$EXTRACT_MODEL" ]; then args+=(--model "$EXTRACT_MODEL"); fi
               python scripts/extract.py "${args[@]}"
-            ' _ "$since"
+            ' _ "$EXTRACT_SINCE"
       - name: Record account watermarks
         id: watermarks
         shell: bash
