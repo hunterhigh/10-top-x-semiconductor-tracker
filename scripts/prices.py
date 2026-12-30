@@ -66,6 +66,7 @@ from storage_layout import (
     file_sha256,
     index_stock_rows,
     price_cache_path,
+    price_content,
     stock_document_path,
     write_price_cache_index,
 )
@@ -239,7 +240,8 @@ def provider_state(previous, provider, provider_symbol, status, reason=None, *,
     """Build durable per-provider attempt metadata without ticker-specific rules."""
     previous = previous if isinstance(previous, dict) else {}
     attempts = int(previous.get("attempts") or 0)
-    if status != "supported":
+    # An unresolved identity has no provider to retry.
+    if provider is not None and status != "supported":
         attempts += 1
     checked = checked_at or datetime.now(timezone.utc).isoformat()
     next_retry_at = None
@@ -492,7 +494,9 @@ def save_cache(price_symbol, currency, price_unit, series, history_52w=None, sou
         payload["price_history_52w"] = history_52w
     if source_state:
         payload["price_source_state"] = source_state
-    save_json(cache_path(price_symbol), payload)
+    path = cache_path(price_symbol)
+    if price_content(load_json(path, {}) or {}) != price_content(payload):
+        save_json(path, payload)
 
 
 # --------------------------------------------------------------------------- fetch one ticker
@@ -782,6 +786,11 @@ def provider_test(args):
     log("\nReminder: LSE may report in pence (GBp). RPI should be ~hundreds; if single digits, prices are in GBP and need x100.")
 
 
+def check_key(doc):
+    # Unverified instruments may have no quote symbol. Keep their rotation independent.
+    return doc.get("price_symbol") or queue_key(doc)
+
+
 def us_price_summary(documents, asof):
     latest = []
     total = 0
@@ -842,6 +851,8 @@ def main():
     else:
         scope = [r for r in rows if in_scope(r, args.min_mentions, asof_date)]
 
+    state_path = DATA_DIR / "price_check_state.json"
+    checks = load_json(state_path, {})
     docs_by_ticker = {}
     history_tickers = set()
     history_scope_summary = None
@@ -863,10 +874,13 @@ def main():
     if not args.ticker and not args.annotate_existing and args.maintenance_limit > 0:
         report_rows = [row for row in scope if row["ticker"] in history_tickers]
         maintenance_rows = [row for row in scope if row["ticker"] not in history_tickers]
-        maintenance_rows.sort(key=lambda row: (
-            str(docs_by_ticker.get(row["ticker"], {}).get("price_updated_at") or ""),
-            str(row["ticker"]).casefold(),
-        ))
+
+        def maintenance_order(row):
+            doc = docs_by_ticker.get(row["ticker"], {})
+            last = checks.get(check_key(doc), doc).get("price_updated_at")
+            return str(last or ""), str(row["ticker"]).casefold()
+
+        maintenance_rows.sort(key=maintenance_order)
         scope = report_rows + maintenance_rows[:args.maintenance_limit]
     scope.sort(key=lambda row: (
         0 if row["ticker"] in history_tickers else 1,
@@ -916,6 +930,7 @@ def main():
             doc, tmap, providers, call_counter, args.force, today_iso, ticker_history_start,
             retry_unsupported_us=args.retry_unsupported_us,
         )
+        previous = doc.copy()
         # write back ONLY the price fields (no baked returns; render derives those)
         doc["price_series"] = series
         doc["price_status"] = status
@@ -931,7 +946,17 @@ def main():
         doc["price_updated_at"] = datetime.now(timezone.utc).isoformat()
         if ticker_history_start:
             update_enrichment_queue(queue, doc, ticker_history_start)
-        save_json(stock_path, doc)
+        key = check_key(doc)
+        prior = checks.get(key, {})
+        checks[key] = {
+            "price_updated_at": doc["price_updated_at"],
+            "checked_at": (source or {}).get("checked_at") or prior.get("checked_at"),
+            "attempted_at": (history or {}).get("attempted_at") if ticker_history_start else (
+                prior.get("attempted_at") or (history or {}).get("attempted_at")
+            ),
+        }
+        if price_content(previous) != price_content(doc):
+            save_json(stock_path, doc)
 
         counts[status] = counts.get(status, 0) + 1
         source_status = (source or {}).get("status", "unknown")
@@ -951,7 +976,9 @@ def main():
             r["price_status"] = d.get("price_status", "pending")
             if d.get("price_history_52w"):
                 r["price_history_52w_status"] = d["price_history_52w"].get("status", "pending")
-    index["meta"]["prices_updated_at"] = datetime.now(timezone.utc).isoformat()
+    index["generated_at"] = datetime.now(timezone.utc).isoformat()
+    index["meta"]["prices_updated_at"] = index["generated_at"]
+    save_json(state_path, checks)
     save_json(INDEX_PATH, index)
     price_index = write_price_cache_index(CACHE_DIR)
     manifest = load_json(MANIFEST_PATH, default={}) or {}

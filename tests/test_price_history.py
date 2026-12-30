@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "skill" / "scripts"))
 
 import prices  # noqa: E402
+from storage_layout import make_stock_index, stock_document_relative  # noqa: E402
 from dashboard_payload import price_change_52_weeks  # noqa: E402
 
 
@@ -57,6 +58,50 @@ def stock_doc():
 
 
 class PriceHistoryTests(unittest.TestCase):
+    def test_checks_rotate_without_rewriting_prices_and_persist_new_closes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            db = root / "db"
+            state = root / "price_check_state.json"
+            docs = {}
+            rows = []
+            for symbol, updated in (("ABC", "2026-07-19"), ("XYZ", "2026-07-18")):
+                ident = "US:" + symbol
+                doc = dict(stock_doc(), ticker=symbol, price_symbol=symbol, total_mentions=60,
+                           instrument={"instrument_id": ident}, price_updated_at=updated)
+                rows.append(doc)
+                docs[symbol] = db / stock_document_relative(ident)
+                prices.save_json(docs[symbol], doc)
+            prices.save_json(db / "index.json", make_stock_index(rows, generated_at="2026-07-19"))
+            prices.save_json(db / "manifest.json", {"schema_version": 2, "storage_layout": "hash-sharded-v1"})
+            provider = FakeProvider([{"date": "2026-07-19", "close": 60.0}])
+            with (patch.multiple(prices, DATA_DIR=root, DB_DIR=db, INDEX_PATH=db / "index.json",
+                                 MANIFEST_PATH=db / "manifest.json", QUEUE_PATH=root / "queue.json",
+                                 CACHE_DIR=root / "cache", TMAP_PATH=root / "map.json"),
+                  patch.object(prices, "build_providers", return_value=({"akshare_us": provider}, {"n": 0})),
+                  patch.object(sys, "argv", ["prices.py", "--asof", "2026-07-20", "--maintenance-limit", "1"])):
+                prices.main()
+                self.assertEqual(set(prices.load_json(state)), {"XYZ"})
+                prices.main()
+                self.assertEqual(set(prices.load_json(state)), {"XYZ", "ABC"})
+                cache = prices.cache_path("XYZ")
+                paths = (docs["XYZ"], cache)
+                before = [p.read_bytes() for p in paths]
+                times = prices.load_json(state)["XYZ"]
+                generated = prices.load_json(db / "manifest.json")["generated_at"]
+                with patch.object(prices, "save_json", wraps=prices.save_json) as save:
+                    prices.main()
+                    self.assertTrue(all(call.args[0] not in paths for call in save.call_args_list))
+                self.assertEqual([p.read_bytes() for p in paths], before)
+                latest = prices.load_json(state)["XYZ"]
+                self.assertGreater(latest["price_updated_at"], times["price_updated_at"])
+                self.assertGreater(latest["checked_at"], times["checked_at"])
+                self.assertGreater(prices.load_json(db / "manifest.json")["generated_at"], generated)
+                provider.rows.append({"date": "2026-07-20", "close": 65.0})
+                prices.main()
+                self.assertEqual(prices.load_json(docs["ABC"])["price_series"][-1]["close"], 65.0)
+                self.assertEqual(prices.load_cache("ABC")["series"][-1]["close"], 65.0)
+
     def test_short_cache_is_extended_backwards_and_forwards_in_one_call(self):
         with tempfile.TemporaryDirectory() as td, patch.object(prices, "CACHE_DIR", Path(td)):
             prices.save_cache("ABC", "USD", "USD", [

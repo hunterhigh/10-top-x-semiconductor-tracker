@@ -56,7 +56,7 @@ def verify_profile_id(username, expected_id, *, base=MIRRORS[0]):
 def parse_stats(item):
     """Read only visible counts. Missing counts remain unknown."""
     fields = {'comment': 'reply_count', 'retweet': 'retweet_count',
-              'quote': 'quote_count', 'heart': 'like_count', 'views': 'view_count'}
+              'heart': 'like_count', 'views': 'view_count'}
     result = dict.fromkeys(fields.values())
     for stat in item.select('.tweet-stats .tweet-stat'):
         icon = stat.select_one('span[class^="icon-"]')
@@ -184,7 +184,7 @@ def parse_page(html, username, *, cutoff=None):
                        'created_at': created.strftime('%a %b %d %H:%M:%S %z %Y'), 'text': text,
                        'author_username': username, 'is_reply': bool(parent_name),
                        'in_reply_to_username': parent_name, 'in_reply_to_id': parent_id,
-                       'lang': None, **stats, 'bookmark_count': None,
+                       'lang': None, **stats,
                        'conversation_id': None, 'is_retweet': False, 'is_quote': bool(item.select_one('.quote')),
                        'quoted_tweet_id': quoted[2] if quoted else None, 'retweeted_tweet_id': None, 'entities': None,
                        'cashtags': list(dict.fromkeys(tag.upper() for tag in re.findall(r'(?<![A-Za-z0-9_])\$([A-Za-z][A-Za-z0-9.-]{0,14})', text)))}

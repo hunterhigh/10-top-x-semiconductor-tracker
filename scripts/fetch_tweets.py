@@ -117,18 +117,27 @@ def _newest_tweet_id(*values):
     return candidates[0]
 
 
-def merge_tweet(previous, observed):
+def merge_tweet(previous, observed, *, observed_at=None):
     """Preserve known metadata and full text when a web observation is partial."""
     merged = dict(previous)
-    metrics = {"like_count", "retweet_count", "reply_count", "quote_count", "view_count", "bookmark_count"}
+    metrics = {"like_count", "retweet_count", "reply_count", "view_count"}
+    observed_at = observed_at or datetime.now(timezone.utc)
+    created = _parse_raw_timestamp(previous.get("created_at") or observed.get("created_at"))
+    finalize = (not previous.get("metrics_captured_at") and created is not None
+                and observed_at - created >= timedelta(hours=24)
+                and any(observed.get(key) is not None for key in metrics))
+    if finalize:
+        merged["metrics_captured_at"] = observed_at.isoformat()
     for key, value in observed.items():
+        if key in metrics and not finalize:
+            continue
         if value is None or value == "" or value == [] or value == {}:
             continue
         if key == "text" and len(str(value)) < len(str(previous.get(key) or "")):
             continue
         if key in {"is_quote", "is_retweet"} and previous.get(key) is True and value is False:
             continue
-        if key not in metrics and key in {"conversation_id", "in_reply_to_id", "quoted_tweet_id", "lang"} and previous.get(key) and not value:
+        if key in {"conversation_id", "in_reply_to_id", "quoted_tweet_id", "lang"} and previous.get(key) and not value:
             continue
         merged[key] = value
     return merged

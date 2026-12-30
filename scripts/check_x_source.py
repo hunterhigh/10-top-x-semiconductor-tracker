@@ -12,7 +12,7 @@ def validate_records(username, rows, cutoff, now):
     """Check the live result against the raw tweet contract before reporting success."""
     required = {"tweet_id", "kind", "url", "created_at", "text", "author_username", "is_reply",
                 "in_reply_to_username", "in_reply_to_id", "lang", "like_count", "retweet_count",
-                "reply_count", "quote_count", "view_count", "bookmark_count", "conversation_id",
+                "reply_count", "view_count", "conversation_id",
                 "is_retweet", "is_quote", "quoted_tweet_id", "retweeted_tweet_id", "entities", "cashtags"}
     errors, seen = [], set()
     for row in rows:

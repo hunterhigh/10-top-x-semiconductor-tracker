@@ -86,7 +86,7 @@ class SessionCollectorContractTests(unittest.TestCase):
         }, "tester", is_reply_tab=False)
         required = {
             "tweet_id", "kind", "url", "created_at", "text", "lang", "like_count",
-            "retweet_count", "reply_count", "quote_count", "view_count", "bookmark_count",
+            "retweet_count", "reply_count", "view_count",
             "conversation_id", "is_reply", "in_reply_to_id", "in_reply_to_username",
             "author_username", "is_retweet", "is_quote", "quoted_tweet_id",
             "retweeted_tweet_id", "entities", "cashtags",
@@ -192,6 +192,21 @@ class FetchIntegrationTests(unittest.TestCase):
         self.assertEqual(len(rows), 11)
         self.assertEqual(len({row["id"] for row in rows}), 11)
         self.assertEqual(len({row["username"].casefold() for row in rows}), 11)
+
+    def test_engagement_is_finalized_once_at_24_hours_without_dropping_legacy_fields(self):
+        initial = {"created_at": "Fri Jul 24 04:00:00 +0000 2026", "like_count": 2,
+                   "retweet_count": 3, "reply_count": 4, "view_count": 5,
+                   "quote_count": 6, "bookmark_count": 7}
+        observed = {"like_count": 0, "retweet_count": 5, "reply_count": 8, "view_count": 13}
+        early = datetime(2026, 7, 25, 3, 59, 59, tzinfo=timezone.utc)
+        self.assertEqual(FETCH.merge_tweet(initial, observed, observed_at=early), initial)
+        eligible = datetime(2026, 7, 25, 4, tzinfo=timezone.utc)
+        empty = FETCH.merge_tweet(initial, {"like_count": None}, observed_at=eligible)
+        self.assertEqual(empty, initial)
+        captured = FETCH.merge_tweet(initial, observed, observed_at=eligible)
+        self.assertEqual(captured, {**initial, **observed, "metrics_captured_at": eligible.isoformat()})
+        later = FETCH.merge_tweet(captured, {"like_count": 88, "text": "full body"})
+        self.assertEqual(later, {**captured, "text": "full body"})
 
     def test_duplicate_collection_is_idempotent_and_keeps_newest_watermark(self):
         directory = self.data / "bloggers" / "stable"

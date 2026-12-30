@@ -34,7 +34,7 @@ class CorrectnessTests(unittest.TestCase):
         new = dict(text='complete', lang=None, conversation_id=None, in_reply_to_id=None,
                    is_quote=False, quoted_tweet_id=None, like_count=0)
         merged = fetch_tweets.merge_tweet(old, new)
-        self.assertEqual(merged, dict(old, like_count=0))
+        self.assertEqual(merged, old)
 
     def test_browser_scenarios(self):
         from playwright.sync_api import sync_playwright

@@ -34,6 +34,18 @@ def _load_json(path: Path) -> dict[str, Any]:
     return value
 
 
+def price_content(doc: dict[str, Any]) -> dict[str, Any]:
+    """Compare stock and cache content without the times of redundant checks."""
+    content = doc.copy()
+    content.pop("price_updated_at", None)
+    content.pop("last_updated", None)
+    for key, timestamp in (("price_source_state", "checked_at"), ("price_history_52w", "attempted_at")):
+        if isinstance(doc.get(key), dict):
+            content[key] = doc[key].copy()
+            content[key].pop(timestamp, None)
+    return content
+
+
 def file_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:

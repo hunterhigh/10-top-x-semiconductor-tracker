@@ -81,6 +81,7 @@ from storage_layout import (
     file_sha256,
     index_rows_by_ticker,
     make_stock_index,
+    price_content,
     safe_resolve,
     shard_stats,
     stock_document_path,
@@ -405,6 +406,7 @@ def main():
             stock_document_path(DB_DIR, previous_row, version=storage_version, must_exist=True)
             if previous_row else None
         )
+        prev = None
         prev_prices, prev_price_status = [], "pending"
         prev_price_meta = {}
         if existing_file and existing_file.exists():
@@ -415,7 +417,7 @@ def main():
                 prev_price_meta = {
                     key: prev[key]
                     for key in ("price_unit", "price_updated_at", "price_reason", "price_history_52w", "price_source_state")
-                    if prev.get(key) is not None
+                    if key in prev
                 }
             except (json.JSONDecodeError, KeyError):
                 pass
@@ -445,7 +447,8 @@ def main():
         }
         document_relative = stock_document_relative(instrument["instrument_id"])
         document_path = safe_resolve(DB_DIR, document_relative)
-        save_json(document_path, stock_doc)
+        if existing_file != document_path or prev is None or price_content(prev) != price_content(stock_doc):
+            save_json(document_path, stock_doc)
 
         # Profile metrics are factual summaries of this tracker\'s collected
         # sample, not a claim about the source account\'s quality or performance.
