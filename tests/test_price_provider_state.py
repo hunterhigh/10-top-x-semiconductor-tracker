@@ -1,4 +1,7 @@
+import io
+import json
 import sys
+from contextlib import redirect_stdout
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -107,6 +110,91 @@ class PriceProviderStateTests(unittest.TestCase):
         provider = prices.EODHDProvider("test-key", counter)
         provider._requests = FakeRequests(FakeResponse(rows))
         return provider, counter
+
+    def fetch_eodhd(self, provider):
+        doc = {"ticker": "ABC", "price_symbol": "ABC.KS", "currency": "KRW",
+               "exchange": "KO", "ticker_mapped": True}
+        cache = {"series": [{"date": "2026-11-13", "close": 90.0}]}
+        output = io.StringIO()
+        with patch.object(prices, "load_cache", return_value=cache), patch.object(prices.time, "sleep"), \
+                redirect_stdout(output):
+            series, status, _, reason, history, source = prices.fetch_one(
+                doc, {}, {"eodhd": provider}, provider._calls, False, "2026-12-29", "2025-12-30",
+            )
+        self.assertEqual(series, cache["series"])
+        self.assertEqual(status, "partial")
+        doc.update(price_reason=reason, price_history_52w=history, price_source_state=source)
+        queue = {}
+        prices.update_enrichment_queue(queue, doc, "2025-12-30")
+        text = output.getvalue() + json.dumps([doc, queue])
+        self.assertFalse(any(value in text for value in ("api_token=", "https://", provider._key)))
+        return source
+
+    def test_eodhd_failure_never_copies_authenticated_url_to_logs_or_data(self):
+        url = "https://example.invalid/fixture?api_token=" + "synthetic-secret"
+        for failure in (TimeoutError(url), FakeResponse({"message": url}),
+                        FakeResponse([{"date": "2026-12-28", "close": url}]),
+                        FakeResponse([], 500), FakeResponse([], 503), Mock(status_code=200, json=Mock(side_effect=ValueError(url)))):
+            provider = prices.EODHDProvider("synthetic-secret", {"n": 0})
+            provider._requests = Mock(get=Mock(side_effect=[failure] * prices.RETRY))
+            source = self.fetch_eodhd(provider)
+            self.assertEqual(source["status"], "retryable_error")
+            self.assertEqual(provider._calls["n"], prices.RETRY)
+            self.assertEqual(datetime.fromisoformat(source["next_retry_at"]) -
+                             datetime.fromisoformat(source["checked_at"]), timedelta(hours=3))
+
+    def test_eodhd_search_error_does_not_expose_url_or_change_cooldown(self):
+        provider = prices.EODHDProvider("synthetic-secret", {"n": 0})
+        failure = TimeoutError("https://example.invalid/fixture?api_token=" + provider._key)
+        provider._requests = Mock(get=Mock(side_effect=[FakeResponse([], 404), failure]))
+        source = self.fetch_eodhd(provider)
+        self.assertEqual(source["status"], "unsupported")
+        self.assertEqual(source["http_status"], 404)
+        self.assertEqual(provider._calls["n"], 2)
+        self.assertEqual(datetime.fromisoformat(source["next_retry_at"]) -
+                         datetime.fromisoformat(source["checked_at"]), timedelta(days=30))
+
+    def test_eodhd_authentication_and_quota_keep_distinct_outcomes(self):
+        for code in (401, 403, 402, 429):
+            provider, calls = self.provider([])
+            provider._requests = FakeRequests(FakeResponse([], code))
+            if code in (401, 403):
+                for _ in range(2):
+                    state = self.fetch_eodhd(provider)
+                    self.assertEqual(state["status"], "retryable_error")
+                    self.assertEqual(state["http_status"], code)
+            else:
+                self.assertEqual(self.fetch_eodhd(provider)["status"], "deferred")
+            self.assertEqual(calls["n"], 1)
+
+    def test_eodhd_authentication_on_lookup_or_resolved_symbol_stops_provider(self):
+        found = FakeResponse([{"Code": "ABC", "Exchange": "KO", "Currency": "KRW"}])
+        for code, replies in [(401, [FakeResponse([], 404), FakeResponse([], 401)]),
+                              (403, [FakeResponse([], 404), found, FakeResponse([], 403)])]:
+            provider, calls = self.provider([])
+            get = Mock(side_effect=replies)
+            provider._requests = Mock(get=get)
+            for _ in range(2):
+                state = self.fetch_eodhd(provider)
+                self.assertEqual(state["status"], "retryable_error")
+                self.assertEqual(state["http_status"], code)
+            self.assertEqual(get.call_count, len(replies))
+            self.assertEqual(calls["n"], len(replies))
+
+    def test_eodhd_rejection_keeps_published_closes_when_cache_is_missing(self):
+        old = [{"date": "2025-12-30", "close": 90.0}]
+        doc = {"ticker": "ABC", "price_symbol": "ABC.KS", "currency": "KRW",
+               "exchange": "KO", "ticker_mapped": True, "price_series": old}
+        provider, calls = self.provider([])
+        provider._requests = FakeRequests(FakeResponse([], 401))
+        with patch.object(prices, "load_cache", return_value=None), patch.object(prices, "save_cache") as save:
+            for force in (False, True):
+                series, status, _, _, history, source = prices.fetch_one(
+                    doc, {}, {"eodhd": provider}, calls, force, "2026-12-29", "2025-12-30")
+                self.assertEqual((series, status, history["status"]), (old, "partial", "ok"))
+                self.assertEqual(source["status"], "retryable_error")
+            save.assert_not_called()
+            self.assertEqual(calls["n"], 1)
 
     def test_search_auto_selects_only_one_exact_code_and_currency(self):
         provider, counter = self.provider([

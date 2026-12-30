@@ -1,6 +1,6 @@
 {
   "ticker": "GME",
-  "cashtag": "$GME",
+  "cashtag": "GME",
   "instrument": {
     "instrument_id": "US:GME",
     "display_code": "GME",
@@ -24,12 +24,12 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2025-07-03",
-  "last_mention": "2026-12-25",
-  "total_mentions": 37,
+  "last_mention": "2026-12-29",
+  "total_mentions": 38,
   "total_mentions_by_blogger": {
     "aleabitoreddit": 16,
     "unusual_whales": 9,
-    "StockMKTNewz": 8,
+    "StockMKTNewz": 9,
     "michaelsikand": 2,
     "DJTRadar": 1,
     "ren_stocks": 1
@@ -37,7 +37,7 @@
   "total_mentions_by_signal_type": {
     "opinion": 19,
     "flow": 9,
-    "news": 8,
+    "news": 9,
     "disclosure": 1
   },
   "mentions": [
@@ -910,6 +910,29 @@
         "likes": 1161,
         "reposts": 131,
         "replies": 40
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2137896149457494250",
+      "blogger_id": "StockMKTNewz",
+      "date": "2026-12-29",
+      "created_at": "2026-12-29T07:58:56-05:00",
+      "stance": "neutral",
+      "mention_type": "comparison",
+      "reasons": [],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "GME",
+      "text": "Hopefully it ends better than GME did",
+      "url": "https://x.com/StockMKTNewz/status/2137896149457494250",
+      "kind": "reply",
+      "engagement": {
+        "views": 1650,
+        "likes": 8,
+        "reposts": null,
+        "replies": 1
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
@@ -2291,18 +2314,141 @@
     {
       "date": "2026-11-12",
       "close": 25.62
+    },
+    {
+      "date": "2026-11-13",
+      "close": 25.85
+    },
+    {
+      "date": "2026-11-16",
+      "close": 25.6
+    },
+    {
+      "date": "2026-11-17",
+      "close": 25.36
+    },
+    {
+      "date": "2026-11-18",
+      "close": 26.53
+    },
+    {
+      "date": "2026-11-19",
+      "close": 26.93
+    },
+    {
+      "date": "2026-11-20",
+      "close": 26.66
+    },
+    {
+      "date": "2026-11-23",
+      "close": 27.3
+    },
+    {
+      "date": "2026-11-24",
+      "close": 27.48
+    },
+    {
+      "date": "2026-11-25",
+      "close": 26.97
+    },
+    {
+      "date": "2026-11-27",
+      "close": 26.34
+    },
+    {
+      "date": "2026-11-30",
+      "close": 25.57
+    },
+    {
+      "date": "2026-12-01",
+      "close": 25.61
+    },
+    {
+      "date": "2026-12-02",
+      "close": 25.69
+    },
+    {
+      "date": "2026-12-03",
+      "close": 25.43
+    },
+    {
+      "date": "2026-12-04",
+      "close": 25.2
+    },
+    {
+      "date": "2026-12-07",
+      "close": 25.7
+    },
+    {
+      "date": "2026-12-08",
+      "close": 25.41
+    },
+    {
+      "date": "2026-12-09",
+      "close": 25.33
+    },
+    {
+      "date": "2026-12-10",
+      "close": 25.23
+    },
+    {
+      "date": "2026-12-11",
+      "close": 20.8
+    },
+    {
+      "date": "2026-12-14",
+      "close": 20.17
+    },
+    {
+      "date": "2026-12-15",
+      "close": 20.64
+    },
+    {
+      "date": "2026-12-16",
+      "close": 20.85
+    },
+    {
+      "date": "2026-12-17",
+      "close": 21.23
+    },
+    {
+      "date": "2026-12-18",
+      "close": 21.43
+    },
+    {
+      "date": "2026-12-21",
+      "close": 20.32
+    },
+    {
+      "date": "2026-12-22",
+      "close": 20.54
+    },
+    {
+      "date": "2026-12-23",
+      "close": 21.4
+    },
+    {
+      "date": "2026-12-24",
+      "close": 22.22
+    },
+    {
+      "date": "2026-12-28",
+      "close": 21.5
+    },
+    {
+      "date": "2026-12-29",
+      "close": 21.11
     }
   ],
-  "price_status": "partial",
+  "price_status": "ok",
   "price_unit": "USD",
-  "price_updated_at": "2026-12-28T15:09:38.229557+00:00",
-  "price_reason": "stale_series_latest_close=2026-11-12",
+  "price_updated_at": "2026-12-30T04:08:54.281125+00:00",
   "price_source_state": {
     "provider": "akshare_us",
     "provider_symbol": "GME",
     "status": "supported",
     "reason": null,
-    "checked_at": "2026-12-28T15:09:38.172600+00:00",
+    "checked_at": "2026-12-30T04:08:53.502496+00:00",
     "attempts": 0,
     "next_retry_at": null,
     "http_status": null

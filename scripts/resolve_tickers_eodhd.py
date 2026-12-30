@@ -102,21 +102,42 @@ def select_verified_us_equity(symbol, company_hint, results):
     return matches[0], None
 
 
+def safe_provider_error(exc):
+    """Report only exception class and HTTP status, never the request URL."""
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    kind = type(exc).__name__
+    return f"provider_error:{kind}:HTTP {status}" if isinstance(status, int) else f"provider_error:{kind}"
+
+
+def auth_status_path():
+    """Share only the HTTP status within the current Actions job, including backfills."""
+    temp = os.environ.get("RUNNER_TEMP")
+    if not temp:
+        return None
+    run = os.environ.get("GITHUB_RUN_ID", "local")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
+    return Path(temp) / f"eodhd-auth-status-{run}-{attempt}"
+
+
 class EodhdSearchClient:
     def __init__(self, api_token, request_get=requests.get):
         if not api_token:
             raise ValueError("EODHD_API_KEY is not set")
         self.api_token = api_token
         self.request_get = request_get
+        self.auth_status = None
 
     def search(self, symbol):
+        if self.auth_status:
+            raise RuntimeError("EODHD authentication rejected")
         response = self.request_get(
             SEARCH_URL.format(query=symbol),
             params={"api_token": self.api_token, "fmt": "json", "type": "stock", "limit": 10},
             timeout=30,
         )
-        if response.status_code == 401:
-            raise RuntimeError("EODHD Search API rejected EODHD_API_KEY")
+        if response.status_code in (401, 403):
+            self.auth_status = response.status_code
+            raise requests.HTTPError("EODHD authentication rejected", response=response)
         if response.status_code == 429:
             raise RuntimeError("EODHD Search API rate limited the request")
         response.raise_for_status()
@@ -162,7 +183,7 @@ def resolve(review, ticker_map, client, limit=0):
             results = client.search(symbol)
             match, reason = select_verified_us_equity(symbol, hint, results)
         except Exception as exc:
-            match, reason = None, f"provider_error:{type(exc).__name__}:{exc}"
+            match, reason = None, safe_provider_error(exc)
         if match:
             resolved[symbol] = registry_entry(symbol, match)
         audit_rows.append({
@@ -188,7 +209,11 @@ def main():
 
     review = load_json(REVIEW_PATH, {})
     ticker_map = load_json(TMAP_PATH, {})
-    resolved, rows = resolve(review, ticker_map, EodhdSearchClient(api_token), args.limit)
+    client = EodhdSearchClient(api_token)
+    resolved, rows = resolve(review, ticker_map, client, args.limit)
+    marker = auth_status_path()
+    if client.auth_status and marker:
+        marker.write_text(str(client.auth_status), encoding="ascii")
     audit = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "applied": bool(args.apply),
