@@ -162,7 +162,12 @@ def resolve(review, ticker_map, client, limit=0):
             results = client.search(symbol)
             match, reason = select_verified_us_equity(symbol, hint, results)
         except Exception as exc:
-            match, reason = None, f"provider_error:{type(exc).__name__}:{exc}"
+            # HTTP exceptions include the authenticated URL in their text.
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            reason = f"provider_error:{type(exc).__name__}"
+            if isinstance(status, int):
+                reason += f":HTTP {status}"
+            match = None
         if match:
             resolved[symbol] = registry_entry(symbol, match)
         audit_rows.append({

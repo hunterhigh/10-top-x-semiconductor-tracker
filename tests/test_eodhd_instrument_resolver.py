@@ -3,11 +3,12 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from resolve_tickers_eodhd import company_names_match, resolve, select_verified_us_equity  # noqa: E402
+from resolve_tickers_eodhd import EodhdSearchClient, company_names_match, resolve, select_verified_us_equity  # noqa: E402
 
 
 AAPL = {
@@ -25,6 +26,17 @@ class FakeClient:
 
 
 class EodhdResolverTests(unittest.TestCase):
+    def test_search_audit_does_not_store_authenticated_request_errors(self):
+        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple"}]}
+        token = "synthetic-secret"
+        failure = TimeoutError("https://example.invalid/fixture?api_token=" + token)
+        client = EodhdSearchClient(token, request_get=Mock(side_effect=failure))
+        resolved, audit = resolve(review, {}, client)
+        self.assertEqual(resolved, {})
+        self.assertEqual(audit[0]["status"], "needs_review")
+        self.assertFalse(any(value in str(audit) for value in (token, "api_token=", "https://")))
+        self.assertEqual(audit[0]["reason"], "provider_error:TimeoutError")
+
     def test_exact_primary_us_equity_is_verified(self):
         match, reason = select_verified_us_equity("AAPL", "Apple", [AAPL])
         self.assertEqual(match, AAPL)

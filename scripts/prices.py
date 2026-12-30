@@ -407,32 +407,48 @@ class EODHDProvider:
         self._key = api_key
         self._calls = call_counter   # dict {"n": int} shared across symbols this run
 
-    def fetch_daily(self, price_symbol, start, end):
+    def _request_rows(self, url, params, *, daily_symbol=None):
         if self._calls["n"] >= EODHD_DAILY_CALL_BUDGET:
             raise ProviderDeferred(f"EODHD daily call budget ({EODHD_DAILY_CALL_BUDGET}) exhausted")
+        self._calls["n"] += 1
+        # Request errors can include the authenticated URL. Do not propagate
+        # exception text, response bodies or the original traceback.
+        try:
+            resp = self._requests.get(url, params=params, timeout=30)
+        except Exception as exc:
+            raise ProviderError(f"EODHD request failed: {type(exc).__name__}") from None
+        status = resp.status_code
+        if status in {401, 403}:
+            raise ProviderAuthError(f"EODHD {status} (authentication rejected)")
+        if status in {402, 429}:
+            reason = "account quota or subscription limit" if status == 402 else "rate limited"
+            raise ProviderDeferred(f"EODHD {status} ({reason})")
+        if status == 404 and daily_symbol is not None:
+            raise ProviderSymbolNotFound(f"EODHD 404 (symbol not found: {daily_symbol})")
+        if status >= 400:
+            raise ProviderError(f"EODHD HTTP {status}")
+        try:
+            data = resp.json()
+        except Exception as exc:
+            raise ProviderError(f"EODHD invalid JSON: {type(exc).__name__}") from None
+        if not isinstance(data, list):
+            raise ProviderError("EODHD unexpected payload")
+        return data
+
+    def fetch_daily(self, price_symbol, start, end):
         sym = to_eodhd_symbol(price_symbol)
         url = f"https://eodhd.com/api/eod/{sym}"
         params = {"api_token": self._key, "fmt": "json", "from": start, "to": end, "period": "d"}
-        self._calls["n"] += 1
-        resp = self._requests.get(url, params=params, timeout=30)
-        if resp.status_code in {401, 403}:
-            raise ProviderAuthError("EODHD 401 (bad/expired api_token)")
-        if resp.status_code == 402:
-            raise ProviderDeferred("EODHD 402 (account quota or subscription limit)")
-        if resp.status_code == 404:
-            raise ProviderSymbolNotFound(f"EODHD 404 (symbol not found: {sym})")
-        if resp.status_code == 429:
-            raise ProviderDeferred("EODHD 429 (rate limited)")
-        resp.raise_for_status()
-        data = resp.json()
-        if not isinstance(data, list):
-            raise ProviderError(f"EODHD unexpected payload for {sym}: {str(data)[:120]}")
+        data = self._request_rows(url, params, daily_symbol=sym)
         out = []
         for row in data:
             d = str(row.get("date", ""))[:10]
             c = row.get("close")
             if d and c is not None:
-                out.append({"date": d, "close": float(c)})
+                try:
+                    out.append({"date": d, "close": float(c)})
+                except (TypeError, ValueError):
+                    raise ProviderError("EODHD invalid closing price") from None
         return out
 
     def resolve_symbol(self, price_symbol, currency=None):
@@ -442,21 +458,10 @@ class EODHDProvider:
         across exchanges. We only auto-apply an exact base-code match and, when
         present, an exact currency match; ambiguity remains queued for review.
         """
-        if self._calls["n"] >= EODHD_DAILY_CALL_BUDGET:
-            raise ProviderDeferred(f"EODHD daily call budget ({EODHD_DAILY_CALL_BUDGET}) exhausted")
         base = str(price_symbol).split(".", 1)[0]
         url = f"https://eodhd.com/api/search/{base}"
         params = {"api_token": self._key, "fmt": "json", "type": "stock"}
-        self._calls["n"] += 1
-        resp = self._requests.get(url, params=params, timeout=30)
-        if resp.status_code in {401, 403}:
-            raise ProviderAuthError("EODHD 401 (bad/expired api_token)")
-        if resp.status_code in {402, 429}:
-            raise ProviderDeferred(f"EODHD {resp.status_code} (search capacity unavailable)")
-        resp.raise_for_status()
-        data = resp.json()
-        if not isinstance(data, list):
-            raise ProviderError(f"EODHD unexpected search payload for {base}: {str(data)[:120]}")
+        data = self._request_rows(url, params)
         candidates = []
         for row in data:
             code = str(row.get("Code") or row.get("code") or "")
