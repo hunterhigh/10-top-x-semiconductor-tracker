@@ -6,6 +6,7 @@ import json, os, sys, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from raw_tweets import has_raw
 from storage_layout import (
     StorageLayoutError,
     detect_storage_layout,
@@ -378,10 +379,9 @@ missing_state = []
 for b in bloggers:
     bid = b['id']
     bdir = DATA_DIR / 'bloggers' / bid
-    raw_p = bdir / 'raw_tweets.json'
     ext_p = bdir / 'extracted.json'
     n_mentions = mentions_by_blogger.get(bid, 0)
-    raw_ok = raw_p.exists()
+    raw_ok = has_raw(bdir)
     ext_ok = ext_p.exists()
     status = "ok" if (raw_ok and ext_ok) else "MISSING FILES"
     print(f"  @{bid:<16} raw={'y' if raw_ok else 'N'} extracted={'y' if ext_ok else 'N'}  "

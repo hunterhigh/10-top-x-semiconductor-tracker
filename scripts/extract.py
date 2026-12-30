@@ -2,7 +2,7 @@
 """
 extract.py — multi-blogger tracker, P2 step 2
 
-Reads a single blogger's raw_tweets.json and uses a selectable Anthropic or
+Reads a single blogger's monthly raw tweets and uses a selectable Anthropic or
 OpenAI model to turn each tweet
 into structured, per-tweet investment signal (which tickers, their stance,
 their reasons, their conviction, mention type), with audit fields so every
@@ -20,7 +20,7 @@ tweet's stance to its actual author (vs. something they're quoting, mocking,
 or using as a comparison) and isn't a persona the model adopts.
 
 Architecture (per project plan — TWO-STEP separation):
-  fetch_tweets.py -> data/bloggers/{user}/raw_tweets.json
+  fetch_tweets.py -> data/bloggers/{user}/raw_tweets/<YYYY-MM>.json
   extract.py      -> data/bloggers/{user}/extracted.json  (THIS: per-tweet signal)
   build_db.py     -> index.json + stocks/*.json   (aggregation across all bloggers, no LLM)
 
@@ -64,6 +64,11 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+if __package__:
+    from .raw_tweets import read_raw
+else:
+    from raw_tweets import read_raw
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 DATA_DIR = SCRIPT_DIR.parent / "data"
 CONFIG_PATH = SCRIPT_DIR.parent / "config" / "bloggers.json"
@@ -90,9 +95,9 @@ def sync_extract_since(override: str, today: date | None = None) -> str:
 
 
 def blogger_paths(username: str) -> tuple[Path, Path]:
-    """Return (raw_tweets_path, extracted_path) for a given blogger username."""
+    """Return (account_directory, extracted_path) for a given blogger username."""
     d = DATA_DIR / "bloggers" / username
-    return d / "raw_tweets.json", d / "extracted.json"
+    return d, d / "extracted.json"
 
 
 def blogger_display_name(username: str) -> str:
@@ -385,13 +390,13 @@ def main():
     provider = resolve_provider(args.provider)
     model = args.model or (DEFAULT_OPENAI_MODEL if provider == "openai" else DEFAULT_ANTHROPIC_MODEL)
 
-    raw_path, out_path = blogger_paths(args.user)
+    directory, out_path = blogger_paths(args.user)
     display_name = blogger_display_name(args.user)
     system_prompt = build_system_prompt(args.user, display_name)
 
-    raw = load_json(raw_path, [])
+    raw = read_raw(directory)
     if not raw:
-        log(f"No tweets in {raw_path}. Run fetch_tweets.py --user {args.user} first.")
+        log(f"No tweets in {directory}. Run fetch_tweets.py --user {args.user} first.")
         sys.exit(1)
 
     # resume: which tweet_ids already done SUCCESSFULLY (error records are retried)

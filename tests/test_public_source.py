@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from raw_tweets import read_raw, write_raw
 import fetch_tweets
 import x_public_source
 
@@ -41,7 +42,7 @@ class PublicSourceTests(unittest.TestCase):
             ):
                 fetch_tweets.fetch('tester', True, since_date=date(2025, 1, 1), blogger_id='stable', source='public')
             self.assertEqual(urls, [base + tab for base in mirrors for tab in ('/tester', '/tester/with_replies')])
-            rows = json.loads((directory / 'raw_tweets.json').read_text())
+            rows = read_raw(directory)
             self.assertEqual([row['tweet_id'] for row in rows], ['1900000000000000002'])
 
     def test_mirror_retry_restarts_identity_timelines_and_detail_recovery(self):
@@ -53,8 +54,7 @@ class PublicSourceTests(unittest.TestCase):
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'old'}))
             (directory / 'state.json').write_text(json.dumps({'last_run_utc': '2026-12-24T12:00:00+00:00'}))
             known = {'tweet_id': '100', 'created_at': 'Thu Dec 24 13:00:00 +0000 2026'}
-            raw = directory / 'raw_tweets.json'
-            raw.write_text(json.dumps([known]))
+            write_raw(directory, [known])
             with (
                 patch.object(fetch_tweets, 'DATA_DIR', Path(temp)),
                 patch.object(x_public_source, 'MIRRORS', mirrors),
@@ -70,7 +70,7 @@ class PublicSourceTests(unittest.TestCase):
             self.assertEqual(verify.call_args_list, [call('tester', '123', base=m) for m in mirrors])
             self.assertEqual([c.kwargs['base'] for c in collect.call_args_list], list(mirrors))
             self.assertEqual(lookup.call_args_list, [call('tester', '100', base=m) for m in mirrors])
-            self.assertEqual(json.loads(raw.read_text()), [{'tweet_id': '102'}, {**known, 'text': 'recovered'}])
+            self.assertEqual(read_raw(directory), [{'tweet_id': '102'}, {**known, 'text': 'recovered'}])
             state = json.loads((directory / 'state.json').read_text())
             self.assertEqual(state['source_mirror'], mirrors[1])
             self.assertEqual(state['last_new_tweets_added'], 1)
@@ -82,8 +82,8 @@ class PublicSourceTests(unittest.TestCase):
             directory.mkdir(parents=True)
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'old'}))
             (directory / 'state.json').write_text(json.dumps({'last_run_utc': '2026-12-24T12:00:00+00:00'}))
-            (directory / 'raw_tweets.json').write_text('[]')
-            before = {p: p.read_bytes() for p in directory.iterdir()}
+            write_raw(directory, [])
+            before = {p: p.read_bytes() for p in directory.rglob("*.json")}
             with (
                 patch.object(fetch_tweets, 'DATA_DIR', Path(temp)),
                 patch.object(x_public_source, 'MIRRORS', mirrors),
@@ -97,7 +97,7 @@ class PublicSourceTests(unittest.TestCase):
                     fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
             self.assertEqual(exc.exception.code, 1)
             self.assertEqual([c.kwargs['base'] for c in collect.call_args_list], [mirrors[0], mirrors[2]])
-            self.assertEqual(before, {p: p.read_bytes() for p in directory.iterdir()})
+            self.assertEqual(before, {p: p.read_bytes() for p in directory.rglob("*.json")})
 
     def test_absent_old_overlap_is_retained_without_claiming_new_data(self):
         from datetime import datetime, timezone, timedelta
@@ -109,13 +109,13 @@ class PublicSourceTests(unittest.TestCase):
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
             (directory / 'state.json').write_text(json.dumps({'username': 'tester',
                 'last_successful_fetch_utc': (now - timedelta(hours=1)).isoformat()}))
-            (directory / 'raw_tweets.json').write_text(json.dumps([old]))
+            write_raw(directory, [old])
             with patch.object(fetch_tweets, 'DATA_DIR', Path(temp)), \
                  patch.object(x_public_source, 'collect', return_value=([], {'posts': 'cutoff', '/with_replies': 'cutoff'})), \
                  patch.object(x_public_source, 'lookup_status') as lookup:
                 fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
                 lookup.assert_not_called()
-            self.assertEqual(json.loads((directory / 'raw_tweets.json').read_text()), [old])
+            self.assertEqual(read_raw(directory), [old])
 
     def test_empty_continuation_does_not_prove_boundary(self):
         from datetime import datetime, timezone
@@ -193,13 +193,13 @@ class PublicSourceTests(unittest.TestCase):
             directory = Path(temp) / 'bloggers' / 'stable'
             directory.mkdir(parents=True)
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
-            before = {p: p.read_bytes() for p in directory.iterdir()}
+            before = {p: p.read_bytes() for p in directory.rglob("*.json")}
             with patch.object(fetch_tweets, 'DATA_DIR', Path(temp)), \
                  patch.object(x_public_source, 'collect', return_value=([], {'posts': 'end'})):
                 from datetime import date
                 with self.assertRaises(SystemExit):
                     fetch_tweets.fetch('tester', True, since_date=date(2026, 12, 1), blogger_id='stable', source='public')
-            self.assertEqual(before, {p: p.read_bytes() for p in directory.iterdir()})
+            self.assertEqual(before, {p: p.read_bytes() for p in directory.rglob("*.json")})
 
     def test_missing_known_record_cannot_advance_watermark(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -207,14 +207,13 @@ class PublicSourceTests(unittest.TestCase):
             directory.mkdir(parents=True)
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
             (directory / 'state.json').write_text(json.dumps({'username': 'tester', 'last_run_utc': '2026-12-24T12:00:00+00:00'}))
-            (directory / 'raw_tweets.json').write_text(json.dumps([{'tweet_id': '1234',
-                'created_at': 'Thu Dec 24 11:00:00 +0000 2026'}]))
-            before = {p: p.read_bytes() for p in directory.iterdir()}
+            write_raw(directory, [{'tweet_id': '1234', 'created_at': 'Thu Dec 24 11:00:00 +0000 2026'}])
+            before = {p: p.read_bytes() for p in directory.rglob("*.json")}
             with patch.object(fetch_tweets, 'DATA_DIR', Path(temp)), \
                  patch.object(x_public_source, 'collect', return_value=([], {'posts': 'end'})):
                 with self.assertRaises(SystemExit):
                     fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
-            self.assertEqual(before, {p: p.read_bytes() for p in directory.iterdir()})
+            self.assertEqual(before, {p: p.read_bytes() for p in directory.rglob("*.json")})
 
     def test_missing_authored_body_fails_closed(self):
         html = '''<div class="timeline-item"><a class="tweet-link" href="/tester/status/1900000000000000000"></a>
@@ -260,14 +259,14 @@ class PublicSourceTests(unittest.TestCase):
             directory.mkdir(parents=True)
             (directory / 'profile.json').write_text(json.dumps({'id': '123', 'user_name': 'tester'}))
             (directory / 'state.json').write_text(json.dumps({'username': 'tester', 'last_run_utc': '2026-12-01T00:00:00+00:00'}))
-            (directory / 'raw_tweets.json').write_text('[]')
-            before = {p: p.read_bytes() for p in directory.iterdir()}
+            write_raw(directory, [])
+            before = {p: p.read_bytes() for p in directory.rglob("*.json")}
             with patch.object(fetch_tweets, 'DATA_DIR', Path(temp)), \
                  patch.object(x_public_source, 'verify_profile_id', return_value=True), \
                  patch.object(x_public_source, 'collect', side_effect=ValueError('incomplete')):
                 with self.assertRaises(SystemExit):
                     fetch_tweets.fetch('tester', False, blogger_id='stable', source='public')
-            self.assertEqual(before, {p: p.read_bytes() for p in directory.iterdir()})
+            self.assertEqual(before, {p: p.read_bytes() for p in directory.rglob("*.json")})
 
     def test_identity_mismatch_never_collects_or_writes(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -1,6 +1,7 @@
 import importlib.util
 import io
 import json
+import sys
 import unittest
 from datetime import date
 from pathlib import Path
@@ -9,6 +10,9 @@ from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from raw_tweets import write_raw
+
 SPEC = importlib.util.spec_from_file_location("extract_script", ROOT / "scripts" / "extract.py")
 extract_script = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
@@ -34,14 +38,14 @@ class SyncWindowTests(unittest.TestCase):
 
     def test_manual_backfill_preserves_successes_and_retries_only_gaps(self):
         with TemporaryDirectory() as temp, patch.object(extract_script, "DATA_DIR", Path(temp)):
-            raw, extracted = extract_script.blogger_paths("test")
+            directory, extracted = extract_script.blogger_paths("test")
             tweets = [
                 {"tweet_id": str(i), "created_at": "Tue Dec 08 12:00:00 +0000 2026", "conversation_id": "1"}
                 for i in range(1, 6)
             ]
             tweets.append({"tweet_id": "6", "created_at": "Mon Dec 07 23:00:00 +0000 2026"})
             successes = {"1": {"prompt_version": "extract-v2"}, "2": {"prompt_version": "extract-v1"}}
-            extract_script.save_json(raw, tweets)
+            write_raw(directory, tweets)
             extract_script.save_json(extracted, {
                 **successes, "3": {"error": True}, "4": {"missing_from_model": True},
             })

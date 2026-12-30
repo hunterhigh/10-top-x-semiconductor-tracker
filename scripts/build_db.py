@@ -48,7 +48,7 @@ the dashboard window contract, preventing EST/EDT boundary date drift.
 Inputs:
   ../config/bloggers.json                     tracked blogger roster
   ../data/bloggers/{id}/extracted.json         per blogger, from extract.py
-  ../data/bloggers/{id}/raw_tweets.json        per blogger, from fetch_tweets.py
+  ../data/bloggers/{id}/raw_tweets/*.json        per blogger, from fetch_tweets.py
   ../data/ticker_map.json                      shared across all bloggers
 Outputs:
   ../data/db/index.json            lean manifest (one row per ticker) — NO stats
@@ -76,6 +76,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from raw_tweets import read_raw
 from storage_layout import (
     detect_storage_layout,
     file_sha256,
@@ -249,7 +250,7 @@ def load_profile_copy():
 
 
 def load_all_extracted_and_raw(bloggers):
-    """Merge every tracked blogger's extracted.json + raw_tweets.json into one
+    """Merge every tracked blogger's extracted.json + raw tweets into one
     (extracted, raw) pair. Tweet ids are globally unique across bloggers (real
     Twitter snowflake ids), so a flat merge by tweet_id is safe. Every extracted
     record already carries blogger_id (tagged by extract.py); we backfill it
@@ -260,7 +261,7 @@ def load_all_extracted_and_raw(bloggers):
         bid = b["id"]
         bdir = BLOGGERS_DIR / bid
         b_extracted = load_json(bdir / "extracted.json", {}) or {}
-        b_raw_list = load_json(bdir / "raw_tweets.json", []) or []
+        b_raw_list = read_raw(bdir)
         for tid, rec in b_extracted.items():
             rec.setdefault("blogger_id", bid)
             extracted[tid] = rec

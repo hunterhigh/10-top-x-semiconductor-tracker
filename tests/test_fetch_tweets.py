@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
+from raw_tweets import has_raw, migrate, read_raw, write_raw
+
+
 def load_module(name, filename):
     spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
     module = importlib.util.module_from_spec(spec)
@@ -148,6 +151,67 @@ class SessionCollectorContractTests(unittest.TestCase):
                 )
 
 
+class RawTweetStorageTests(unittest.TestCase):
+    def test_utc_month_boundaries_unknown_dates_and_incremental_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            account = Path(tmp)
+            self.assertFalse(has_raw(account))
+            rows = [
+                {"tweet_id": "9", "created_at": "2027-01-01T01:30:00+02:00"},
+                {"tweet_id": "10", "created_at": "Thu Dec 31 23:30:00 -0500 2026"},
+                {"tweet_id": "8", "created_at": "bad"},
+            ]
+            write_raw(account, rows)
+            store = account / "raw_tweets"
+            self.assertTrue(has_raw(account))
+            self.assertEqual([t["tweet_id"] for t in read_raw(account)], ["10", "9", "8"])
+            for name, row in zip(["2026-12", "2027-01", "unknown"], rows):
+                path = store / f"{name}.json"
+                self.assertEqual(json.loads(path.read_bytes()), [row])
+                os.utime(path, (1, 1))
+            write_raw(account, rows + [{"tweet_id": "11", "created_at": "2027-01-10T11:00:00Z"}])
+            self.assertEqual([p.name for p in store.iterdir() if p.stat().st_mtime != 1], ["2027-01.json"])
+            self.assertEqual([t["tweet_id"] for t in read_raw(account)], ["11", "10", "9", "8"])
+
+    def test_rejects_double_layout_and_duplicate_ids_across_months(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            account = Path(tmp)
+            row = {"tweet_id": "1", "created_at": "2026-12-25T00:00:00Z"}
+            write_raw(account, [row])
+            legacy = account / "raw_tweets.json"
+            legacy.write_text("[]")
+            for fn in (read_raw, has_raw):
+                with self.assertRaisesRegex(ValueError, "both raw tweet layouts"):
+                    fn(account)
+            legacy.unlink()
+            (account / "raw_tweets" / "2027-01.json").write_text(json.dumps([row]))
+            with self.assertRaisesRegex(ValueError, "Duplicate tweet_id"):
+                read_raw(account)
+
+    def test_all_accounts_verified_before_switch_and_rollback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "bloggers"
+            row = {"tweet_id": "1", "created_at": "2026-12-25T00:00:00Z", "text": "unchanged"}
+            first, last = root / "first", root / "inactive"
+            for account in (first, last):
+                account.mkdir(parents=True)
+                (account / "raw_tweets.json").write_text(json.dumps([row]))
+            (last / "raw_tweets.json").write_text(json.dumps([row, row]))
+            with self.assertRaisesRegex(ValueError, "Duplicate tweet_id"):
+                migrate(root)
+            self.assertTrue((first / "raw_tweets.json").exists())
+            self.assertFalse((first / "raw_tweets").exists())
+            (last / "raw_tweets.json").write_text(json.dumps([row]))
+            migrate(root)
+            for account in (first, last):
+                self.assertFalse((account / "raw_tweets.json").exists())
+                self.assertEqual(read_raw(account), [row])
+            migrate(root, reverse=True)
+            for account in (first, last):
+                self.assertFalse((account / "raw_tweets").exists())
+                self.assertEqual(read_raw(account), [row])
+
+
 class FetchIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -155,8 +219,7 @@ class FetchIntegrationTests(unittest.TestCase):
         profile = self.data / "bloggers" / "stable" / "profile.json"
         profile.parent.mkdir(parents=True)
         profile.write_text(json.dumps({"id": "987", "user_name": "tester"}), encoding="utf-8")
-        raw = profile.parent / "raw_tweets.json"
-        raw.write_text("[]", encoding="utf-8")
+        write_raw(profile.parent, [])
 
     def tearDown(self):
         self.temp.cleanup()
@@ -168,7 +231,7 @@ class FetchIntegrationTests(unittest.TestCase):
               patch("x_session_collector.collect_user", return_value=collected)):
             FETCH.fetch("tester", False, blogger_id="stable")
         directory = self.data / "bloggers" / "stable"
-        stored = json.loads((directory / "raw_tweets.json").read_text(encoding="utf-8"))
+        stored = read_raw(directory)
         state = json.loads((directory / "state.json").read_text(encoding="utf-8"))
         self.assertEqual(stored[0]["tweet_id"], "100")
         self.assertEqual(stored[0]["kind"], "reply")
@@ -178,7 +241,7 @@ class FetchIntegrationTests(unittest.TestCase):
 
     def test_collection_failure_leaves_raw_and_state_unchanged(self):
         directory = self.data / "bloggers" / "stable"
-        raw = directory / "raw_tweets.json"
+        raw = directory / "raw_tweets" / "unknown.json"
         before = raw.read_bytes()
         with patch.object(FETCH, "DATA_DIR", self.data), \
              patch("x_session_collector.collect_user", side_effect=SESSION.SessionCollectionError("expired")):
@@ -210,14 +273,13 @@ class FetchIntegrationTests(unittest.TestCase):
 
     def test_duplicate_collection_is_idempotent_and_keeps_newest_watermark(self):
         directory = self.data / "bloggers" / "stable"
-        raw = directory / "raw_tweets.json"
         row = {"tweet_id": "100", "created_at": "Fri Jul 24 04:00:00 +0000 2026", "text": "post"}
-        raw.write_text(json.dumps([row]), encoding="utf-8")
+        write_raw(directory, [row])
         collected = [{**row, "kind": "post", "author_username": "tester"}]
         with patch.object(FETCH, "DATA_DIR", self.data), \
              patch("x_session_collector.collect_user", return_value=collected):
             FETCH.fetch("tester", False, blogger_id="stable")
-        stored = json.loads(raw.read_text(encoding="utf-8"))
+        stored = read_raw(directory)
         state = json.loads((directory / "state.json").read_text(encoding="utf-8"))
         self.assertEqual(len(stored), 1)
         self.assertEqual(state["newest_tweet_id"], "100")

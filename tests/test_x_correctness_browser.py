@@ -8,6 +8,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import x_session_collector as collector
 import fetch_tweets
+from raw_tweets import has_raw
 from x_identity import verify_handle
 
 
@@ -126,4 +127,4 @@ class CorrectnessTests(unittest.TestCase):
                     fetch_tweets.fetch('new', False, blogger_id='stable')
                 collect.assert_not_called()
             self.assertEqual(before, {p: p.read_bytes() for p in (profile, state)})
-            self.assertFalse((directory / 'raw_tweets.json').exists())
+            self.assertFalse(has_raw(directory))

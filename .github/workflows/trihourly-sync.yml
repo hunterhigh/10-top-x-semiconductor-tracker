@@ -90,13 +90,14 @@ jobs:
           import json
           from pathlib import Path
           from scripts.roster import load_bloggers
+          from scripts.raw_tweets import read_raw
 
           required = {"tweet_id", "kind", "url", "created_at", "text", "author_username",
                       "is_reply", "in_reply_to_username"}
           for account in load_bloggers(Path("config/bloggers.json")):
               directory = Path("data/bloggers") / account["id"]
               state = json.loads((directory / "state.json").read_text(encoding="utf-8"))
-              records = json.loads((directory / "raw_tweets.json").read_text(encoding="utf-8"))
+              records = read_raw(directory)
               if state.get("source") != "x_public_mirror" or state.get("last_timelines_read") != 2:
                   raise SystemExit(f"{account['id']}: missing successful public source receipt")
               if any(not required.issubset(record) for record in records):
@@ -214,6 +215,7 @@ jobs:
           import json
           import os
           from email.utils import parsedate_to_datetime
+          from scripts.raw_tweets import read_raw
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
@@ -221,9 +223,8 @@ jobs:
           for row in (runner_temp / "fetch-results.tsv").read_text().splitlines():
               account_id, username, outcome = row.split("\t")
               account_dir = Path("data/bloggers") / account_id
-              path = account_dir / "raw_tweets.json"
               state_path = account_dir / "state.json"
-              rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+              rows = read_raw(account_dir)
               state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
               dates = []
               for tweet in rows:

@@ -11,10 +11,10 @@ import argparse
 import subprocess
 import sys
 from datetime import timedelta
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from raw_tweets import raw_timestamp, read_raw
 from roster import load_bloggers
 
 
@@ -23,13 +23,11 @@ ET = ZoneInfo("America/New_York")
 
 
 def watermark(path: Path) -> str | None:
-    if not path.exists(): return None
-    rows = json.loads(path.read_text(encoding="utf-8"))
     dates = []
-    for row in rows:
-        value = row.get("created_at") or row.get("createdAt")
-        try: dates.append(parsedate_to_datetime(value).astimezone(ET).date())
-        except Exception: pass
+    for row in read_raw(path):
+        timestamp = raw_timestamp(row.get("created_at") or row.get("createdAt"))
+        if timestamp:
+            dates.append(timestamp.astimezone(ET).date())
     return (max(dates) - timedelta(days=1)).isoformat() if dates else None
 
 
@@ -46,7 +44,7 @@ def main() -> int:
     steps: list[tuple[str, list[str]]] = []
     for blogger in bloggers:
         bid = blogger["id"]
-        since = watermark(ROOT / "data" / "bloggers" / bid / "raw_tweets.json")
+        since = watermark(ROOT / "data" / "bloggers" / bid)
         if not since: raise RuntimeError(f"No raw-data watermark for {bid}; use the explicit backfill workflow instead")
         steps += [
             (

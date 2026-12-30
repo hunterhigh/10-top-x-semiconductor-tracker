@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch posts and replies for one tracked X account using its web session.
 
-The collector writes the established per-blogger raw_tweets.json schema. Both
+The collector writes the established per-blogger raw tweet schema. Both
 posts and replies timelines must reach the saved time boundary before any local
 files are updated, so failed or incomplete reads do not advance watermarks.
 """
@@ -12,6 +12,8 @@ import sys
 from requests.exceptions import RequestException
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+
+from raw_tweets import raw_timestamp as _parse_raw_timestamp, read_raw, write_raw
 
 
 # ----------------------------------------------------------------------------- config
@@ -25,9 +27,9 @@ DATA_DIR = SCRIPT_DIR.parent / "data"
 
 
 def blogger_paths(blogger_id: str) -> tuple[Path, Path]:
-    """Return (raw_tweets_path, state_path) for a stable blogger id."""
+    """Return (account_directory, state_path) for a stable blogger id."""
     d = DATA_DIR / "bloggers" / blogger_id
-    return d / "raw_tweets.json", d / "state.json"
+    return d, d / "state.json"
 
 
 def blogger_profile_path(blogger_id: str) -> Path:
@@ -190,11 +192,11 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
     from x_session_collector import SessionCollectionError, collect_user
 
     blogger_id = blogger_id or username
-    raw_path, state_path = blogger_paths(blogger_id)
+    directory, state_path = blogger_paths(blogger_id)
     profile_path = blogger_profile_path(blogger_id)
     state = load_json(state_path, {})
     profile = load_json(profile_path, {})
-    existing = load_json(raw_path, [])
+    existing = read_raw(directory)
     if not isinstance(profile, dict) or not str(profile.get("id") or "").isdigit():
         log(f"FAILING: @{username} has no verified stable user id at {profile_path}")
         sys.exit(1)
@@ -263,7 +265,7 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
         if tid not in by_id:
             added += 1
         by_id[tid] = merge_tweet(by_id[tid], tweet) if tid in by_id else tweet
-    merged = sorted(by_id.values(), key=lambda row: str(row.get("tweet_id") or ""), reverse=True)
+    merged = list(by_id.values())
     successful_at = datetime.now(timezone.utc).isoformat()
     state.update({
         "last_run_utc": successful_at,
@@ -288,25 +290,12 @@ def fetch(username: str, backfill: bool, since_date=None, blogger_id: str | None
     profile["observed_at"] = successful_at
     if renamed:
         profile["user_name"] = username
-    save_json(raw_path, merged)
+    write_raw(directory, merged)
     save_json(profile_path, profile)
     save_json(state_path, state)
     log(f"Fetched @{username} via {source}: {len(tweets)} records seen, {added} added; total {len(merged)}")
 
 
-def _parse_raw_timestamp(value):
-    if not isinstance(value, str) or not value:
-        return None
-    try:
-        parsed = datetime.strptime(value, "%a %b %d %H:%M:%S %z %Y")
-    except ValueError:
-        try:
-            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-    if parsed.tzinfo is None:
-        return None
-    return parsed.astimezone(timezone.utc)
 def main():
     ap = argparse.ArgumentParser(description="Fetch @user posts and replies from the X web timeline")
     ap.add_argument("--source", choices=("session", "public"), default="session")

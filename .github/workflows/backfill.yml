@@ -108,6 +108,9 @@ jobs:
           for d in blogger-data-*; do
             id="${d#blogger-data-}"
             mkdir -p "$id"
+            if [ -d "$id/raw_tweets" ] && [ -d "$d/raw_tweets" ]; then
+              mv "$id/raw_tweets" "$RUNNER_TEMP/previous-$id"
+            fi
             mv "$d"/* "$id"/
             rmdir "$d"
           done
