@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
-  "generated_at": "2026-12-30T09:29:17.373880+00:00",
+  "generated_at": "2026-12-30T12:08:46.798810+00:00",
   "meta": {
     "tracked_bloggers": [
       "aleabitoreddit",
@@ -16,18 +16,18 @@
       "StockMKTNewz",
       "DJTRadar"
     ],
-    "total_tickers": 2902,
-    "total_mentions": 43459,
+    "total_tickers": 2903,
+    "total_mentions": 43460,
     "dates": "ET (US Eastern); matches render/pipeline.py",
     "note": "Data layer only; windowed aggregation is computed by payload builders.",
     "stock_shards": {
-      "files": 2902,
+      "files": 2903,
       "shards": 256,
       "max_shard_width": 20,
       "warning": false,
       "within_limit": true
     },
-    "prices_updated_at": "2026-12-30T09:30:44.486774+00:00"
+    "prices_updated_at": "2026-12-30T12:10:37.159756+00:00"
   },
   "stocks": {
     "US:NVDA": {
@@ -644,10 +644,11 @@
         "asklivermore": 1,
         "octopusycc": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AXTI",
       "hash": "d15698ef10447e538b3b6fda5a101fa5acde53df3b7d7e3a86bbff2583bdf79b",
-      "path": "stocks/d1/d15698ef10447e538b3b6fda5a101fa5acde53df3b7d7e3a86bbff2583bdf79b.json"
+      "path": "stocks/d1/d15698ef10447e538b3b6fda5a101fa5acde53df3b7d7e3a86bbff2583bdf79b.json",
+      "price_history_52w_status": "ok"
     },
     "US:IREN": {
       "ticker": "IREN",
@@ -878,10 +879,11 @@
         "unusual_whales": 1,
         "DJTRadar": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:MRVL",
       "hash": "02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e",
-      "path": "stocks/02/02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e.json"
+      "path": "stocks/02/02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e.json",
+      "price_history_52w_status": "ok"
     },
     "US:INTC": {
       "ticker": "INTC",
@@ -1607,8 +1609,7 @@
       "price_status": "ok",
       "instrument_id": "US:BE",
       "hash": "454b85ce97fee5aa52bf618ec91544d8dae0a60285c1c487a87ccec4d27d830c",
-      "path": "stocks/45/454b85ce97fee5aa52bf618ec91544d8dae0a60285c1c487a87ccec4d27d830c.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/45/454b85ce97fee5aa52bf618ec91544d8dae0a60285c1c487a87ccec4d27d830c.json"
     },
     "UNVERIFIED:SPX": {
       "ticker": "SPX",
@@ -1774,8 +1775,7 @@
       "price_status": "ok",
       "instrument_id": "US:POET",
       "hash": "cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753",
-      "path": "stocks/cf/cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/cf/cfa86c6d103d5de7055629614dfe549962007b6e01cc749aa7dfdad7f0dd7753.json"
     },
     "US:RDDT": {
       "ticker": "RDDT",
@@ -1995,8 +1995,7 @@
       "price_status": "ok",
       "instrument_id": "US:TSEM",
       "hash": "a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f",
-      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/a6/a6194ed200af49baa66eff1dfd65fe418322e38e2e57b52308753698a949751f.json"
     },
     "US:SPY": {
       "ticker": "SPY",
@@ -2300,10 +2299,11 @@
         "michaelsikand": 4,
         "asklivermore": 2
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:ARM",
       "hash": "7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c",
-      "path": "stocks/7e/7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c.json"
+      "path": "stocks/7e/7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c.json",
+      "price_history_52w_status": "ok"
     },
     "US:ALAB": {
       "ticker": "ALAB",
@@ -3150,8 +3150,7 @@
       "price_status": "ok",
       "instrument_id": "US:NOK",
       "hash": "5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c",
-      "path": "stocks/5c/5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/5c/5c7a231c3a4701aa178803b3a07193e80612e3ec3293d4284de7121c52eabe5c.json"
     },
     "US:V": {
       "ticker": "V",
@@ -3910,10 +3909,11 @@
         "ren_stocks": 2,
         "zephyr_z9": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AMAT",
       "hash": "1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd",
-      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json"
+      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json",
+      "price_history_52w_status": "ok"
     },
     "US:STX": {
       "ticker": "STX",
@@ -4122,7 +4122,8 @@
       "price_status": "unverified_symbol",
       "instrument_id": "UNVERIFIED:CCXI",
       "hash": "3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c",
-      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json"
+      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json",
+      "price_history_52w_status": "unverified_symbol"
     },
     "TSE:285A": {
       "ticker": "285A",
@@ -4583,8 +4584,7 @@
       "price_status": "ok",
       "instrument_id": "US:LRCX",
       "hash": "2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6",
-      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/2b/2b9958c8a5a65a4f671862cd688c1c2350039b861cf43b6dfe489200e182eac6.json"
     },
     "UNVERIFIED:KOSPI": {
       "ticker": "KOSPI",
@@ -4984,7 +4984,7 @@
         "michaelsikand": 2,
         "asklivermore": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CSCO",
       "hash": "b6c41dd354b0f46f94d740701812e622f9c9e0f0ff21237eb56c080e564a1217",
       "path": "stocks/b6/b6c41dd354b0f46f94d740701812e622f9c9e0f0ff21237eb56c080e564a1217.json"
@@ -5223,7 +5223,7 @@
         "KawzInvests": 2,
         "michaelsikand": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AMKR",
       "hash": "70f85fe2b51378b07958251d89d0edcefaf53d7d39ba6e53a567e37d95347cc1",
       "path": "stocks/70/70f85fe2b51378b07958251d89d0edcefaf53d7d39ba6e53a567e37d95347cc1.json"
@@ -5473,8 +5473,7 @@
       "price_status": "ok",
       "instrument_id": "US:LULU",
       "hash": "016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481",
-      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/01/016c6cb2829c8cd1f43bdfbdf996a92e8c082cdb02b0e244b67863bd29ec4481.json"
     },
     "US:MA": {
       "ticker": "MA",
@@ -5865,7 +5864,7 @@
         "aleabitoreddit": 41,
         "ren_stocks": 5
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AEVA",
       "hash": "8bc785f93b177707e0eadd9c4c2cf525fd972adb5a7242765b906aa955e1dc70",
       "path": "stocks/8b/8bc785f93b177707e0eadd9c4c2cf525fd972adb5a7242765b906aa955e1dc70.json"
@@ -8229,7 +8228,7 @@
         "ren_stocks": 1,
         "octopusycc": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:ANET",
       "hash": "d83abd76622a25a1cee924510d63dfabaea6d379af578e1698143067956d4ddd",
       "path": "stocks/d8/d83abd76622a25a1cee924510d63dfabaea6d379af578e1698143067956d4ddd.json"
@@ -9888,10 +9887,11 @@
         "DJTRadar": 1,
         "octopusycc": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:DAL",
       "hash": "65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9",
-      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json"
+      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json",
+      "price_history_52w_status": "ok"
     },
     "US:HNGE": {
       "ticker": "HNGE",
@@ -12319,7 +12319,7 @@
         "balder": 1,
         "DJTRadar": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:APO",
       "hash": "f3775dd19a3a95158025f354294850682f3d0e3292ba08935d69494d8a6597d7",
       "path": "stocks/f3/f3775dd19a3a95158025f354294850682f3d0e3292ba08935d69494d8a6597d7.json"
@@ -12964,7 +12964,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 15
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CTVA",
       "hash": "e385a9c049c5bf2852b5efc3dada977bb08e5e8bb29636b26ac25316251a58ee",
       "path": "stocks/e3/e385a9c049c5bf2852b5efc3dada977bb08e5e8bb29636b26ac25316251a58ee.json"
@@ -13789,7 +13789,7 @@
         "KawzInvests": 2,
         "michaelsikand": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CLS",
       "hash": "0ded6b72028dc80d8c9cd2feca2e9cdec36798fec6d2c69a1c7042be0bf173ae",
       "path": "stocks/0d/0ded6b72028dc80d8c9cd2feca2e9cdec36798fec6d2c69a1c7042be0bf173ae.json"
@@ -15682,7 +15682,7 @@
         "asklivermore": 1,
         "ren_stocks": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AMRX",
       "hash": "57e121de56f9e01642fdac192c7279d70bd7a044f54938b9fa12d8f744814656",
       "path": "stocks/57/57e121de56f9e01642fdac192c7279d70bd7a044f54938b9fa12d8f744814656.json"
@@ -15837,7 +15837,7 @@
         "aleabitoreddit": 1,
         "ren_stocks": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:DDOG",
       "hash": "2b620f5bcf3c5900e09a28f92d5105498466f01ec2f57f0f6c7b937d65d5654c",
       "path": "stocks/2b/2b620f5bcf3c5900e09a28f92d5105498466f01ec2f57f0f6c7b937d65d5654c.json"
@@ -17371,7 +17371,7 @@
         "StockMKTNewz": 10,
         "unusual_whales": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:USB",
       "hash": "1aeb2513c77ab9a93a6d77b3142b460d1230c775393d8b47b40c8bfcd7bcdbfa",
       "path": "stocks/1a/1aeb2513c77ab9a93a6d77b3142b460d1230c775393d8b47b40c8bfcd7bcdbfa.json"
@@ -18076,7 +18076,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 10
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:AHR",
       "hash": "9ff2a6638a9f0a1f3936a174dfad99dcc26b1cef12bfe043c835062cb3327a24",
       "path": "stocks/9f/9ff2a6638a9f0a1f3936a174dfad99dcc26b1cef12bfe043c835062cb3327a24.json"
@@ -18148,7 +18148,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 10
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:BOX",
       "hash": "ee83e6f1a73a3b15998218f3e6d5b3e644635f50099281a778cd20bbf53fb2f4",
       "path": "stocks/ee/ee83e6f1a73a3b15998218f3e6d5b3e644635f50099281a778cd20bbf53fb2f4.json"
@@ -18565,7 +18565,7 @@
         "DJTRadar": 1,
         "StockMKTNewz": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:JD",
       "hash": "d86e038ff16bf38bc72b260e7635c88493eb870796dc0a3696a76b48f1a835ac",
       "path": "stocks/d8/d86e038ff16bf38bc72b260e7635c88493eb870796dc0a3696a76b48f1a835ac.json"
@@ -19721,7 +19721,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 9
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CFG",
       "hash": "f76787fd9556db5dc53b760f7b7ca1987d7ae0eea7b84a8abfed5b1d38342b04",
       "path": "stocks/f7/f76787fd9556db5dc53b760f7b7ca1987d7ae0eea7b84a8abfed5b1d38342b04.json"
@@ -22276,7 +22276,7 @@
         "aleabitoreddit": 2,
         "michaelsikand": 2
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:SILC",
       "hash": "f91d4d3db82edc93171a18854d4939922e3a18fa2dbe055ab6ff1af14375da43",
       "path": "stocks/f9/f91d4d3db82edc93171a18854d4939922e3a18fa2dbe055ab6ff1af14375da43.json"
@@ -24331,7 +24331,7 @@
         "StockMKTNewz": 6,
         "asklivermore": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CMCSA",
       "hash": "3d89aaf3cf1364492563256d827794554eea6143f418ab626fd036205ece4764",
       "path": "stocks/3d/3d89aaf3cf1364492563256d827794554eea6143f418ab626fd036205ece4764.json"
@@ -24514,7 +24514,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 7
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:CYTK",
       "hash": "18dc326610dc1ca99820bf6283b6f2db289cc84bf265568df2830a649c5eee70",
       "path": "stocks/18/18dc326610dc1ca99820bf6283b6f2db289cc84bf265568df2830a649c5eee70.json"
@@ -28562,7 +28562,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 6
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:COLB",
       "hash": "33abd3e3771bb043d953efd7c6b0d8d481f0668b3eab8d2cec66d08b7516bbbb",
       "path": "stocks/33/33abd3e3771bb043d953efd7c6b0d8d481f0668b3eab8d2cec66d08b7516bbbb.json"
@@ -28821,7 +28821,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 6
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:FNB",
       "hash": "8ccc6b7a822ee6193d521702bbbe751a4ba36387106401398bdfe668a352fac4",
       "path": "stocks/8c/8ccc6b7a822ee6193d521702bbbe751a4ba36387106401398bdfe668a352fac4.json"
@@ -29333,7 +29333,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 6
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:PNC",
       "hash": "899ab90b399066e984a6e32ebe9f050e9dc6544f97082f351d36ef45553fa4ad",
       "path": "stocks/89/899ab90b399066e984a6e32ebe9f050e9dc6544f97082f351d36ef45553fa4ad.json"
@@ -29666,7 +29666,7 @@
         "StockMKTNewz": 5,
         "asklivermore": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:SPHR",
       "hash": "12fc75e467a8fbcd69e3e08421306ee7ce5a351745ab288ee4cc2587df5374a1",
       "path": "stocks/12/12fc75e467a8fbcd69e3e08421306ee7ce5a351745ab288ee4cc2587df5374a1.json"
@@ -29741,7 +29741,7 @@
         "StockMKTNewz": 5,
         "octopusycc": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:SYRE",
       "hash": "404affdcee000f82e8fcf24e4ba220512d6b8caf60154df43115c12a0514bed8",
       "path": "stocks/40/404affdcee000f82e8fcf24e4ba220512d6b8caf60154df43115c12a0514bed8.json"
@@ -29924,7 +29924,7 @@
         "aleabitoreddit": 2,
         "KawzInvests": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:VSAT",
       "hash": "2246b1807a369e97390c186e4a9ea3334295ffb4a53010880d7d4088d2a6baa9",
       "path": "stocks/22/2246b1807a369e97390c186e4a9ea3334295ffb4a53010880d7d4088d2a6baa9.json"
@@ -34326,7 +34326,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 5
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:KEY",
       "hash": "76d45e6d2967993ee93d6e1de439e118ea3b56b2285554e257ef56ed60a29c6a",
       "path": "stocks/76/76d45e6d2967993ee93d6e1de439e118ea3b56b2285554e257ef56ed60a29c6a.json"
@@ -34512,7 +34512,7 @@
         "StockMKTNewz": 2,
         "jukan05": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:MKSI",
       "hash": "14e2e6f235742028b82ab95e6c5a93c9af944f2b7be86881c938574efaa87845",
       "path": "stocks/14/14e2e6f235742028b82ab95e6c5a93c9af944f2b7be86881c938574efaa87845.json"
@@ -34621,7 +34621,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 5
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:ONB",
       "hash": "127b4d82140dd9e5ba9157b2a623194093e3a4acbe160d4fbd9d6d50dbd21dbb",
       "path": "stocks/12/127b4d82140dd9e5ba9157b2a623194093e3a4acbe160d4fbd9d6d50dbd21dbb.json"
@@ -35098,7 +35098,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 5
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:VIPS",
       "hash": "a28df4ef2004fef69cc5041d4209467e077ff6bb83d4d41f8278dbe730363681",
       "path": "stocks/a2/a28df4ef2004fef69cc5041d4209467e077ff6bb83d4d41f8278dbe730363681.json"
@@ -40224,7 +40224,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:HSBC",
       "hash": "26b31667b8f32228bafeb29ce8294a377f374fa26192b05ff3a8f3d8100eef5e",
       "path": "stocks/26/26b31667b8f32228bafeb29ce8294a377f374fa26192b05ff3a8f3d8100eef5e.json"
@@ -40732,7 +40732,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:PLD",
       "hash": "17e077692f734710127c4b436a7e3f50838ede3e7e1b87e342255fbbc1f01a63",
       "path": "stocks/17/17e077692f734710127c4b436a7e3f50838ede3e7e1b87e342255fbbc1f01a63.json"
@@ -40913,7 +40913,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "US:RF",
       "hash": "07c94a00abf2dc5670c4eba204c68ac9e4a5670db3610a33210493d7f8c2a411",
       "path": "stocks/07/07c94a00abf2dc5670c4eba204c68ac9e4a5670db3610a33210493d7f8c2a411.json"
@@ -98922,6 +98922,42 @@
       "hash": "d6650fe2f892cad84660446416140cbdae7140b587fd09721ad5c6ab2bb72d12",
       "path": "stocks/d6/d6650fe2f892cad84660446416140cbdae7140b587fd09721ad5c6ab2bb72d12.json"
     },
+    "UNVERIFIED:US_DEFENSE": {
+      "ticker": "US_DEFENSE",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:US_DEFENSE",
+        "display_code": "US_DEFENSE",
+        "display_name": "U.S. Defense/Military Industrial Stocks (general)",
+        "display_market": "Market unverified",
+        "aliases": [
+          "US_DEFENSE"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "美国军工股",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "U.S. Defense/Military Industrial Stocks (general)",
+      "industry": null,
+      "first_mention": "2026-12-30",
+      "last_mention": "2026-12-30",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "balder": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:US_DEFENSE",
+      "hash": "172fcc6ddbd7f23fafca2810b1de47cbe67190efafe51ba261266bedca52ccbf",
+      "path": "stocks/17/172fcc6ddbd7f23fafca2810b1de47cbe67190efafe51ba261266bedca52ccbf.json"
+    },
     "UNVERIFIED:UTES": {
       "ticker": "UTES",
       "instrument": {
@@ -114886,6 +114922,9 @@
     ],
     "$USO": [
       "UNVERIFIED:USO"
+    ],
+    "$US_DEFENSE": [
+      "UNVERIFIED:US_DEFENSE"
     ],
     "$UTES": [
       "UNVERIFIED:UTES"
@@ -131466,6 +131505,9 @@
     "U": [
       "US:U"
     ],
+    "U.S. DEFENSE/MILITARY INDUSTRIAL STOCKS (GENERAL)": [
+      "UNVERIFIED:US_DEFENSE"
+    ],
     "U.S. DOLLAR INDEX": [
       "UNVERIFIED:DXY"
     ],
@@ -137058,6 +137100,9 @@
     "UNVERIFIED:USO": [
       "UNVERIFIED:USO"
     ],
+    "UNVERIFIED:US_DEFENSE": [
+      "UNVERIFIED:US_DEFENSE"
+    ],
     "UNVERIFIED:UTES": [
       "UNVERIFIED:UTES"
     ],
@@ -140358,6 +140403,9 @@
     "USO": [
       "UNVERIFIED:USO"
     ],
+    "US_DEFENSE": [
+      "UNVERIFIED:US_DEFENSE"
+    ],
     "UTES": [
       "UNVERIFIED:UTES"
     ],
@@ -141875,6 +141923,9 @@
     ],
     "美团": [
       "UNVERIFIED:MEITUAN"
+    ],
+    "美国军工股": [
+      "UNVERIFIED:US_DEFENSE"
     ],
     "芯片": [
       "UNVERIFIED:SOX"
@@ -144591,6 +144642,7 @@
     "stocks/c5/c55657e6b038b8a3a293609ed7a80454cd727e91a40c4b573de05bc545d43daa.json",
     "stocks/59/59628634768a443b05649b4b8307586faf25695d51723f6ebb55ab9295844812.json",
     "stocks/d6/d6650fe2f892cad84660446416140cbdae7140b587fd09721ad5c6ab2bb72d12.json",
+    "stocks/17/172fcc6ddbd7f23fafca2810b1de47cbe67190efafe51ba261266bedca52ccbf.json",
     "stocks/a3/a387268aa7e96d7b08c66404035053a3a95bb37325c6379e8fe896c05fef5a0a.json",
     "stocks/18/18b9f6a3aa962de1f2ddc4bf894dfc5e34483c3befd730834e61dba9a27a67ca.json",
     "stocks/86/861278ce130bedd062ec4dbf8bb1085988f05d2897385662717181b84ef4fb1d.json",
