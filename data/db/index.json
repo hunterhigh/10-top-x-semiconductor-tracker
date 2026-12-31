@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "storage_layout": "hash-sharded-v1",
-  "generated_at": "2026-12-31T09:08:12.729427+00:00",
+  "generated_at": "2026-12-31T12:08:58.443544+00:00",
   "meta": {
     "tracked_bloggers": [
       "aleabitoreddit",
@@ -16,18 +16,18 @@
       "StockMKTNewz",
       "DJTRadar"
     ],
-    "total_tickers": 2911,
-    "total_mentions": 43624,
+    "total_tickers": 2913,
+    "total_mentions": 43632,
     "dates": "ET (US Eastern); matches render/pipeline.py",
     "note": "Data layer only; windowed aggregation is computed by payload builders.",
     "stock_shards": {
-      "files": 2911,
+      "files": 2913,
       "shards": 256,
       "max_shard_width": 22,
       "warning": false,
       "within_limit": true
     },
-    "prices_updated_at": "2026-12-31T09:09:28.895186+00:00"
+    "prices_updated_at": "2026-12-31T12:11:03.683401+00:00"
   },
   "stocks": {
     "US:NVDA": {
@@ -622,7 +622,7 @@
         "price_symbol": "AXTI",
         "verification_status": "verified"
       },
-      "cashtag": "AXT",
+      "cashtag": "$AXTI",
       "price_symbol": "AXTI",
       "exchange": "US",
       "currency": "USD",
@@ -632,10 +632,10 @@
       "industry": "InP Substrates",
       "first_mention": "2025-12-22",
       "last_mention": "2026-12-31",
-      "total_mentions": 646,
+      "total_mentions": 647,
       "blogger_count": 8,
       "total_mentions_by_blogger": {
-        "aleabitoreddit": 602,
+        "aleabitoreddit": 603,
         "ren_stocks": 26,
         "michaelsikand": 6,
         "KawzInvests": 6,
@@ -788,7 +788,8 @@
       "price_status": "ok",
       "instrument_id": "US:AMD",
       "hash": "5dceebc96a2f515c0ac70f2ad6135d6fec5554f08f35363792e2f52843c95e1b",
-      "path": "stocks/5d/5dceebc96a2f515c0ac70f2ad6135d6fec5554f08f35363792e2f52843c95e1b.json"
+      "path": "stocks/5d/5dceebc96a2f515c0ac70f2ad6135d6fec5554f08f35363792e2f52843c95e1b.json",
+      "price_history_52w_status": "ok"
     },
     "US:TSM": {
       "ticker": "TSM",
@@ -883,8 +884,7 @@
       "price_status": "ok",
       "instrument_id": "US:MRVL",
       "hash": "02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e",
-      "path": "stocks/02/02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/02/02414f773ee9eafd8cde41ffccff81f8001057131fb34adc9710353b00a9172e.json"
     },
     "US:INTC": {
       "ticker": "INTC",
@@ -1092,7 +1092,7 @@
         "price_symbol": "000660.KS",
         "verification_status": "verified"
       },
-      "cashtag": "SK Hynix",
+      "cashtag": "SK hynix",
       "price_symbol": "000660.KS",
       "exchange": "KRX",
       "currency": "KRW",
@@ -1101,11 +1101,11 @@
       "company": "SK hynix Inc.",
       "industry": null,
       "first_mention": "2025-11-04",
-      "last_mention": "2026-12-30",
-      "total_mentions": 469,
+      "last_mention": "2026-12-31",
+      "total_mentions": 470,
       "blogger_count": 10,
       "total_mentions_by_blogger": {
-        "jukan05": 197,
+        "jukan05": 198,
         "aleabitoreddit": 123,
         "StockMKTNewz": 52,
         "ren_stocks": 28,
@@ -2304,8 +2304,7 @@
       "price_status": "ok",
       "instrument_id": "US:ARM",
       "hash": "7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c",
-      "path": "stocks/7e/7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/7e/7ead8e84e0b0782986a47c07d7ea5f308d1c80e1fc7a7a6f9ae5c9a54b9bf46c.json"
     },
     "US:ALAB": {
       "ticker": "ALAB",
@@ -2524,7 +2523,8 @@
       "price_status": "ok",
       "instrument_id": "US:COIN",
       "hash": "bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a",
-      "path": "stocks/bd/bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a.json"
+      "path": "stocks/bd/bd9a2cee2297812e3506f1706a97e5df75dfe1c8b4373533d18c0492ce6e8f4a.json",
+      "price_history_52w_status": "ok"
     },
     "US:GOOG": {
       "ticker": "GOOG",
@@ -3581,7 +3581,8 @@
       "price_status": "ok",
       "instrument_id": "US:IBM",
       "hash": "b403dcdc371ab9ee9d4c52bce4fe74eb56dc76a79e8b67bae44d330efa1a5ee8",
-      "path": "stocks/b4/b403dcdc371ab9ee9d4c52bce4fe74eb56dc76a79e8b67bae44d330efa1a5ee8.json"
+      "path": "stocks/b4/b403dcdc371ab9ee9d4c52bce4fe74eb56dc76a79e8b67bae44d330efa1a5ee8.json",
+      "price_history_52w_status": "ok"
     },
     "US:LLY": {
       "ticker": "LLY",
@@ -3913,8 +3914,7 @@
       "price_status": "ok",
       "instrument_id": "US:AMAT",
       "hash": "1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd",
-      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/18/1874f97477aa118ef1d228f66f570c68e7eb5fa10f582f3b8d08cc7102ebc6cd.json"
     },
     "US:STX": {
       "ticker": "STX",
@@ -4085,7 +4085,8 @@
       "price_status": "ok",
       "instrument_id": "US:CIEN",
       "hash": "de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262",
-      "path": "stocks/de/de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262.json"
+      "path": "stocks/de/de642df49dd628349276a20c9b748287048ea6706308fcb5d7e54f674b1dc262.json",
+      "price_history_52w_status": "ok"
     },
     "UNVERIFIED:CCXI": {
       "ticker": "CCXI",
@@ -4123,8 +4124,7 @@
       "price_status": "unverified_symbol",
       "instrument_id": "UNVERIFIED:CCXI",
       "hash": "3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c",
-      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json",
-      "price_history_52w_status": "unverified_symbol"
+      "path": "stocks/3a/3ad39c4ba51403dc49f1fc87552ecd6e7ce56354d13c5eb260509ff3047d091c.json"
     },
     "TSE:285A": {
       "ticker": "285A",
@@ -5918,6 +5918,44 @@
       "hash": "abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72",
       "path": "stocks/ab/abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72.json"
     },
+    "UNVERIFIED:YMTC": {
+      "ticker": "YMTC",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:YMTC",
+        "display_code": "YMTC",
+        "display_name": "Yangtze Memory Technologies Co.",
+        "display_market": "Market unverified",
+        "aliases": [
+          "YMTC"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "identified"
+      },
+      "cashtag": "YMTC",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "identified",
+      "company": "Yangtze Memory Technologies Co.",
+      "industry": null,
+      "first_mention": "2026-02-03",
+      "last_mention": "2026-12-31",
+      "total_mentions": 46,
+      "blogger_count": 3,
+      "total_mentions_by_blogger": {
+        "jukan05": 26,
+        "zephyr_z9": 14,
+        "aleabitoreddit": 6
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:YMTC",
+      "hash": "840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5",
+      "path": "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json"
+    },
     "US:AEVA": {
       "ticker": "AEVA",
       "instrument": {
@@ -6071,44 +6109,6 @@
       "instrument_id": "TWSE:2454",
       "hash": "da1d7f50266cd63e0e17424bc79354ce67feade0c732d1b44df228444506b570",
       "path": "stocks/da/da1d7f50266cd63e0e17424bc79354ce67feade0c732d1b44df228444506b570.json"
-    },
-    "UNVERIFIED:YMTC": {
-      "ticker": "YMTC",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:YMTC",
-        "display_code": "YMTC",
-        "display_name": "Yangtze Memory Technologies Co.",
-        "display_market": "Market unverified",
-        "aliases": [
-          "YMTC"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "identified"
-      },
-      "cashtag": "YMTC",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "identified",
-      "company": "Yangtze Memory Technologies Co.",
-      "industry": null,
-      "first_mention": "2026-02-03",
-      "last_mention": "2026-12-11",
-      "total_mentions": 45,
-      "blogger_count": 3,
-      "total_mentions_by_blogger": {
-        "jukan05": 25,
-        "zephyr_z9": 14,
-        "aleabitoreddit": 6
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:YMTC",
-      "hash": "840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5",
-      "path": "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json"
     },
     "US:GS": {
       "ticker": "GS",
@@ -6972,7 +6972,8 @@
       "price_status": "ok",
       "instrument_id": "US:VIAV",
       "hash": "7636bc02e0cfb6da62af1f1dbf30cfc8af5982241cebb3416158a9ecd826513b",
-      "path": "stocks/76/7636bc02e0cfb6da62af1f1dbf30cfc8af5982241cebb3416158a9ecd826513b.json"
+      "path": "stocks/76/7636bc02e0cfb6da62af1f1dbf30cfc8af5982241cebb3416158a9ecd826513b.json",
+      "price_history_52w_status": "ok"
     },
     "US:TTD": {
       "ticker": "TTD",
@@ -7873,7 +7874,7 @@
         "jukan05": 4,
         "KawzInvests": 1
       },
-      "price_status": "partial",
+      "price_status": "ok",
       "instrument_id": "TWSE:2344",
       "hash": "44a82eb1f652af042c03699a034bf7cbe5519a0d996444ace760c0a97c7f3bf5",
       "path": "stocks/44/44a82eb1f652af042c03699a034bf7cbe5519a0d996444ace760c0a97c7f3bf5.json"
@@ -8273,7 +8274,8 @@
       "price_status": "ok",
       "instrument_id": "US:HUT",
       "hash": "702d8339e60ea4ff7d34091129de99fe3f00ad60fc32bc01ddc56b6a486c3110",
-      "path": "stocks/70/702d8339e60ea4ff7d34091129de99fe3f00ad60fc32bc01ddc56b6a486c3110.json"
+      "path": "stocks/70/702d8339e60ea4ff7d34091129de99fe3f00ad60fc32bc01ddc56b6a486c3110.json",
+      "price_history_52w_status": "ok"
     },
     "US:ON": {
       "ticker": "ON",
@@ -9298,7 +9300,7 @@
         "StockMKTNewz": 8,
         "asklivermore": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:LOW",
       "hash": "bf6da101b969020fade773f6b41f0bddc65f5f10b03e3a47e063fc7fabcef3a4",
       "path": "stocks/bf/bf6da101b969020fade773f6b41f0bddc65f5f10b03e3a47e063fc7fabcef3a4.json"
@@ -10046,8 +10048,7 @@
       "price_status": "ok",
       "instrument_id": "US:DAL",
       "hash": "65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9",
-      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json",
-      "price_history_52w_status": "ok"
+      "path": "stocks/65/65c8763a758768733ca378f569462ac3317378fecd56b73372a96ee07aa1dcd9.json"
     },
     "US:INTU": {
       "ticker": "INTU",
@@ -10280,7 +10281,7 @@
         "StockMKTNewz": 3,
         "asklivermore": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:NU",
       "hash": "d1f45ad4216b2a9fa262176e23d3a6053779c020ad686fc6c182cd399868d448",
       "path": "stocks/d1/d1f45ad4216b2a9fa262176e23d3a6053779c020ad686fc6c182cd399868d448.json"
@@ -11479,7 +11480,8 @@
       "price_status": "ok",
       "instrument_id": "US:OUST",
       "hash": "8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093",
-      "path": "stocks/8d/8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093.json"
+      "path": "stocks/8d/8d4fc22e95ed891abf6da44372b8f7029a9c1fcbd30e6c1def4defc6ecb50093.json",
+      "price_history_52w_status": "ok"
     },
     "US:TTMI": {
       "ticker": "TTMI",
@@ -21652,7 +21654,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 8
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:DXCM",
       "hash": "b01142236e894322a1f4e8e3d9b508c6c51ea770fda27914aada00bbc2d0627b",
       "path": "stocks/b0/b01142236e894322a1f4e8e3d9b508c6c51ea770fda27914aada00bbc2d0627b.json"
@@ -22977,6 +22979,42 @@
       "instrument_id": "UNVERIFIED:FLKR",
       "hash": "75bd67f3ec9163a0e0f2c10698eadf782f6e33e01e6ef076493f787eba0ebe89",
       "path": "stocks/75/75bd67f3ec9163a0e0f2c10698eadf782f6e33e01e6ef076493f787eba0ebe89.json"
+    },
+    "UNVERIFIED:JX": {
+      "ticker": "JX",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:JX",
+        "display_code": "JX",
+        "display_name": "JX Nippon Mining & Metals",
+        "display_market": "Market unverified",
+        "aliases": [
+          "JX"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "JX",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "JX Nippon Mining & Metals",
+      "industry": null,
+      "first_mention": "2026-01-22",
+      "last_mention": "2026-12-31",
+      "total_mentions": 7,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 7
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:JX",
+      "hash": "718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476",
+      "path": "stocks/71/718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476.json"
     },
     "UNVERIFIED:KORU": {
       "ticker": "KORU",
@@ -25953,7 +25991,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 7
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:VEEV",
       "hash": "e613c17a624cee47bee15d54644d648d0a624819a0d7858c673a44ee2667779f",
       "path": "stocks/e6/e613c17a624cee47bee15d54644d648d0a624819a0d7858c673a44ee2667779f.json"
@@ -26773,42 +26811,6 @@
       "instrument_id": "UNVERIFIED:HY9H",
       "hash": "f114eb857b1d0a71a62424010cbaf9c5b46e83baef082b4a47f58ad88aebc643",
       "path": "stocks/f1/f114eb857b1d0a71a62424010cbaf9c5b46e83baef082b4a47f58ad88aebc643.json"
-    },
-    "UNVERIFIED:JX": {
-      "ticker": "JX",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:JX",
-        "display_code": "JX",
-        "display_name": "JX Nippon Mining & Metals",
-        "display_market": "Market unverified",
-        "aliases": [
-          "JX"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "unverified"
-      },
-      "cashtag": "JX",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "unverified",
-      "company": "JX Nippon Mining & Metals",
-      "industry": null,
-      "first_mention": "2026-01-22",
-      "last_mention": "2026-12-25",
-      "total_mentions": 6,
-      "blogger_count": 1,
-      "total_mentions_by_blogger": {
-        "aleabitoreddit": 6
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:JX",
-      "hash": "718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476",
-      "path": "stocks/71/718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476.json"
     },
     "UNVERIFIED:LANDMARK": {
       "ticker": "LANDMARK",
@@ -28458,7 +28460,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 6
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:GIS",
       "hash": "1e8495f3bb88548a3cc0056efbf073f7f7a3abd422a3f9326bca371d2bce1dd3",
       "path": "stocks/1e/1e8495f3bb88548a3cc0056efbf073f7f7a3abd422a3f9326bca371d2bce1dd3.json"
@@ -28902,7 +28904,7 @@
         "StockMKTNewz": 5,
         "octopusycc": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:LUV",
       "hash": "efd5177fd712753cdeead5cd3d5ba8f9c8f0407517edca1dd93ca097d5e40730",
       "path": "stocks/ef/efd5177fd712753cdeead5cd3d5ba8f9c8f0407517edca1dd93ca097d5e40730.json"
@@ -31190,6 +31192,42 @@
       "hash": "3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b",
       "path": "stocks/35/3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b.json"
     },
+    "UNVERIFIED:NCI": {
+      "ticker": "NCI",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:NCI",
+        "display_code": "NCI",
+        "display_name": "Nippon Chemical Industrial",
+        "display_market": "Market unverified",
+        "aliases": [
+          "NCI"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "identified"
+      },
+      "cashtag": "NCI",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "identified",
+      "company": "Nippon Chemical Industrial",
+      "industry": null,
+      "first_mention": "2026-05-11",
+      "last_mention": "2026-12-31",
+      "total_mentions": 5,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 5
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:NCI",
+      "hash": "cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98",
+      "path": "stocks/cf/cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98.json"
+    },
     "UNVERIFIED:NJDCY": {
       "ticker": "NJDCY",
       "instrument": {
@@ -32877,7 +32915,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 5
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:EQT",
       "hash": "9b1ccf50a34ff1c17205fdd6a1f9656276f3f7631744c2ca840aebbb63b4cccb",
       "path": "stocks/9b/9b1ccf50a34ff1c17205fdd6a1f9656276f3f7631744c2ca840aebbb63b4cccb.json"
@@ -33166,7 +33204,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 5
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:HRL",
       "hash": "8edd20fbe18c00477a0f2c8d8258e903397548b02d70f4c822245ed968f25af4",
       "path": "stocks/8e/8edd20fbe18c00477a0f2c8d8258e903397548b02d70f4c822245ed968f25af4.json"
@@ -36581,42 +36619,6 @@
       "hash": "4fa52567167b9467a5c10d211540890434def50c19f8e2015df41a959af4963e",
       "path": "stocks/4f/4fa52567167b9467a5c10d211540890434def50c19f8e2015df41a959af4963e.json"
     },
-    "UNVERIFIED:NCI": {
-      "ticker": "NCI",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:NCI",
-        "display_code": "NCI",
-        "display_name": "Nippon Chemical Industrial",
-        "display_market": "Market unverified",
-        "aliases": [
-          "NCI"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "identified"
-      },
-      "cashtag": "NCI",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "identified",
-      "company": "Nippon Chemical Industrial",
-      "industry": null,
-      "first_mention": "2026-05-11",
-      "last_mention": "2026-06-19",
-      "total_mentions": 4,
-      "blogger_count": 1,
-      "total_mentions_by_blogger": {
-        "aleabitoreddit": 4
-      },
-      "price_status": "unverified_symbol",
-      "instrument_id": "UNVERIFIED:NCI",
-      "hash": "cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98",
-      "path": "stocks/cf/cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98.json"
-    },
     "UNVERIFIED:NEOCLOUDS": {
       "ticker": "NEOCLOUDS",
       "instrument": {
@@ -38629,7 +38631,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:DECK",
       "hash": "a830adbbd441fb20b623b2830381061c694a748eb2f556e344252b6f1ca49c71",
       "path": "stocks/a8/a830adbbd441fb20b623b2830381061c694a748eb2f556e344252b6f1ca49c71.json"
@@ -38993,7 +38995,7 @@
         "StockMKTNewz": 3,
         "ren_stocks": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:EXP",
       "hash": "39b4d19cf97ecc76c93d3ce44efd6fbe1fd3f7b548fe53db14af1b70c5956ba5",
       "path": "stocks/39/39b4d19cf97ecc76c93d3ce44efd6fbe1fd3f7b548fe53db14af1b70c5956ba5.json"
@@ -39209,7 +39211,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:GSAT",
       "hash": "b06cf038718df16e71bf6c2f7c93a758980c53cd2d9bf8b1e5bf025907f19c03",
       "path": "stocks/b0/b06cf038718df16e71bf6c2f7c93a758980c53cd2d9bf8b1e5bf025907f19c03.json"
@@ -40444,7 +40446,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 4
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:QXO",
       "hash": "d230f60ab17311ea110a74a4b0162c2e70e53341e5680f156138d81c6f77bce0",
       "path": "stocks/d2/d230f60ab17311ea110a74a4b0162c2e70e53341e5680f156138d81c6f77bce0.json"
@@ -49739,7 +49741,7 @@
       "total_mentions_by_blogger": {
         "StockMKTNewz": 3
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:RYTM",
       "hash": "23d5ebe2713d6198cdf20dc0ac094b844012f333375352fbb6d0f740db9d5d0d",
       "path": "stocks/23/23d5ebe2713d6198cdf20dc0ac094b844012f333375352fbb6d0f740db9d5d0d.json"
@@ -56900,6 +56902,42 @@
       "hash": "37ce450ce1183a56669dda6ec8725bbf9ec6f758393a1967010b8bf1c97ae8a8",
       "path": "stocks/37/37ce450ce1183a56669dda6ec8725bbf9ec6f758393a1967010b8bf1c97ae8a8.json"
     },
+    "UNVERIFIED:VITAL": {
+      "ticker": "VITAL",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:VITAL",
+        "display_code": "VITAL",
+        "display_name": "Vital Advanced Material (Vital Thin Film Materials)",
+        "display_market": "Market unverified",
+        "aliases": [
+          "VITAL"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "Vital",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Vital Advanced Material (Vital Thin Film Materials)",
+      "industry": null,
+      "first_mention": "2026-02-25",
+      "last_mention": "2026-12-31",
+      "total_mentions": 2,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 2
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:VITAL",
+      "hash": "b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e",
+      "path": "stocks/b2/b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e.json"
+    },
     "UNVERIFIED:VIV": {
       "ticker": "VIV",
       "instrument": {
@@ -57513,7 +57551,7 @@
         "StockMKTNewz": 1,
         "ren_stocks": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:ADM",
       "hash": "0b6bcda1c830293db32bd95937ac3ed9b4010eb7f026ab5e005ac030d16c3b7b",
       "path": "stocks/0b/0b6bcda1c830293db32bd95937ac3ed9b4010eb7f026ab5e005ac030d16c3b7b.json"
@@ -57730,7 +57768,7 @@
         "StockMKTNewz": 1,
         "ren_stocks": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:ALGN",
       "hash": "d4ef0b86a16264cb1a4121cb68b8064e7ec3fe48710df69e27bada682f40da78",
       "path": "stocks/d4/d4ef0b86a16264cb1a4121cb68b8064e7ec3fe48710df69e27bada682f40da78.json"
@@ -70413,6 +70451,42 @@
       "hash": "69d475b8a1ba84b5609ab660328b7955a31a6194917c929ddeb350664c9b927a",
       "path": "stocks/69/69d475b8a1ba84b5609ab660328b7955a31a6194917c929ddeb350664c9b927a.json"
     },
+    "UNVERIFIED:8053": {
+      "ticker": "8053",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:8053",
+        "display_code": "8053",
+        "display_name": "Sumitomo Corporation",
+        "display_market": "Market unverified",
+        "aliases": [
+          "8053"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "Sumitomo",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Sumitomo Corporation",
+      "industry": null,
+      "first_mention": "2026-12-31",
+      "last_mention": "2026-12-31",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:8053",
+      "hash": "04f94c68e424c0c236d926e2e9de29dbe5f01c0a7b4fc49664a1c6ba074b2210",
+      "path": "stocks/04/04f94c68e424c0c236d926e2e9de29dbe5f01c0a7b4fc49664a1c6ba074b2210.json"
+    },
     "UNVERIFIED:8417": {
       "ticker": "8417",
       "instrument": {
@@ -70484,6 +70558,42 @@
       "instrument_id": "UNVERIFIED:8996",
       "hash": "c8bf9d0c9f1746bd0fe7291053666eabba886746547a1780c9c42440474cbd06",
       "path": "stocks/c8/c8bf9d0c9f1746bd0fe7291053666eabba886746547a1780c9c42440474cbd06.json"
+    },
+    "UNVERIFIED:900259": {
+      "ticker": "900259",
+      "instrument": {
+        "instrument_id": "UNVERIFIED:900259",
+        "display_code": "900259",
+        "display_name": "Yunnan Germanium",
+        "display_market": "Market unverified",
+        "aliases": [
+          "900259"
+        ],
+        "market": null,
+        "country": null,
+        "currency": null,
+        "price_symbol": null,
+        "verification_status": "unverified"
+      },
+      "cashtag": "Yunnan Germanium",
+      "price_symbol": null,
+      "exchange": null,
+      "currency": null,
+      "ticker_mapped": false,
+      "verification_status": "unverified",
+      "company": "Yunnan Germanium",
+      "industry": null,
+      "first_mention": "2026-12-31",
+      "last_mention": "2026-12-31",
+      "total_mentions": 1,
+      "blogger_count": 1,
+      "total_mentions_by_blogger": {
+        "aleabitoreddit": 1
+      },
+      "price_status": "unverified_symbol",
+      "instrument_id": "UNVERIFIED:900259",
+      "hash": "c5f1fa22859b409ec5e63ad18a386062a90e9e24254a0c1954a2f32e2315e5a6",
+      "path": "stocks/c5/c5f1fa22859b409ec5e63ad18a386062a90e9e24254a0c1954a2f32e2315e5a6.json"
     },
     "UNVERIFIED:9404": {
       "ticker": "9404",
@@ -91185,42 +91295,6 @@
       "hash": "1cde821be4200c74a0ed956231fd4a531ef7d5dc6d21421bd2665f73b2f3c82b",
       "path": "stocks/1c/1cde821be4200c74a0ed956231fd4a531ef7d5dc6d21421bd2665f73b2f3c82b.json"
     },
-    "UNVERIFIED:VITAL": {
-      "ticker": "VITAL",
-      "instrument": {
-        "instrument_id": "UNVERIFIED:VITAL",
-        "display_code": "VITAL",
-        "display_name": "Name unverified",
-        "display_market": "Market unverified",
-        "aliases": [
-          "VITAL"
-        ],
-        "market": null,
-        "country": null,
-        "currency": null,
-        "price_symbol": null,
-        "verification_status": "unverified"
-      },
-      "cashtag": "Vital",
-      "price_symbol": null,
-      "exchange": null,
-      "currency": null,
-      "ticker_mapped": false,
-      "verification_status": "unverified",
-      "company": null,
-      "industry": null,
-      "first_mention": "2026-02-25",
-      "last_mention": "2026-02-25",
-      "total_mentions": 1,
-      "blogger_count": 1,
-      "total_mentions_by_blogger": {
-        "aleabitoreddit": 1
-      },
-      "price_status": "pending",
-      "instrument_id": "UNVERIFIED:VITAL",
-      "hash": "b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e",
-      "path": "stocks/b2/b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e.json"
-    },
     "UNVERIFIED:VIVO": {
       "ticker": "VIVO",
       "instrument": {
@@ -93376,7 +93450,7 @@
       "total_mentions_by_blogger": {
         "KawzInvests": 1
       },
-      "price_status": "unverified_symbol",
+      "price_status": "ok",
       "instrument_id": "US:ACCO",
       "hash": "267dd7e061f849b210c10e396c876cdbe1f7888a9f6fc1b1e8c769100e0a587f",
       "path": "stocks/26/267dd7e061f849b210c10e396c876cdbe1f7888a9f6fc1b1e8c769100e0a587f.json"
@@ -108074,6 +108148,9 @@
     "$8046": [
       "UNVERIFIED:8046"
     ],
+    "$8053": [
+      "UNVERIFIED:8053"
+    ],
     "$8147": [
       "UNVERIFIED:8147"
     ],
@@ -108085,6 +108162,9 @@
     ],
     "$8996": [
       "UNVERIFIED:8996"
+    ],
+    "$900259": [
+      "UNVERIFIED:900259"
     ],
     "$9404": [
       "UNVERIFIED:9404"
@@ -116898,6 +116978,9 @@
     "8046": [
       "UNVERIFIED:8046"
     ],
+    "8053": [
+      "UNVERIFIED:8053"
+    ],
     "8147": [
       "UNVERIFIED:8147"
     ],
@@ -116909,6 +116992,9 @@
     ],
     "8996": [
       "UNVERIFIED:8996"
+    ],
+    "900259": [
+      "UNVERIFIED:900259"
     ],
     "9404": [
       "UNVERIFIED:9404"
@@ -118382,8 +118468,7 @@
       "US:AXSM"
     ],
     "AXT": [
-      "UNVERIFIED:AXT",
-      "US:AXTI"
+      "UNVERIFIED:AXT"
     ],
     "AXT INC": [
       "US:AXTI"
@@ -126681,7 +126766,6 @@
       "UNVERIFIED:UTES",
       "UNVERIFIED:VGP",
       "UNVERIFIED:VISERA",
-      "UNVERIFIED:VITAL",
       "UNVERIFIED:VLH",
       "UNVERIFIED:VLN.TO",
       "UNVERIFIED:VLS",
@@ -130827,10 +130911,14 @@
       "UNVERIFIED:6817"
     ],
     "SUMITOMO": [
-      "TSE:5802"
+      "TSE:5802",
+      "UNVERIFIED:8053"
     ],
     "SUMITOMO CHEMICAL": [
       "UNVERIFIED:4005"
+    ],
+    "SUMITOMO CORPORATION": [
+      "UNVERIFIED:8053"
     ],
     "SUMITOMO ELECTRIC": [
       "TSE:5802",
@@ -132836,6 +132924,9 @@
     "UNVERIFIED:8046": [
       "UNVERIFIED:8046"
     ],
+    "UNVERIFIED:8053": [
+      "UNVERIFIED:8053"
+    ],
     "UNVERIFIED:8147": [
       "UNVERIFIED:8147"
     ],
@@ -132847,6 +132938,9 @@
     ],
     "UNVERIFIED:8996": [
       "UNVERIFIED:8996"
+    ],
+    "UNVERIFIED:900259": [
+      "UNVERIFIED:900259"
     ],
     "UNVERIFIED:9404": [
       "UNVERIFIED:9404"
@@ -141177,6 +141271,9 @@
     "VITAL": [
       "UNVERIFIED:VITAL"
     ],
+    "VITAL ADVANCED MATERIAL (VITAL THIN FILM MATERIALS)": [
+      "UNVERIFIED:VITAL"
+    ],
     "VIV": [
       "UNVERIFIED:VIV"
     ],
@@ -142115,7 +142212,8 @@
     ],
     "YUNNAN GERMANIUM": [
       "UNVERIFIED:002428",
-      "UNVERIFIED:600303"
+      "UNVERIFIED:600303",
+      "UNVERIFIED:900259"
     ],
     "Z": [
       "US:Z"
@@ -142496,11 +142594,11 @@
     "stocks/47/472b962c9af2ce642df8e709616591638a210698bc39c0d57918b6a53d10bccd.json",
     "stocks/07/07f1fb6a47731929df958c2b1210ad65527de6777e225fa29525143dd6aacb8d.json",
     "stocks/ab/abb6d4ec2e72dec377b078afb6368e4b50ddb69465280202d191c3c980523b72.json",
+    "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json",
     "stocks/8b/8bc785f93b177707e0eadd9c4c2cf525fd972adb5a7242765b906aa955e1dc70.json",
     "stocks/4a/4a5a6ddbf7f22e56529177f4235382a7f81cdcdcaa7b8e25768696800604afad.json",
     "stocks/31/3140c570c9f10e6e3bc9fab1864225ec4c61958a7a769b5a459ca766dac16be5.json",
     "stocks/da/da1d7f50266cd63e0e17424bc79354ce67feade0c732d1b44df228444506b570.json",
-    "stocks/84/840ad50498feaa86762b561b54189bdfaaaa4357e904f84b39f66ea2110aa2c5.json",
     "stocks/bf/bff968a164c0c33e402ec8a0736357419ee12099e6c6b7b279094a2d2db50bb8.json",
     "stocks/7d/7d87b50922cdf92a2a0504316773d0a718be353f2be0a62434ad0180b8e73f75.json",
     "stocks/ec/ec4d2fb06ecded17e0181bd232c8a948d5525d3666f2be2300620b9d697469a1.json",
@@ -142945,6 +143043,7 @@
     "stocks/ee/eed0533781f57a794d0305ec30e6bd2e090d8a91a15be4db58d81074bb078d21.json",
     "stocks/23/234ac0ce2b42563d18d0c8ebbee035ab1c93548ab883a4203d0f54fcad36ec76.json",
     "stocks/75/75bd67f3ec9163a0e0f2c10698eadf782f6e33e01e6ef076493f787eba0ebe89.json",
+    "stocks/71/718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476.json",
     "stocks/d7/d70daa5f08085ed0ddea090e4aec3cec249135359863672fda2364840818cf17.json",
     "stocks/e0/e09194154a33c17239aab372f31f552ec410c5bb02e42bdf0f43ee4ceaacfda1.json",
     "stocks/bc/bc7426b4156152c913830d3502e9c47f1bfff08514c2fe6e3c4da5be01a26000.json",
@@ -143048,7 +143147,6 @@
     "stocks/68/68987411a383ab3ee052461a3b4fec37b40fbc04ce059a494ba730063f2afdbd.json",
     "stocks/0d/0d63f517046ac1ea0c63ed1c073d99d6cce2a0062c1bbd6707d2506a22724bdb.json",
     "stocks/f1/f114eb857b1d0a71a62424010cbaf9c5b46e83baef082b4a47f58ad88aebc643.json",
-    "stocks/71/718bd04d62a15042ecafc16503c0b8c8fabfcf8cea430c7cd3ff09d3570bd476.json",
     "stocks/f0/f040c2dc58a7e344a3975d3c6e627e0ee09121727f225f8e140efb2610e04e9d.json",
     "stocks/49/495864fc90e890348db572cddc92787e462a3c2ecb711db4152c46400beceb05.json",
     "stocks/19/19fa1c776000927a8f1e68e0bd2ade129a5b67f39aa5b46f377143b324b55e6b.json",
@@ -143168,6 +143266,7 @@
     "stocks/26/26e175070b188963e3a822026eda5e4a084ba49d648a0830184cf25b2ac61cd4.json",
     "stocks/f3/f3260ee96c092e1689df4964b64353591d5288825e5d3e387c0059186d6ccd03.json",
     "stocks/35/3518dae196342e6ff829640ee514171c21447373fa91be43ccd6df6184ded03b.json",
+    "stocks/cf/cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98.json",
     "stocks/37/37da2458642bd5956ce3b475e50138e7ce2dda5f7f5a026122b09194e2b6d47e.json",
     "stocks/56/56aee005b25bb605826bb8d47b9c279f9e2787f6182903afcded4f99746d6bee.json",
     "stocks/5c/5cda5047aedeb32ad3229e3872c30f97c92cb29451de3d5ca8c957afd7ba0eae.json",
@@ -143315,7 +143414,6 @@
     "stocks/63/630ea64d288ceb09480a8e1b6d2d6212f827cef4fc80dde3ddea074c7696e513.json",
     "stocks/a9/a9de4921da550b66513c7392413cfd3017e1d6c62ba922025a6787b38e2261c3.json",
     "stocks/4f/4fa52567167b9467a5c10d211540890434def50c19f8e2015df41a959af4963e.json",
-    "stocks/cf/cf0d15153c4899f9760d7a04cc1d3d743677afa49dc10ae3fab7fa5008552a98.json",
     "stocks/aa/aa5b011e8dbdc71ded9b2842856d586a4030946ece3160490a7c034c147c389c.json",
     "stocks/1a/1af87e7a4eb6f2e2aa423fa9b6d092e12a58856789c6c180ef27214c54685b8e.json",
     "stocks/07/0741a13bd445e5cdd185e1cee08fba2f850f17dee4f4fbaf9d1a31c400327d2f.json",
@@ -143873,6 +143971,7 @@
     "stocks/f7/f73763fd0cf15290e4a1084dae71815cd4577a1f64bf94dc62be3a72762bd02e.json",
     "stocks/29/29c0fc4867eddd3b609fc23e61c4b4faf39bad064eac5a06e7dc728e1361d1e3.json",
     "stocks/37/37ce450ce1183a56669dda6ec8725bbf9ec6f758393a1967010b8bf1c97ae8a8.json",
+    "stocks/b2/b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e.json",
     "stocks/34/34819ecf9ce4d7144018162ca6a3310b1bb5eeb4fc3e90185feba4738a0cb479.json",
     "stocks/b9/b97d73800ff69d2462a41e273d3a4313190d38ac7eaa2afb6da715b9d7b59a1c.json",
     "stocks/bb/bb1e68a1d82890cebb864983959169e52977731b90c48ba4ae2f0cba14cf1a2b.json",
@@ -144247,8 +144346,10 @@
     "stocks/6c/6cb227bac35a74cf84f6e8982b606dc53ea30d26b73dcde38cf6e2277ed0cc93.json",
     "stocks/bc/bc59a2da0650f31eab54e98d228a668936661a87df6130622d5594b5fac402d1.json",
     "stocks/69/69d475b8a1ba84b5609ab660328b7955a31a6194917c929ddeb350664c9b927a.json",
+    "stocks/04/04f94c68e424c0c236d926e2e9de29dbe5f01c0a7b4fc49664a1c6ba074b2210.json",
     "stocks/96/96fd72bb8ae324f954493920ba410d34b38b3d9f347b18fe68365324e7fe6f7d.json",
     "stocks/c8/c8bf9d0c9f1746bd0fe7291053666eabba886746547a1780c9c42440474cbd06.json",
+    "stocks/c5/c5f1fa22859b409ec5e63ad18a386062a90e9e24254a0c1954a2f32e2315e5a6.json",
     "stocks/7c/7c178522898e673b8b65899011e5416308b6523cb09d81e1a0a198fdde64a841.json",
     "stocks/f4/f481b88c5500509414b18e33510242a5d3da90382a4c8533a18f65a1496c401f.json",
     "stocks/8a/8ad5a7d56029f206272327d3b3737f9eaf1e6f4047baf0c6abff2681f1fa5592.json",
@@ -144824,7 +144925,6 @@
     "stocks/b7/b7fea6080e91c7dcf341e3e4107afd2a138395e8218d59767da5fc763f4dd524.json",
     "stocks/b9/b96164aa55854fc89ccfc0c54f3ea5c97ff2aa21f724035aebf33ea0aee933ed.json",
     "stocks/1c/1cde821be4200c74a0ed956231fd4a531ef7d5dc6d21421bd2665f73b2f3c82b.json",
-    "stocks/b2/b2b1fdbd06273a51a31d6f4c5a25e58b18148e711ef8192a25c100e889cbff3e.json",
     "stocks/79/79a8de28ae158ba03a5b1b0a65dd7f173a75e0cf2314226248cbdff798f2b287.json",
     "stocks/43/43ff4ec9cc2c2d0df10149461e3691d0bbc1294f629aacda38287631e34a25f2.json",
     "stocks/f6/f6ec996d4d0dcb9bada64a8212d9bcfeeff5fe7f8d5e2905f9478e11e0f105ff.json",
