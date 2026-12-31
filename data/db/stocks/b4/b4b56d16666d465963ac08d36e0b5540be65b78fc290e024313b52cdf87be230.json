@@ -1,6 +1,6 @@
 {
   "ticker": "F",
-  "cashtag": "Ford",
+  "cashtag": "$F",
   "instrument": {
     "instrument_id": "US:F",
     "display_code": "F",
@@ -24,17 +24,18 @@
   "industry": null,
   "thesis_summary": null,
   "first_mention": "2026-06-29",
-  "last_mention": "2026-12-29",
-  "total_mentions": 34,
+  "last_mention": "2026-12-31",
+  "total_mentions": 35,
   "total_mentions_by_blogger": {
     "StockMKTNewz": 15,
     "balder": 15,
     "unusual_whales": 3,
-    "aleabitoreddit": 1
+    "aleabitoreddit": 1,
+    "ren_stocks": 1
   },
   "total_mentions_by_signal_type": {
     "flow": 3,
-    "opinion": 16,
+    "opinion": 17,
     "news": 15
   },
   "mentions": [
@@ -816,6 +817,31 @@
         "likes": 74,
         "reposts": 7,
         "replies": 36
+      },
+      "extractor_model": "claude-sonnet-4-6",
+      "prompt_version": "extract-v2"
+    },
+    {
+      "tweet_id": "2138642957469098480",
+      "blogger_id": "ren_stocks",
+      "date": "2026-12-31",
+      "created_at": "2026-12-31T09:26:29-05:00",
+      "stance": "bearish",
+      "mention_type": "explicit_stance",
+      "reasons": [
+        "carmaker that can't pass on copper tariff cost increases"
+      ],
+      "is_risk": false,
+      "conviction": null,
+      "raw_mention": "$F",
+      "text": "$NVDA $NBIS $FCX $NVDA $VICR\n\nUS TO IMPOSE 15% TARIFF ON REFINED COPPER, STARTING JAN 1, 2027.\n\nThe US imports roughly half of its copper needs and has only two operational copper smelters.\n\nNow consider what this means for AI.\n\nAccording to S&P Global, a single 1 GW data center can require roughly 30,000 to 40,000 metric tons of copper.\n\nEvery $1,000 increase in the effective price per ton could add $30M to $40M to the cost of a single campus.\n\nAnd that’s before accounting for the additional infrastructure needed to connect it to the grid.\n\nThis is a call for $NVDA to transition into 800V DC architecture, which could reduce copper requirements in row-level power distribution by 45%.\n\nI don’t think this derails the AI buildout. I think it accelerates the adoption of more efficient power architectures while putting additional pressure on already stretched infrastructure budgets.\n\nBullish for domestic copper producers and power semis, bearish for companies that can't pass it on: AC makers $CARR $LII, homebuilders $DHI $LEN and carmakers $F $GM.",
+      "url": "https://x.com/ren_stocks/status/2138642957469098480",
+      "kind": "post",
+      "engagement": {
+        "views": 2495,
+        "likes": 8,
+        "reposts": null,
+        "replies": 3
       },
       "extractor_model": "claude-sonnet-4-6",
       "prompt_version": "extract-v2"
