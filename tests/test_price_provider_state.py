@@ -196,6 +196,46 @@ class PriceProviderStateTests(unittest.TestCase):
             save.assert_not_called()
             self.assertEqual(calls["n"], 1)
 
+    def test_quota_rejection_stops_every_later_request_in_the_run(self):
+        for code in (402, 429):
+            provider, calls = self.provider([])
+            get = Mock(return_value=FakeResponse([], code))
+            provider._requests = Mock(get=get)
+            for _ in range(3):
+                self.assertEqual(self.fetch_eodhd(provider)["status"], "deferred")
+            get.assert_called_once()
+            self.assertEqual(calls["n"], 1)
+
+    def test_budget_is_shared_by_all_runs_of_one_utc_day(self):
+        today = prices.datetime.now(prices.timezone.utc).date().isoformat()
+        for saved, expected in (({"date": today, "calls": 20}, 20), ({"date": "2020-01-01", "calls": 20}, 0), (None, 0)):
+            with patch.object(prices, "load_json", return_value=saved), patch.object(prices, "AkshareUSProvider"), \
+                    patch.object(prices, "auth_status_path", return_value=None), \
+                    patch.dict("os.environ", EODHD_API_KEY="test-key"):
+                providers, calls = prices.build_providers(None)
+            self.assertEqual(calls["n"], expected)
+            get = Mock(return_value=FakeResponse([{"date": "2026-12-28", "close": 9}]))
+            providers["eodhd"]._requests = Mock(get=get)
+            if expected == 20:
+                self.assertEqual(self.fetch_eodhd(providers["eodhd"])["status"], "deferred")
+                get.assert_not_called()
+
+    def test_one_successful_eodhd_answer_per_utc_day(self):
+        now = prices.datetime.now(prices.timezone.utc)
+        doc = {"ticker": "ABC", "price_symbol": "ABC.KS", "currency": "KRW", "exchange": "KO", "ticker_mapped": True}
+        for checked, requests in ((now, 0), (now - timedelta(days=1), 1)):
+            provider, calls = self.provider([{"date": "2026-12-29", "close": 101}])
+            cache = {"series": [{"date": "2026-12-28", "close": 100}],
+                     "price_source_state": {"status": "supported", "checked_at": checked.isoformat()}}
+            with patch.object(prices, "load_cache", return_value=cache), patch.object(prices, "save_cache"):
+                _, status, *_, source = prices.fetch_one(doc, {}, {"eodhd": provider}, calls, False, "2026-12-29")
+            self.assertEqual((status, source["status"], calls["n"]), ("ok", "supported", requests))
+
+    def test_stalest_non_us_close_is_requested_first(self):
+        won = lambda day: {"currency": "KRW", "price_series": [{"date": day, "close": 1}]}
+        docs = [won("2026-12-29"), won("2026-11-25"), {"currency": "KRW"}, {"currency": "USD"}]
+        self.assertEqual(sorted(docs, key=prices.non_us_order), [docs[3], docs[2], docs[1], docs[0]])
+
     def test_search_auto_selects_only_one_exact_code_and_currency(self):
         provider, counter = self.provider([
             {"Code": "000660", "Exchange": "KO", "Currency": "KRW"},

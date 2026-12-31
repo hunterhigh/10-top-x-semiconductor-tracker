@@ -82,6 +82,7 @@ MANIFEST_PATH = DB_DIR / "manifest.json"
 TMAP_PATH = DATA_DIR / "ticker_map.json"
 CACHE_DIR = DATA_DIR / "prices_cache"
 QUEUE_PATH = DATA_DIR / "price_enrichment_queue.json"
+EODHD_USAGE_PATH = DATA_DIR / "eodhd_usage.json"
 BLOGGERS_PATH = PROJECT_DIR / "config" / "bloggers.json"
 
 # Keep the installed Skill and repository pipeline on one eligibility rule.
@@ -94,7 +95,7 @@ PRICE_FRESHNESS_DAYS = 5
 HISTORY_START_TOLERANCE_DAYS = 7
 RETRY = 3
 PACING_SEC = 0.4               # polite pause between symbols
-EODHD_DAILY_CALL_BUDGET = 20   # free tier; we self-limit and stop cleanly when hit
+EODHD_DAILY_CALL_BUDGET = 20   # free tier, per UTC day across all runs; stop cleanly when hit
 DEFAULT_MAINTENANCE_LIMIT = 100
 
 
@@ -268,6 +269,14 @@ def retry_is_due(state, now=None):
         return True
 
 
+def non_us_order(doc):
+    """USD first; then the stalest non-US close, so a small daily quota rotates."""
+    if (doc.get("currency") or "USD") == "USD":
+        return 0, ""
+    series = doc.get("price_series") or []
+    return 1, series[-1]["date"] if series else ""
+
+
 def queue_key(doc):
     identity = doc.get("instrument") or {}
     return str(identity.get("instrument_id") or f"UNVERIFIED:{doc.get('ticker', 'UNKNOWN')}")
@@ -407,11 +416,14 @@ class EODHDProvider:
             raise ProviderAuthError("EODHD_API_KEY not set in environment")
         self._key = api_key
         self.auth_status = None
-        self._calls = call_counter   # dict {"n": int} shared across symbols this run
+        self._quota_rejection = None
+        self._calls = call_counter   # dict {"n": int}, seeded with today's earlier runs
 
     def _request_rows(self, url, params, *, daily_symbol=None):
         if self.auth_status:
             raise ProviderAuthError("EODHD authentication rejected")
+        if self._quota_rejection:
+            raise ProviderDeferred(self._quota_rejection)
         if self._calls["n"] >= EODHD_DAILY_CALL_BUDGET:
             raise ProviderDeferred(f"EODHD daily call budget ({EODHD_DAILY_CALL_BUDGET}) exhausted")
         self._calls["n"] += 1
@@ -427,7 +439,8 @@ class EODHDProvider:
             raise ProviderAuthError(f"EODHD {status} (authentication rejected)")
         if status in {402, 429}:
             reason = "account quota or subscription limit" if status == 402 else "rate limited"
-            raise ProviderDeferred(f"EODHD {status} ({reason})")
+            self._quota_rejection = f"EODHD {status} ({reason})"
+            raise ProviderDeferred(self._quota_rejection)
         if status == 404 and daily_symbol is not None:
             raise ProviderSymbolNotFound(f"EODHD 404 (symbol not found: {daily_symbol})")
         if status >= 400:
@@ -595,11 +608,17 @@ def fetch_one(stock_doc, tmap, providers, call_counter, force, today_iso, histor
     else:
         start = first_mention
     end = today_iso
+    # One successful EODHD answer per UTC day is enough for daily closes.
+    answered_today = (
+        prov_key == "eodhd" and not force and bool(cached_series)
+        and previous_source.get("status") == "supported"
+        and str(previous_source.get("checked_at") or "")[:10] == attempted_at[:10]
+    )
 
     new = []
     provider_symbol_used = price_symbol
     source = None
-    if start <= end:
+    if start <= end and not answered_today:
         last_err = None
         for attempt in range(1, RETRY + 1):
             try:
@@ -741,7 +760,9 @@ def annotate_existing(scope, tmap):
 def build_providers(args):
     """Lazily build only the providers we can. Missing deps/keys -> provider absent."""
     providers = {}
-    call_counter = {"n": 0}
+    usage = load_json(EODHD_USAGE_PATH, default={}) or {}
+    utc_day = datetime.now(timezone.utc).date().isoformat()
+    call_counter = {"date": utc_day, "n": usage.get("calls", 0) if usage.get("date") == utc_day else 0}
     try:
         providers["akshare_us"] = AkshareUSProvider()
     except ProviderError as e:
@@ -908,7 +929,7 @@ def main():
         scope = report_rows + maintenance_rows[:args.maintenance_limit]
     scope.sort(key=lambda row: (
         0 if row["ticker"] in history_tickers else 1,
-        0 if (docs_by_ticker.get(row["ticker"], {}).get("currency") or "USD") == "USD" else 1,
+        *non_us_order(docs_by_ticker.get(row["ticker"], {})),
         str(row["ticker"]).casefold(),
     ))
     log(f"In scope: {len(scope)} tickers "
@@ -1008,6 +1029,7 @@ def main():
     queue["updated_at"] = datetime.now(timezone.utc).isoformat()
     queue["report_asof"] = today_iso
     save_json(QUEUE_PATH, queue)
+    save_json(EODHD_USAGE_PATH, {"date": call_counter["date"], "calls": call_counter["n"]})
     if args.status_output:
         refreshed = (docs_by_ticker[row["ticker"]] for row in scope if row["ticker"] in docs_by_ticker)
         save_json(args.status_output, us_price_summary(refreshed, asof_date))
@@ -1016,7 +1038,7 @@ def main():
     log("===== prices summary =====")
     for k in ("ok", "partial", "unverified_symbol", "unavailable"):
         log(f"  {k:<18}: {counts.get(k, 0)}")
-    log(f"  EODHD calls used  : {call_counter['n']} / {EODHD_DAILY_CALL_BUDGET}")
+    log(f"  EODHD calls today : {call_counter['n']} / {EODHD_DAILY_CALL_BUDGET}")
     if history_start:
         log("  52-week coverage  : " + ", ".join(f"{k}={v}" for k, v in history_counts.items() if v))
         log("  provider states   : " + ", ".join(f"{k}={v}" for k, v in sorted(source_counts.items())))
