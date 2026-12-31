@@ -269,11 +269,11 @@ jobs:
             echo "::error::One or more account refreshes failed; no database, dashboard, artifact, or commit was published."
             exit 1
           fi
-      - name: Rebuild factual data
+      - name: Rebuild and resolve instrument identities
         id: database
-        env:
-          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
         run: |
+          python scripts/build_db.py
+          python scripts/resolve_tickers_eodhd.py --apply
           python scripts/build_db.py
       - name: Validate rebuilt data
         id: data_validation

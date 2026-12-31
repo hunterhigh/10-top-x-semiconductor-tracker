@@ -1,0 +1,37 @@
+name: SEMI-08 R1 directory probe
+on:
+  push:
+    branches: [claude/semi-08-us-directory]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.lock
+      - run: |
+          cp data/ticker_map.json /tmp/before.json
+          python - <<'PY'
+          import sys; sys.path.insert(0,'scripts')
+          import requests, resolve_tickers_eodhd as r
+          for n in r.DIRECTORY_FILES:
+              x=requests.get(r.DIRECTORY_URL.format(name=n),timeout=30); l=x.text.splitlines()
+              print('PROBE',n,x.status_code,len(l),l[0],'#',l[-1])
+          PY
+          python scripts/resolve_tickers_eodhd.py --apply
+          python - <<'PY'
+          import json,sys,collections; sys.path.insert(0,'scripts')
+          import resolve_tickers_eodhd as r
+          a=json.load(open('/tmp/before.json')); b=json.load(open('data/ticker_map.json'))
+          print('PROBE existing changed', [k for k in a if a[k]!=b.get(k)][:20])
+          L=r.load_directory(); m={x['symbol']:x.get('mentions') for x in json.load(open('data/ticker_review.json'))['unverified']}
+          au=json.load(open('data/ticker_resolution_eodhd.json'))['results']
+          print('PROBE reasons', collections.Counter(x['reason'] for x in au))
+          for x in au:
+              if x['status']=='verified' or x['reason'] not in ('not_in_us_symbol_directory',):
+                  print('ROW',x['reason'] or 'OK',x['symbol'],m.get(x['symbol']),'|',x['company_name_hint'],'|',' // '.join(y['name'] for y in L[x['symbol']]))
+          PY

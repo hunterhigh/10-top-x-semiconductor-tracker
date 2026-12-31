@@ -70,7 +70,7 @@ from storage_layout import (
     write_price_cache_index,
 )
 from roster import load_bloggers
-from resolve_tickers_eodhd import auth_status_path, safe_provider_error
+from resolve_tickers_eodhd import safe_provider_error
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
@@ -769,12 +769,6 @@ def build_providers(args):
         log(f"NOTE: akshare provider unavailable -> US tickers will be 'unavailable'. ({e})")
     try:
         provider = EODHDProvider(os.environ.get("EODHD_API_KEY", "").strip(), call_counter)
-        # The identity resolver runs in a separate process in the same job.
-        marker = auth_status_path()
-        if marker and marker.is_file():
-            rejection = marker.read_text(encoding="ascii")
-            if rejection in ("401", "403"):
-                provider.auth_status = int(rejection)
         providers["eodhd"] = provider
     except ProviderAuthError as e:
         providers["eodhd"] = UnavailableProvider(e)
