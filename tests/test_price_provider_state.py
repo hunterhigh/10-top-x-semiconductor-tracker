@@ -210,7 +210,6 @@ class PriceProviderStateTests(unittest.TestCase):
         today = prices.datetime.now(prices.timezone.utc).date().isoformat()
         for saved, expected in (({"date": today, "calls": 20}, 20), ({"date": "2020-01-01", "calls": 20}, 0), (None, 0)):
             with patch.object(prices, "load_json", return_value=saved), patch.object(prices, "AkshareUSProvider"), \
-                    patch.object(prices, "auth_status_path", return_value=None), \
                     patch.dict("os.environ", EODHD_API_KEY="test-key"):
                 providers, calls = prices.build_providers(None)
             self.assertEqual(calls["n"], expected)

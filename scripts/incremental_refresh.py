@@ -59,6 +59,8 @@ def main() -> int:
             (f"extract {bid} since {since}", command("scripts/extract.py", "--user", bid, "--since", since)),
         ]
     steps.append(("rebuild database", command("scripts/build_db.py")))
+    steps.append(("resolve instrument identities", command("scripts/resolve_tickers_eodhd.py", "--apply")))
+    steps.append(("rebuild verified database", command("scripts/build_db.py")))
     if not args.skip_prices:
         price_cmd = command("scripts/prices.py", "--history-weeks", "52", "--history-scope", "recent-28d")
         if args.report_date: price_cmd.extend(["--asof", args.report_date])

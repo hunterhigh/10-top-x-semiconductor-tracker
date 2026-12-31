@@ -1,110 +1,100 @@
-"""Regression tests for fail-closed EODHD instrument resolution."""
+"""Regression tests for fail-closed US symbol resolution."""
 
+import io
 import json
-import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from resolve_tickers_eodhd import EodhdSearchClient, company_names_match, resolve, select_verified_us_equity  # noqa: E402
+import resolve_tickers_eodhd as resolver  # noqa: E402
 
 
-AAPL = {
-    "Code": "AAPL", "Exchange": "US", "Name": "Apple Inc", "Type": "Common Stock",
-    "Country": "USA", "Currency": "USD", "ISIN": "US0378331005", "isPrimary": True,
-}
+NASDAQ = """Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares
+ADTN|ADTRAN Holdings, Inc. - Common Stock|Q|N|N|100|N|N
+ABCW|Example Corp. - Warrant|S|N|N|100|N|N
+QQQ|Invesco QQQ Trust, Series 1|G|N|N|100|Y|N
+ZTEST|Example Test - Common Stock|G|Y|N|100|N|N
+DUP|Duplicate Inc. - Common Stock|G|N|N|100|N|N
+File Creation Time: 1230202618:00|||||||
+"""
+OTHER = """ACT Symbol|Security Name|Exchange|CQS Symbol|ETF|Round Lot Size|Test Issue|NASDAQ Symbol
+KODK|Eastman Kodak Company Common Stock|N|KODK|N|100|N|KODK
+TSM|Taiwan Semiconductor Manufacturing Company Ltd. American Depositary Shares|N|TSM|N|100|N|TSM
+AR|Antero Resources Corporation Common Stock|N|AR|N|100|N|AR
+DUP|Duplicate Inc. Common Stock|N|DUP|N|100|N|DUP
+File Creation Time: 1230202618:00|||||||
+"""
 
 
-class FakeClient:
-    def __init__(self, rows):
-        self.rows = rows
-
-    def search(self, symbol):
-        return self.rows
+def directory(url, timeout):
+    return Mock(text=NASDAQ if "nasdaqlisted" in url else OTHER)
 
 
-class EodhdResolverTests(unittest.TestCase):
-    def test_search_audit_does_not_store_authenticated_request_errors(self):
-        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple"}]}
-        token = "synthetic-secret"
-        failure = TimeoutError("https://example.invalid/fixture?api_token=" + token)
-        client = EodhdSearchClient(token, request_get=Mock(side_effect=failure))
-        resolved, audit = resolve(review, {}, client)
-        self.assertEqual(resolved, {})
-        self.assertEqual(audit[0]["status"], "needs_review")
-        self.assertFalse(any(value in str(audit) for value in (token, "api_token=", "https://")))
-        self.assertEqual(audit[0]["reason"], "provider_error:TimeoutError")
+class SymbolDirectoryTests(unittest.TestCase):
+    def setUp(self):
+        self.listings = resolver.load_directory(directory)
 
-    def test_http_error_summary_only_includes_type_and_status(self):
-        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple"}]}
-        for code in (401, 403, 402, 429, 500):
-            error = OSError("private error details")
-            error.response = Mock(status_code=code)
-            _, audit = resolve(review, {}, Mock(search=Mock(side_effect=error)))
-            self.assertEqual(audit[0]["reason"], f"provider_error:OSError:HTTP {code}")
+    def reason(self, symbol, hint):
+        return resolver.select_us_equity(symbol, hint, self.listings)[1]
 
-    def test_rejected_credentials_stop_identity_and_price_requests_for_this_job_only(self):
-        import prices
-        import resolve_tickers_eodhd as resolver
-        review = {"unverified": [{"symbol": symbol, "company_name_hint": "Apple"}
-                                 for symbol in ("AAPL", "XYZ")]}
-        for code in (401, 403):
-            with tempfile.TemporaryDirectory() as tmp, patch.dict(
-                os.environ, RUNNER_TEMP=tmp, EODHD_API_KEY="synthetic-secret",
-                GITHUB_RUN_ID="123", GITHUB_RUN_ATTEMPT="1",
-            ), patch.object(prices, "AkshareUSProvider"):
-                output = Path(tmp) / "audit.json"
-                get = Mock(return_value=Mock(status_code=code))
-                client = EodhdSearchClient("synthetic-secret", request_get=get)
-                with patch.object(resolver, "EodhdSearchClient", return_value=client), \
-                     patch.object(resolver, "AUDIT_PATH", output), patch.object(sys, "argv", ["resolve"]), \
-                     patch.object(resolver, "load_json", side_effect=[review, {}]):
-                    self.assertEqual(resolver.main(), 0)
-                self.assertEqual(get.call_count, 1)
-                self.assertEqual(len(json.loads(output.read_bytes())["results"]), 2)
-                self.assertNotIn("synthetic-secret", output.read_text(encoding="utf-8"))
-                providers, calls = prices.build_providers(None)
-                doc = {"ticker": "ABC", "price_symbol": "ABC.KS", "currency": "KRW",
-                       "exchange": "KO", "ticker_mapped": True}
-                with patch.object(prices, "load_cache", return_value=None), \
-                     patch.object(providers["eodhd"], "_requests") as requests:
-                    *_, source = prices.fetch_one(doc, {}, providers, calls, False, "2026-12-29")
-                    self.assertEqual(source["status"], "retryable_error")
-                    self.assertEqual(source["http_status"], code)
-                    requests.get.assert_not_called()
-                for new_run in ({"GITHUB_RUN_ID": "456"}, {"GITHUB_RUN_ATTEMPT": "2"}):
-                    with patch.dict(os.environ, new_run):
-                        self.assertIsNone(prices.build_providers(None)[0]["eodhd"].auth_status)
+    def test_exact_symbol_and_company_are_verified(self):
+        for symbol, hint in (("ADTN", "Adtran"), ("KODK", "Eastman Kodak"),
+                             ("TSM", "Taiwan Semiconductor Manufacturing")):
+            self.assertIsNone(self.reason(symbol, hint))
 
-    def test_exact_primary_us_equity_is_verified(self):
-        match, reason = select_verified_us_equity("AAPL", "Apple", [AAPL])
-        self.assertEqual(match, AAPL)
-        self.assertIsNone(reason)
-        self.assertTrue(company_names_match("Apple", "Apple Inc"))
-        self.assertTrue(company_names_match("AMD", "Advanced Micro Devices Inc"))
+    def test_everything_else_stays_unverified_with_a_reason(self):
+        for symbol, hint, reason in (
+            ("SPX", "S&P 500", "not_in_us_symbol_directory"), ("QQQ", "Invesco QQQ", "etf_not_auto_resolved"),
+            ("ABCW", "Example", "not_common_equity"), ("ZTEST", "Example Test", "test_issue"),
+            ("DUP", "Duplicate", "ambiguous_us_symbol"), ("ADTN", "Another Company", "company_name_mismatch"),
+            ("AR", "Ant", "company_name_mismatch"),
+        ):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(self.reason(symbol, hint), reason)
 
-    def test_foreign_or_name_mismatch_stays_unverified(self):
-        foreign = {**AAPL, "Exchange": "TO", "Currency": "CAD", "isPrimary": False}
-        match, reason = select_verified_us_equity("AAPL", "Another Company", [AAPL, foreign])
-        self.assertIsNone(match)
-        self.assertEqual(reason, "no_unique_primary_us_equity_match")
+    def test_existing_mappings_are_not_touched(self):
+        review = {"unverified": [{"symbol": "ADTN", "company_name_hint": "Adtran"},
+                                 {"symbol": "KODK", "company_name_hint": "Eastman Kodak"},
+                                 {"symbol": "TSM", "company_name_hint": "Taiwan Semiconductor"}]}
+        known = {"exchange": "US", "currency": "USD", "price_symbol": "ADTN", "verified": True}
+        resolved, audit = resolver.resolve(
+            review, {"ADTN": known, "TSM": {"verification_status": "manual_reviewed_unresolved"}}, self.listings)
+        self.assertEqual(list(resolved), ["KODK"])
+        self.assertEqual(resolved["KODK"]["instrument_id"], "US:KODK")
+        self.assertEqual([row["symbol"] for row in audit], ["KODK"])
 
-    def test_resolve_builds_auditable_registry_entry(self):
-        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple"}]}
-        resolved, audit = resolve(review, {}, FakeClient([AAPL]))
-        self.assertEqual(resolved["AAPL"]["instrument_id"], "US:AAPL")
-        self.assertEqual(resolved["AAPL"]["price_symbol"], "AAPL")
-        self.assertEqual(audit[0]["status"], "verified")
+    def test_failed_or_cut_off_download_changes_nothing(self):
+        for get in (Mock(side_effect=resolver.requests.ConnectionError("https://private.invalid")),
+                    Mock(return_value=Mock(text=NASDAQ.rsplit("File", 1)[0]))):
+            output = io.StringIO()
+            with patch.object(resolver, "load_directory", side_effect=lambda: LOAD(get)), \
+                    patch.object(resolver, "save_json") as save, \
+                    patch.object(sys, "argv", ["resolve", "--apply"]), redirect_stdout(output):
+                self.assertEqual(resolver.main(), 0)
+            save.assert_not_called()
+            self.assertNotIn("https://", output.getvalue())
 
-    def test_incomplete_existing_entry_is_still_resolved(self):
-        review = {"unverified": [{"symbol": "AAPL", "company_name_hint": "Apple", "mentions": 3}]}
-        resolved, _ = resolve(review, {"AAPL": {"company": "Apple"}}, FakeClient([AAPL]))
-        self.assertIn("AAPL", resolved)
+    def test_unchanged_queue_does_not_rewrite_the_audit(self):
+        with tempfile.TemporaryDirectory() as temp:
+            review, tmap, audit = (Path(temp) / name for name in ("review.json", "map.json", "audit.json"))
+            review.write_text(json.dumps({"unverified": [{"symbol": "SPX", "company_name_hint": "S&P 500"}]}))
+            tmap.write_text("{}")
+            with patch.multiple(resolver, REVIEW_PATH=review, TMAP_PATH=tmap, AUDIT_PATH=audit), \
+                    patch.object(resolver, "load_directory", return_value=self.listings), \
+                    patch.object(sys, "argv", ["resolve", "--apply"]), redirect_stdout(io.StringIO()):
+                resolver.main()
+                first = audit.read_bytes()
+                resolver.main()
+            self.assertEqual(audit.read_bytes(), first)
+
+
+LOAD = resolver.load_directory
 
 
 if __name__ == "__main__":

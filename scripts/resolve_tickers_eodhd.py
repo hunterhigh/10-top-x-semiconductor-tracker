@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Resolve unverified US equity cashtags with EODHD instrument metadata.
+"""Resolve unverified US cashtags against the Nasdaq Trader symbol directory.
 
-The resolver is deliberately fail-closed. It only applies a mapping when the
-provider returns one exact, primary US common-stock result whose company name
-matches the company hint extracted from the source post. Ambiguous and failed
-lookups remain in ticker_review.json and receive an auditable reason here.
+Both directory files are read once per run and never stored. A mapping needs
+one exact symbol, no test issue, ETF or derivative security, and a company name
+that agrees with the hint from the source post. Everything else stays in
+ticker_review.json with a reason in the audit file. The file keeps its old name
+because skill/SKILL.md documents this command; EODHD is no longer called.
 """
 
 import argparse
 import json
-import os
 import re
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,7 +22,13 @@ DATA_DIR = SCRIPT_DIR.parent / "data"
 REVIEW_PATH = DATA_DIR / "ticker_review.json"
 TMAP_PATH = DATA_DIR / "ticker_map.json"
 AUDIT_PATH = DATA_DIR / "ticker_resolution_eodhd.json"
-SEARCH_URL = "https://eodhd.com/api/search/{query}"
+DIRECTORY_URL = "https://www.nasdaqtrader.com/dynamic/SymDir/{name}"
+DIRECTORY_FILES = {"nasdaqlisted.txt": "Symbol", "otherlisted.txt": "ACT Symbol"}
+SHARE_CLASS_RE = re.compile(
+    r"\s+(?:-\s+)?(?:(?:Class|Series) [A-Z]\b|Common (?:Stock|Shares?|Units?)|Ordinary Shares?|"
+    r"American Depositary|Depositary|Capital Stock|Subordinate Voting|Registered Shares?|New York Registry).*$", re.I)
+NOT_EQUITY_RE = re.compile(
+    r"\b(?:warrants?|rights?|units?|preferred|preference|notes?|debentures?|bonds?|fund|etn)\b|%", re.I)
 US_SYMBOL_RE = re.compile(r"^[A-Z]{1,5}(?:[.-][A-Z])?$")
 COMPANY_SUFFIXES = {
     "inc", "incorporated", "corp", "corporation", "company", "co", "ltd",
@@ -79,27 +84,59 @@ def has_verified_mapping(symbol, ticker_map):
     return symbol in confirmed
 
 
-def select_verified_us_equity(symbol, company_hint, results):
-    if not US_SYMBOL_RE.fullmatch(symbol or ""):
-        return None, "not_a_conventional_us_cashtag"
-    if not company_hint:
-        return None, "missing_company_name_hint"
+def parse_directory(text, symbol_column):
+    """Read one pipe-delimited file; a missing trailer means a cut-off download."""
+    lines = text.splitlines()
+    if len(lines) < 3 or not lines[-1].startswith("File Creation Time"):
+        raise ValueError("incomplete symbol directory")
+    header = lines[0].split("|")
+    if not {symbol_column, "Security Name", "ETF", "Test Issue"} <= set(header):
+        raise ValueError("unexpected symbol directory columns")
+    rows = [dict(zip(header, line.split("|"))) for line in lines[1:-1]]
+    return [{"symbol": row[symbol_column], "name": row["Security Name"],
+             "etf": row["ETF"] == "Y", "test": row["Test Issue"] == "Y"} for row in rows]
 
-    matches = []
-    for row in results if isinstance(results, list) else []:
-        asset_type = str(row.get("Type") or "").lower()
-        if (
-            str(row.get("Code") or "").upper() == symbol
-            and str(row.get("Exchange") or "").upper() == "US"
-            and str(row.get("Currency") or "").upper() == "USD"
-            and row.get("isPrimary") is True
-            and "stock" in asset_type
-            and company_names_match(company_hint, row.get("Name"))
-        ):
-            matches.append(row)
-    if len(matches) != 1:
-        return None, "no_unique_primary_us_equity_match"
-    return matches[0], None
+
+def load_directory(request_get=requests.get):
+    """Return every listing by exact symbol, from both files or not at all."""
+    listings = {}
+    for name, column in DIRECTORY_FILES.items():
+        response = request_get(DIRECTORY_URL.format(name=name), timeout=30)
+        response.raise_for_status()
+        for row in parse_directory(response.text, column):
+            listings.setdefault(row["symbol"], []).append(row)
+    return listings
+
+
+def issuer_name(security_name):
+    return SHARE_CLASS_RE.sub("", security_name).strip()
+
+
+def names_agree(hint, security_name):
+    """company_names_match, minus substrings inside a word and bare initials."""
+    issuer = issuer_name(security_name)
+    left, right = ([t for t in name_tokens(value) if t != "the"] for value in (hint, issuer))
+    size = min(len(left), len(right))
+    return company_names_match(hint, issuer) and size > 0 and (
+        left[:size] == right[:size] or "".join(left) == "".join(right))
+
+
+def select_us_equity(symbol, company_hint, listings):
+    rows = listings.get(symbol, [])
+    if not rows:
+        return None, "not_in_us_symbol_directory"
+    if len(rows) != 1:
+        return None, "ambiguous_us_symbol"
+    row = rows[0]
+    if row["test"]:
+        return None, "test_issue"
+    if row["etf"]:
+        return None, "etf_not_auto_resolved"
+    if NOT_EQUITY_RE.search(row["name"]):
+        return None, "not_common_equity"
+    if not names_agree(company_hint, row["name"]):
+        return None, "company_name_mismatch"
+    return row, None
 
 
 def safe_provider_error(exc):
@@ -109,124 +146,68 @@ def safe_provider_error(exc):
     return f"provider_error:{kind}:HTTP {status}" if isinstance(status, int) else f"provider_error:{kind}"
 
 
-def auth_status_path():
-    """Share only the HTTP status within the current Actions job, including backfills."""
-    temp = os.environ.get("RUNNER_TEMP")
-    if not temp:
-        return None
-    run = os.environ.get("GITHUB_RUN_ID", "local")
-    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "1")
-    return Path(temp) / f"eodhd-auth-status-{run}-{attempt}"
-
-
-class EodhdSearchClient:
-    def __init__(self, api_token, request_get=requests.get):
-        if not api_token:
-            raise ValueError("EODHD_API_KEY is not set")
-        self.api_token = api_token
-        self.request_get = request_get
-        self.auth_status = None
-
-    def search(self, symbol):
-        if self.auth_status:
-            raise RuntimeError("EODHD authentication rejected")
-        response = self.request_get(
-            SEARCH_URL.format(query=symbol),
-            params={"api_token": self.api_token, "fmt": "json", "type": "stock", "limit": 10},
-            timeout=30,
-        )
-        if response.status_code in (401, 403):
-            self.auth_status = response.status_code
-            raise requests.HTTPError("EODHD authentication rejected", response=response)
-        if response.status_code == 429:
-            raise RuntimeError("EODHD Search API rate limited the request")
-        response.raise_for_status()
-        payload = response.json()
-        if not isinstance(payload, list):
-            raise RuntimeError("EODHD Search API returned a non-list payload")
-        return payload
-
-
-def registry_entry(symbol, row):
+def registry_entry(symbol, company):
     return {
         "instrument_id": f"US:{symbol}",
-        "company": row["Name"],
+        "company": company,
         "exchange": "US",
         "market": "US",
-        "country": row.get("Country") or "USA",
+        "country": "USA",
         "currency": "USD",
         "price_symbol": symbol,
         "verified": True,
-        "verification_source": "EODHD Search API",
-        "isin": row.get("ISIN"),
+        "verification_source": "Nasdaq Trader Symbol Directory",
+        "isin": None,
     }
 
 
-def resolve(review, ticker_map, client, limit=0):
-    rows = review.get("unverified") or review.get("unmapped") or []
-    work = [
-        row for row in rows
-        if US_SYMBOL_RE.fullmatch(str(row.get("symbol") or ""))
-        and row.get("company_name_hint")
-        and not has_verified_mapping(row.get("symbol"), ticker_map)
-    ]
-    work.sort(key=lambda row: (-(row.get("mentions") or 0), row.get("symbol") or ""))
-    if limit:
-        work = work[:limit]
-
+def resolve(review, ticker_map, listings):
     resolved = {}
     audit_rows = []
-    for item in work:
-        symbol = str(item.get("symbol") or "").upper()
+    for item in review.get("unverified") or review.get("unmapped") or []:
+        symbol = str(item.get("symbol") or "")
         hint = item.get("company_name_hint")
-        try:
-            results = client.search(symbol)
-            match, reason = select_verified_us_equity(symbol, hint, results)
-        except Exception as exc:
-            match, reason = None, safe_provider_error(exc)
+        known = ticker_map.get(symbol)
+        reviewed = isinstance(known, dict) and known.get("verification_status") == "manual_reviewed_unresolved"
+        if not US_SYMBOL_RE.fullmatch(symbol) or not hint or reviewed or has_verified_mapping(symbol, ticker_map):
+            continue
+        match, reason = select_us_equity(symbol, hint, listings)
         if match:
-            resolved[symbol] = registry_entry(symbol, match)
+            resolved[symbol] = registry_entry(symbol, hint)
         audit_rows.append({
             "symbol": symbol,
             "company_name_hint": hint,
             "status": "verified" if match else "needs_review",
             "reason": reason,
-            "provider_match": match,
         })
-    return resolved, audit_rows
+    return resolved, sorted(audit_rows, key=lambda row: row["symbol"])
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true", help="write verified identities into data/ticker_map.json")
-    parser.add_argument("--limit", type=int, default=10, help="maximum EODHD Search calls per run (default: 10)")
     args = parser.parse_args()
 
-    api_token = (os.environ.get("EODHD_API_KEY") or "").strip()
-    if not api_token:
-        print("ERROR: EODHD_API_KEY is not set", file=sys.stderr)
-        return 2
+    try:
+        listings = load_directory()
+    except (requests.RequestException, ValueError) as exc:
+        print(f"US symbol directory unavailable, keeping existing mappings: {safe_provider_error(exc)}")
+        return 0
 
-    review = load_json(REVIEW_PATH, {})
     ticker_map = load_json(TMAP_PATH, {})
-    client = EodhdSearchClient(api_token)
-    resolved, rows = resolve(review, ticker_map, client, args.limit)
-    marker = auth_status_path()
-    if client.auth_status and marker:
-        marker.write_text(str(client.auth_status), encoding="ascii")
-    audit = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "applied": bool(args.apply),
-        "resolved_count": len(resolved),
-        "results": rows,
-    }
-    save_json(AUDIT_PATH, audit)
-
+    resolved, rows = resolve(load_json(REVIEW_PATH, {}), ticker_map, listings)
+    # An unchanged queue must not add a new audit version every three hours.
+    if load_json(AUDIT_PATH, {}).get("results") != rows:
+        save_json(AUDIT_PATH, {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "applied": bool(args.apply),
+            "resolved_count": len(resolved),
+            "results": rows,
+        })
     if args.apply and resolved:
         ticker_map.update(resolved)
         save_json(TMAP_PATH, ticker_map)
-
-    print(f"EODHD identity resolution: {len(resolved)} verified, {len(rows) - len(resolved)} need review")
+    print(f"US symbol directory: {len(resolved)} verified, {len(rows) - len(resolved)} need review")
     return 0
 
 
