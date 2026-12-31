@@ -495,8 +495,8 @@
   "price_series": [],
   "price_status": "unavailable",
   "price_unit": "JPY",
-  "price_updated_at": "2026-12-30T21:09:58.381022+00:00",
-  "price_reason": "provider_symbol_not_found_after_search",
+  "price_updated_at": "2026-12-31T18:10:50.707987+00:00",
+  "price_reason": "EODHD 402 (account quota or subscription limit)",
   "price_history_52w": {
     "requested_start": "2025-12-01",
     "asof": "2026-11-30",
@@ -509,11 +509,11 @@
   "price_source_state": {
     "provider": "eodhd",
     "provider_symbol": "4062.TSE",
-    "status": "unsupported",
-    "reason": "provider_symbol_not_found_after_search",
-    "checked_at": "2026-12-01T00:08:48.099247+00:00",
-    "attempts": 37,
-    "next_retry_at": "2026-12-31T00:08:48.099247+00:00",
-    "http_status": 404
+    "status": "deferred",
+    "reason": "EODHD 402 (account quota or subscription limit)",
+    "checked_at": "2026-12-31T18:10:50.683335+00:00",
+    "attempts": 38,
+    "next_retry_at": "2026-12-31T21:10:50.683335+00:00",
+    "http_status": null
   }
 }
