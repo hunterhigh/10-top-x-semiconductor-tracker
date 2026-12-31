@@ -60,9 +60,11 @@ class SymbolDirectoryTests(unittest.TestCase):
 
     def test_existing_mappings_are_not_touched(self):
         review = {"unverified": [{"symbol": "ADTN", "company_name_hint": "Adtran"},
-                                 {"symbol": "KODK", "company_name_hint": "Eastman Kodak"}]}
+                                 {"symbol": "KODK", "company_name_hint": "Eastman Kodak"},
+                                 {"symbol": "TSM", "company_name_hint": "Taiwan Semiconductor"}]}
         known = {"exchange": "US", "currency": "USD", "price_symbol": "ADTN", "verified": True}
-        resolved, audit = resolver.resolve(review, {"ADTN": known}, self.listings)
+        resolved, audit = resolver.resolve(
+            review, {"ADTN": known, "TSM": {"verification_status": "manual_reviewed_unresolved"}}, self.listings)
         self.assertEqual(list(resolved), ["KODK"])
         self.assertEqual(resolved["KODK"]["instrument_id"], "US:KODK")
         self.assertEqual([row["symbol"] for row in audit], ["KODK"])

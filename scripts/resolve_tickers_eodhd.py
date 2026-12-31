@@ -167,7 +167,9 @@ def resolve(review, ticker_map, listings):
     for item in review.get("unverified") or review.get("unmapped") or []:
         symbol = str(item.get("symbol") or "")
         hint = item.get("company_name_hint")
-        if not US_SYMBOL_RE.fullmatch(symbol) or not hint or has_verified_mapping(symbol, ticker_map):
+        known = ticker_map.get(symbol)
+        reviewed = isinstance(known, dict) and known.get("verification_status") == "manual_reviewed_unresolved"
+        if not US_SYMBOL_RE.fullmatch(symbol) or not hint or reviewed or has_verified_mapping(symbol, ticker_map):
             continue
         match, reason = select_us_equity(symbol, hint, listings)
         if match:
